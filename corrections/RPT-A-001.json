@@ -1,0 +1,13 @@
+[
+  {
+    "table": "metrics",
+    "id": "MET-08",
+    "set": {
+      "formula": "크기 비대칭 |W_L − W_R| / max(W_L, W_R) 및 높이 차",
+      "normal_criterion": "",
+      "distortion_risk": "보고서 원문 결함: 수식의 절댓값 기호가 표 구분선으로 읽혀 '정상 판정 기준'과 '왜곡 위험' 칸이 원문에서 빠짐. 후속 리서치로 보완 필요 (rules EYE-03 서비스 지침: Roll <2° 게이트)",
+      "verification": "수정필요"
+    },
+    "reason": "원문 표 깨짐 (보고서 211행)"
+  }
+]

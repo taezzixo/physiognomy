@@ -79,8 +79,13 @@ def clean(cell: str) -> str:
 
 def first_url(cell: str) -> str:
     s = re.sub(r"\\(.)", r"\1", cell or "")
-    m = re.search(r"https?://[^\s)\]]+", s)
-    return m.group(0) if m else ""
+    m = re.search(r"https?://[^\s\]]+", s)
+    if not m:
+        return ""
+    url = m.group(0)
+    while url.endswith(")") and url.count(")") > url.count("("):
+        url = url[:-1]
+    return url
 
 
 RULE_ID = re.compile(r"(?<![A-Za-z-])([A-Z]{2,5})-(\d{2})((?:\s*[–\-/~]\s*\d{2})*)")

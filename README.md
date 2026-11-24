@@ -34,13 +34,23 @@ CHANGELOG.md        보고서를 넣을 때마다 무엇이 바뀌었는지
 
 ```bash
 python3 scripts/ingest_module_a.py <보고서.md> --report-id RPT-A-002 --title "제목" --date 2026-12-01
-python3 scripts/validate.py
-python3 scripts/build_dist.py
+python3 scripts/validate.py          # 오류 0이어야 다음 단계
+python3 scripts/build_dist.py        # 앱용 JSON
+python3 scripts/sync_notion.py       # 노션 생성·갱신 후
+python3 scripts/sync_notion.py --verify   # 모든 칸이 CSV와 같은지 확인 (0 rows differ)
 ```
 
 - 같은 규칙ID·원전명·특징명이 다시 나오면 새 행을 만들지 않고 기존 행을 갱신한다 (자연키 기준 upsert). ID는 한 번 붙으면 바뀌지 않는다.
-- 모듈 B~E 보고서는 표 구성이 다르므로 모듈별 변환 스크립트(`ingest_module_b.py` 등)와 `schema/tables.json`의 표 정의를 추가한다.
-- `validate.py`는 필수값, ID 형식, 허용값, 참조 무결성을 검사한다. 오류가 0이어야 커밋한다.
+- 보고서 원문 자체의 결함(깨진 표 등)은 `corrections/<보고서ID>.json`에 기록한다. 변환할 때마다 다시 적용되므로 같은 보고서를 다시 넣어도 보정이 유지된다.
+- 모듈 B~E 보고서는 표 구성이 다르므로 모듈별 변환 스크립트(`ingest_module_b.py` 등), `schema/tables.json`의 표 정의, `sync_notion.py`의 SPECS를 추가한다.
+- `validate.py`는 필수값, ID 형식, 허용값, 참조 무결성을 검사한다.
+
+## 노션 동기화
+
+- 대상: 노션 페이지 "관상도감 표준 데이터 DB" 아래 데이터베이스 8개 (`notion/config.json`). 행 ID ↔ 노션 페이지 ID는 `notion/page_ids.json`.
+- `sync_notion.py`는 각 데이터베이스의 제목 열(ID)로 행을 찾아, 다르면 갱신하고 없으면 만든다. CSV에 없는 노션 행은 지우지 않고 알려만 준다.
+- 노션 키는 이 클라우드 환경의 네트워크 설정에 저장되어 자동으로 붙는다. 다른 곳에서 돌릴 때는 `NOTION_TOKEN` 환경 변수에 노션 통합 토큰을 넣고, 통합을 허브 페이지에 연결해야 한다.
+- 노션에서 직접 고친 내용은 다음 동기화 때 CSV 값으로 덮어써진다. 노션에서 검수한 수정은 먼저 CSV(또는 corrections)에 반영한다.
 
 ## 규칙 상태
 

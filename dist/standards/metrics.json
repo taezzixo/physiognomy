@@ -116,11 +116,11 @@
   "target_feature": "좌우 대소안·높이 비대칭(짝눈)",
   "measurability": "정량",
   "measurability_raw": "정량",
-  "formula": "크기 비대칭",
-  "normal_criterion": "W_L − W_R",
-  "distortion_risk": "/ max(W_L, W_R) 및 높이 차",
+  "formula": "크기 비대칭 |W_L − W_R| / max(W_L, W_R) 및 높이 차",
+  "normal_criterion": "",
+  "distortion_risk": "보고서 원문 결함: 수식의 절댓값 기호가 표 구분선으로 읽혀 '정상 판정 기준'과 '왜곡 위험' 칸이 원문에서 빠짐. 후속 리서치로 보완 필요 (rules EYE-03 서비스 지침: Roll <2° 게이트)",
   "source_report": "RPT-A-001",
-  "verification": "미검증"
+  "verification": "수정필요"
  },
  {
   "metric_id": "MET-09",
@@ -257,7 +257,7 @@
   ],
   "rule_ids_raw": "EAR-01–04",
   "target_feature": "귀 높이·귓불·윤곽·첩뇌",
-  "measurability": "",
+  "measurability": "측정불가(정성)",
   "measurability_raw": "측정 불가 (478점)",
   "formula": "MediaPipe 478점 내 귀 랜드마크 전면 부재",
   "normal_criterion": "한국계 여성 귀/코 길이비 1.203–1.407(P50 1.305)",
@@ -313,7 +313,7 @@
   ],
   "rule_ids_raw": "BODY-01–04, FACE-03, EYE-01(神)",
   "target_feature": "성음·보행·좌와·식상·골질·눈빛 신기",
-  "measurability": "",
+  "measurability": "별도모달(음성/영상)",
   "measurability_raw": "단일 정지사진 불가",
   "formula": "음성(PRAAT F0·포만트), 전신 영상(MediaPipe Pose), 설문 기반 별도 모달리티 필요",
   "normal_criterion": "남성 기본주파수 평균 약 107 Hz, 여성 약 187 Hz(영어권 참고치; 한국인 관상 표준은 미확인)",

@@ -41,6 +41,10 @@ EXCLUSION_KEYWORDS = [("수명", "수명·사망 단정"), ("성차별", "성차
 
 def norm_measurability(raw: str) -> str:
     s = clean(raw)
+    if "정지사진 불가" in s or "모달" in s:
+        return "별도모달(음성/영상)"
+    if "불가" in s:
+        return "측정불가(정성)"
     if s.startswith("반정량") or s.startswith("정량/반정량"):
         return "반정량"
     if s.startswith("정량"):
@@ -82,6 +86,32 @@ def hanja_of(title_cell: str) -> tuple[str, str]:
     hanja = m.group(1).strip() if m else s
     ko = s[: m.start()].strip() if m else s
     return ko, hanja
+
+
+def apply_corrections(report_id: str) -> list[str]:
+    """Apply corrections/<report_id>.json: hand fixes for defects in the source report.
+
+    Format: [{"table": "metrics", "id": "MET-08", "set": {"col": "value"}, "reason": "..."}]
+    They run after every ingest of that report, so re-ingesting keeps the fixes.
+    """
+    import json
+    from common import load_schema
+    path = ROOT / "corrections" / f"{report_id}.json"
+    if not path.exists():
+        return []
+    done = []
+    for fix in json.loads(path.read_text(encoding="utf-8")):
+        table = fix["table"]
+        pk = load_schema()["tables"][table]["primary_key"]
+        rows = read_csv(table)
+        hit = next((r for r in rows if r[pk] == fix["id"]), None)
+        if not hit:
+            done.append(f"{table}/{fix['id']}: NOT FOUND")
+            continue
+        hit.update(fix["set"])
+        write_csv(table, rows)
+        done.append(f"{table}/{fix['id']}: {', '.join(fix['set'])} ({fix['reason']})")
+    return done
 
 
 def main() -> None:
@@ -253,7 +283,11 @@ def main() -> None:
         rows.append(row)
     log.append(upsert("rules", rows, lambda r: r["rule_id"]))
 
+    fixes = apply_corrections(rid)
+
     print(f"report {rid} -> {dest.relative_to(ROOT)}")
+    for f in fixes:
+        print(f"  correction {f}")
     for e in log:
         print(f"  {e['table']:<17} +{e['added']:<3} ~{e['updated']:<3} total {e['total']}")
     missing = [clean(r[0]) for r in master if clean(r[0]) not in detail]

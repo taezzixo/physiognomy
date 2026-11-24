@@ -1,0 +1,14 @@
+{
+  "hub_page": "4226a73e155981df8f95d226d09eb3ea",
+  "databases": {
+    "classics": "4226a73e155981f78380f7211c9e03fb",
+    "remedies": "4226a73e1559810d8cb3dfa57af5f86c",
+    "metrics": "4226a73e155981cb9acace666b87cbce",
+    "rules": "4226a73e15598109b813e4e4b0adc5a1",
+    "kr_norms": "4226a73e155981df9c71c609d011f4e9",
+    "features": "4226a73e15598140870fc2f3efff191b",
+    "archives": "4226a73e15598161aa7afa30731b3ddb",
+    "location_defs": "4226a73e15598161aa7afa30731b3ddb",
+    "panel_candidates": "4226a73e155981cdb4f8d9e76d79141c"
+  }
+}
