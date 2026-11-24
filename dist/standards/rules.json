@@ -1,0 +1,2125 @@
+[
+ {
+  "rule_id": "BODY-01",
+  "part_group": "BODY",
+  "rule_title": "성음 청윤·여운·유성유음",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "향후 음성 분석 모듈(v2) 연동 대상",
+  "classic_ids": [
+   "CLS-02",
+   "CLS-01",
+   "CLS-06"
+  ],
+  "classics_summary": "《太清》·《大統賦》·《冰鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "성음 청윤·여운·유성유음 (종소리 같은 울림, 말끝의 여운)",
+  "original_quote": "「顏如冠玉，聲若撞鐘。」「開談若含情，話終多餘響，不惟雅人，兼稱國士」「大貴之相有三曰聲曰神曰氣蓋聲清則神清」",
+  "edition_location": "《人倫大統賦》 권상; 《冰鑑》 〈聲音章〉; 《太清神鑑》 권2",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》·《月波洞中記》·《人倫大統賦》 → 《神相全編》·《冰鑑》",
+  "literal_translation": "소리가 종을 치는 듯하고, 말을 열면 정이 담기고 말끝에 여운이 많으면 국사라 일컫는다. 소리가 맑으면 신과 기도 맑다.",
+  "modern_summary": "맑고 안정된 공명과 차분한 발성·말끝 마무리는 신뢰감과 리더십 인상을 강하게 높인다.",
+  "translation_note": "",
+  "traditional_verdict": "최상길(귀격·신뢰·리더십)",
+  "service_fit": "사용 가능 (음성 모달 필요)",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "음성모달(별도)",
+  "metric_ids": [
+   "MET-20"
+  ],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "BODY-02",
+  "part_group": "BODY",
+  "rule_title": "행보 침온·좌여산·요슬 금기",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "자가 체크 및 자세 코칭 카드",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-03"
+  ],
+  "classics_summary": "《神相全編》 5권·《玉管》",
+  "classics_unmapped": [],
+  "feature_condition": "행보 침온·좌여산 (물 흐르듯 흔들림 없는 걸음, 산 같은 착좌, 다리 떨기 금기)",
+  "original_quote": "「貴人之行，如水之流下而體不搖。」「坐欲如山，行欲如水，體欲重，步欲舒……木搖葉落，人搖財散。」",
+  "edition_location": "《神相全編》 권5 〈相行論/相坐〉(635권)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局》(“行似龍騰…坐如虎踞”) → 《神相全編》 5권",
+  "literal_translation": "귀인의 걸음은 물이 아래로 흐르듯 몸이 흔들리지 않는다. 앉음은 산 같고 걸음은 물 같아야 하며, 나무가 흔들리면 잎이 떨어지듯 사람이(무릎을) 흔들면 재물이 흩어진다.",
+  "modern_summary": "안정된 보행 자세와 침착한 착좌 습관은 내면의 평정심과 신뢰·성실 인상을 형성한다.",
+  "translation_note": "",
+  "traditional_verdict": "길(부귀·안정) vs 흉(산만·재산)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "영상모달(별도)",
+  "metric_ids": [
+   "MET-20"
+  ],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "BODY-03",
+  "part_group": "BODY",
+  "rule_title": "정태 사태 수양 (약·광·소란·주선)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "대화·관계 매너 코칭 카드",
+  "classic_ids": [
+   "CLS-06"
+  ],
+  "classics_summary": "《冰鑑》 〈情態章〉",
+  "classics_unmapped": [],
+  "feature_condition": "정태(情態) 사태 수양 (약·광·소란·주선 4태의 절제와 진정성)",
+  "original_quote": "「弱而不媚，狂而不譁，疏懶而真誠，周旋而健舉，皆能成器；反此，敗類也。」",
+  "edition_location": "《冰鑑》 〈情態章第四〉(zh.wikisource.org/zh-hant/冰鑑)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《冰鑑》 독자 체계화",
+  "literal_translation": "부드러우되 아첨하지 않고, 호방하되 떠들썩하지 않으며, 털털하되 진실하고, 사교적이되 당당하면 모두 큰 그릇을 이룬다.",
+  "modern_summary": "타고난 기질 유형 자체가 아니라 각 기질의 과잉을 절제하고 진정성을 지킬 때 사회적 신뢰와 성취를 얻는다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(성기·대인 신뢰)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "정성(행동관찰)",
+  "metric_ids": [
+   "MET-20"
+  ],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "BODY-04",
+  "part_group": "BODY",
+  "rule_title": "식상 및 절식·소식 개운론",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "극단 단식 금지, 규칙·적정 식습관 안내",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-10",
+   "CLS-12"
+  ],
+  "classics_summary": "《神相全編》·《鐵關刀》·《南北相法》",
+  "classics_unmapped": [],
+  "feature_condition": "식상(食相) 및 절식·소식 개운론 (단정한 식사 태도·음식 절제)",
+  "original_quote": "「貴人飲食，易容受而吞咽無聲……飲食有節」「生涯の吉凶ことごとく食より起る」「命は食に在り」",
+  "edition_location": "《神相鐵關刀》 권3 〈相飲食秘訣〉; 《神相全編》 권5 〈相善〉; 일본 《南北相法脩身錄》",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《神相全編》 5권(〈論食〉·〈相善〉) → 《鐵關刀》; 일본 미즈노 난보쿠 독자 체계화",
+  "literal_translation": "귀인은 소리 내지 않고 단정히 먹으며 음식에 절도가 있다. 평생의 길흉은 모두 식(食)에서 일어나며 명은 식에 있다.",
+  "modern_summary": "과식·폭식을 절제하고 규칙적·단정하게 식사하는 습관은 건강과 자기 통제력을 길러 장기 운세를 개선한다.",
+  "translation_note": "",
+  "traditional_verdict": "길(장수·복록·개운)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "정성(자가설문)",
+  "metric_ids": [
+   "MET-20"
+  ],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "BROW-01",
+  "part_group": "BROW",
+  "rule_title": "보수관 성(청장·과목입빈)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "안경 미착용 조건 산출",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-01"
+  ],
+  "classics_summary": "《神相全編》 2권·《大統賦》",
+  "classics_unmapped": [],
+  "feature_condition": "보수관 성(成): 청수하고 길어 눈을 넘고 귀밑머리로 향함",
+  "original_quote": "「眉須要寬廣清長。雙分入鬢。或如懸犀新月之樣。首尾豐盈。高居額中。乃為「保壽」官成。」「短不及目者貧賤，長能過眼者寵榮。」",
+  "edition_location": "《神相全編》 권2 〈保壽官〉(632권); 《人倫大統賦》 권상",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人倫大統賦》·《太清神鑑》 → 《神相全編》 2권 집성",
+  "literal_translation": "눈썹은 넓고 맑고 길어 양쪽으로 갈라져 귀밑으로 들어가고 앞뒤가 풍성하며 이마에 높게 자리하면 보수관이 이룬 것이다. 눈보다 짧으면 빈천하고 눈을 넘으면 총영하다.",
+  "modern_summary": "눈 길이보다 약간 길고 결이 정돈되며 눈과 적당한 간격을 둔 눈썹은 온화함·신뢰감·지속력을 상징한다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(수명·명예·형제 화목)",
+  "service_fit": "사용 가능",
+  "measurability": "정량",
+  "measurability_raw": "정량",
+  "metric_ids": [
+   "MET-05"
+  ],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "BROW-02",
+  "part_group": "BROW",
+  "rule_title": "신월미·유엽미·미채",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "부드러운 인상·문예 기질 해설",
+  "classic_ids": [
+   "CLS-02",
+   "CLS-05",
+   "CLS-06"
+  ],
+  "classics_summary": "《太清》·《神相全編》·《冰鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "신월미·유엽미·와잠미·미채 (초승달형·버들잎형·광택)",
+  "original_quote": "「眉秀而清四海聞名，眉如初月衣食不缺。」「眉尚彩，彩者，杪處反光是也。」",
+  "edition_location": "《太清神鑑》 사고본; 《冰鑑》 〈鬚眉章〉",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》·《廣鑑集》 → 《神相全編》 2권·《冰鑑》 재수록",
+  "literal_translation": "눈썹이 빼어나고 맑으면 사해에 이름이 나고 초승달 같으면 의식이 부족하지 않다. 눈썹은 광채(彩)를 숭상하니 끝에서 빛이 반사되는 것이다.",
+  "modern_summary": "부드러운 곡선과 윤기 있는 모질을 갖춘 눈썹은 총명함과 문아한 인상을 형성한다.",
+  "translation_note": "",
+  "traditional_verdict": "길(총명·문예·의식 풍족)",
+  "service_fit": "사용 가능",
+  "measurability": "정량",
+  "measurability_raw": "정량(곡률)",
+  "metric_ids": [
+   "MET-06"
+  ],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "BROW-03",
+  "part_group": "BROW",
+  "rule_title": "미농·호미·미골 능기",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "눈빛 조합 조건 필수(추진력 vs 강직)",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《神相全編》·《五總龜》 vs 현대",
+  "classics_unmapped": [
+   "五總龜"
+  ],
+  "feature_condition": "미농·호미·미골 능기 (짙고 굵은 눈썹·눈썹뼈 돌출)",
+  "original_quote": "「眉黑稠濃密，主淹留蹇滯久困」「眉骨尖峻顯露也，則主人麤鹵……性暴好鬥」 (麤=粗; 현대 홍콩파 강론은 원문 미확인·요지 대조)",
+  "edition_location": "《神相全編》 권2 〈保壽官〉(632권, 《五總龜》·《萬金相》 인용); 현대 홍콩파(소민봉)",
+  "text_layer": [
+   "본문",
+   "주석",
+   "현대 덧붙임"
+  ],
+  "text_layer_raw": "본문+주석 vs 현대",
+  "first_source": "《五總龜》·《太清神鑑》 → 《神相全編》 2권; 현대 재해석 분화",
+  "literal_translation": "눈썹이 검고 빽빽하면 오래 막히고 곤궁하다. 눈썹뼈가 뾰족히 드러나면 거칠고 다투기를 좋아한다.",
+  "modern_summary": "고전은 과도한 농미·눈썹뼈 돌출을 강폭·정체로 경계했으나, 호미(虎眉)의 대범함이나 현대 홍콩파의 관찰력·추진력으로 긍정 재해석하는 학파도 공존한다.",
+  "translation_note": "",
+  "traditional_verdict": "흉(강폭·정체) vs 길(관찰력·추진력)",
+  "service_fit": "학파별 해석",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "BROW-04",
+  "part_group": "BROW",
+  "rule_title": "교미·팔자미·압안미",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "요절·고빈 순화 + 비침습 눈썹 정돈 연결",
+  "classic_ids": [
+   "CLS-02",
+   "CLS-05",
+   "CLS-06"
+  ],
+  "classics_summary": "《太清》·《神相全編》·《冰鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "교미(연미)·팔자미·압안미 (양미간 연결·끝 처짐·눈 누름)",
+  "original_quote": "「八字眉分一生孤貧，眉頭相連夀短不延」「眉緊緊貼而與眼相連不斷者，是羅計二星侵犯太陰太陽」「下垂者，最下。」 (夀=壽)",
+  "edition_location": "《太清神鑑》 사고본; 《神相全編》 권2 〈保壽官〉(632권, 《廣鑑集》 인용); 《冰鑑》 〈鬚眉章〉",
+  "text_layer": [
+   "본문",
+   "인용"
+  ],
+  "text_layer_raw": "본문+인용",
+  "first_source": "《太清神鑑》·《廣鑑集》·《人倫大統賦》 → 《神相全編》·《冰鑑》",
+  "literal_translation": "팔자눈썹은 평생 외롭고 가난하며 미두가 이어지면 수명이 짧다. 눈썹이 눈에 바짝 붙어 누르면 재앙이 온다.",
+  "modern_summary": "미간이 막히거나 눈썹이 눈을 누르고 끝이 심하게 처지면 답답하거나 우울한 인상을 주며, 정돈(修眉)으로 개선 여지가 크다. (수명·고빈 문구 순화)",
+  "translation_note": "",
+  "traditional_verdict": "흉(답답함·고집·재위)",
+  "service_fit": "표현 순화 후 사용 (A-3 정돈법 연결)",
+  "measurability": "정량",
+  "measurability_raw": "정량",
+  "metric_ids": [
+   "MET-06"
+  ],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "BROW-06",
+  "part_group": "BROW",
+  "rule_title": "개운 눈썹 메이크업·디자인",
+  "status": "현대 해석",
+  "v1_included": true,
+  "trust_score": 2,
+  "exclusion_reasons": [],
+  "service_note": "[현대 해석] 분리(문신 시술 알선 금지)",
+  "classic_ids": [],
+  "classics_summary": "현대 한·중·일 관상 미용",
+  "classics_unmapped": [],
+  "feature_condition": "",
+  "original_quote": "",
+  "edition_location": "",
+  "text_layer": [],
+  "text_layer_raw": "",
+  "first_source": "",
+  "literal_translation": "",
+  "modern_summary": "",
+  "translation_note": "",
+  "traditional_verdict": "",
+  "service_fit": "",
+  "measurability": "정량",
+  "measurability_raw": "정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "CHEEK-01",
+  "part_group": "CHEEK",
+  "rule_title": "양관 풍륭유육·좌토성",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "코(중악)와의 조화 조합 설명",
+  "classic_ids": [
+   "CLS-10",
+   "CLS-06",
+   "CLS-01"
+  ],
+  "classics_summary": "《鐵關刀》 3권·《冰鑑》·《大統賦》",
+  "classics_unmapped": [],
+  "feature_condition": "양관 풍륭유육·좌토성 (광대가 살에 감싸여 코를 보좌)",
+  "original_quote": "「顴為兩岳，所以佐土星而行運也；無顴中運不發，縱有鼻亦為無輔，必須兩顴中聳有肉也。」「顴骨豐起」「兩顴骨主職權」",
+  "edition_location": "《神相鐵關刀》 권3 〈相顴秘訣〉(zh.wikisource.org/zh-hant/神相鐵關刀); 《冰鑑》 〈神骨章〉; 《人倫大統賦》",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《月波洞中記》·《人倫大統賦》 → 《冰鑑》·《鐵關刀》",
+  "literal_translation": "광대는 동서 양악으로 토성(코)을 도와 운을 행하니, 광대가 없으면 중운이 발하지 못하고 코가 있어도 보좌가 없다. 반드시 살이 감싸며 중앙에 솟아야 한다.",
+  "modern_summary": "뼈가 과도하게 날카롭지 않고 살집과 조화롭게 지지하는 광대는 직무 권한, 사회적 지원망, 중년 실행력을 뒷받침한다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(권위·중년 보좌)",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "정량/반정량",
+  "metric_ids": [
+   "MET-12"
+  ],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "CHEEK-02",
+  "part_group": "CHEEK",
+  "rule_title": "법령문 심장·단정 (팔자주름)",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "고전 권위/장수 vs 현대 미용 인식 병기",
+  "classic_ids": [
+   "CLS-01",
+   "CLS-05"
+  ],
+  "classics_summary": "《人倫大統賦》·《神相全編》 8권",
+  "classics_unmapped": [],
+  "feature_condition": "법령문(팔자주름) 심장·단정 (입가로 파고들지 않고 길게 뻗음)",
+  "original_quote": "「法令深者嚴肅……法令，乃鼻之左右紋也。若其紋理深長者，為人敦重嚴肅，又有遐齡之壽。」",
+  "edition_location": "《神相全編》 권8 〈人倫大統賦下〉(638권); 《人倫大統賦》 권하",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "본문+주석",
+  "first_source": "《人倫大統賦》(금) 원문+주석 → 《神相全編》 8권 재수록",
+  "literal_translation": "법령이 깊으면 엄숙하니, 코 좌우의 주름이 깊고 길면 돈중하고 엄숙하며 장수한다.",
+  "modern_summary": "고전은 뚜렷하고 균형 잡힌 법령을 권위·규율·원숙함의 상징으로 긍정하나, 현대 미용 관점에서는 노화 징후로 기피되어 인식 차가 크다.",
+  "translation_note": "",
+  "traditional_verdict": "길(엄숙·장수·권위)",
+  "service_fit": "학파별 해석 (미용 관점 대비 안내)",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크(주름)",
+  "metric_ids": [
+   "MET-18"
+  ],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "CHEEK-03",
+  "part_group": "CHEEK",
+  "rule_title": "관골 첨로·횡생 및 여성 고관",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "극부·자녀 단정 배제, 방어력·주도성 안내",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-06"
+  ],
+  "classics_summary": "《神異賦》·《冰鑑》 vs 현대",
+  "classics_unmapped": [],
+  "feature_condition": "관골 첨로·횡생 및 여성 고관 (살 없이 뾰족·돌출)",
+  "original_quote": "「面肉橫生性必凶。(註)面肉即顴骨，與肉俱露而橫生者，其性必凶暴。」「顴與眼爭，子嗣不立。」",
+  "edition_location": "《神相全編》 권6 〈神異賦〉(636권); 《冰鑑》 〈神骨章〉",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "본문+주석",
+  "first_source": "《玉管照神局》(“顴骨尖高者不自由”) → 《神相全編》·《冰鑑》",
+  "literal_translation": "광대뼈가 살과 함께 드러나 가로로 뻗으면 성정이 흉폭하다. 광대가 눈과 다투면 자식이 서지 않는다.",
+  "modern_summary": "고전은 살집 없이 돌출된 광대를 강한 공격성·대인 마찰로 경계했으나, 현대(홍콩·한국)는 여성의 가로 광대를 ‘역경 방어력·자기주도성’으로 재해석한다.",
+  "translation_note": "",
+  "traditional_verdict": "흉(마찰) vs 중립(방어력·주도성)",
+  "service_fit": "학파별 해석 (성차별·자녀 단정 배제)",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [
+   "MET-12"
+  ],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "CHEEK-04",
+  "part_group": "CHEEK",
+  "rule_title": "이후견시·사각턱 하악각 발달",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "교탐·배신 순화, 지구력·추진력 양면 안내",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《神異賦》 vs 현대 소민봉·한국",
+  "classics_unmapped": [],
+  "feature_condition": "이후견시(耳後見腮)·사각턱 하악각 발달",
+  "original_quote": "「腮見耳後，心地狡貪。……(註)腮即頤也，頤骨不宜太闊露。」",
+  "edition_location": "《神相全編》 권6 〈神異賦〉(636권, NLC 《麻衣相法》 2권 대조)",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "본문+주석",
+  "first_source": "《神異賦》 → 《神相全編》 6권·《麻衣相法》 2권 재수록",
+  "literal_translation": "귀 뒤에서 턱뼈(腮)가 보이면 심지가 교활하고 탐욕스럽다. 턱뼈는 지나치게 넓게 드러나지 않아야 한다.",
+  "modern_summary": "고전은 귀 뒤로 도드라진 하악각을 배신·집착의 흉상으로 보았으나, 현대 홍콩파(소민봉)는 강한 인내력·역경 돌파력·비밀 유지 능력으로 양면적 해석을 제시한다. (교탐 단정 순화)",
+  "translation_note": "",
+  "traditional_verdict": "흉(집착·변심) vs 중립(지구력·인내)",
+  "service_fit": "학파별 해석 (순화 후 사용)",
+  "measurability": "정량",
+  "measurability_raw": "정량(하악폭비)",
+  "metric_ids": [
+   "MET-13"
+  ],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "CHIN-01",
+  "part_group": "CHIN",
+  "rule_title": "지각방원·풍후조상 (노복궁)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "만년 안정·포용·통솔력 해설",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-03"
+  ],
+  "classics_summary": "《神異賦》·《玉管》·《神相全編》",
+  "classics_unmapped": [],
+  "feature_condition": "지각방원·풍후조상 (북악·노복궁: 턱이 둥글고 탄탄하며 위를 받침)",
+  "original_quote": "「地閣方圓，晚歲榮枯定取。」「頦為地閣，見晚歲之規模。豐厚者，富饒，尖削者，貧薄。」「地閣濶厚自有倉庫奴婢」 (濶=闊)",
+  "edition_location": "《神相全編》 권6 〈神異賦〉(636권); 《玉管照神局·風鑑》",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "본문+주석",
+  "first_source": "《玉管照神局》·《神異賦》 → 《神相全編》 1·6권",
+  "literal_translation": "지각이 모나고 둥글면 말년의 영고를 정할 수 있다. 풍후하면 부요하고 뾰족히 깎이면 빈박하다. 지각이 넓고 두터우면 창고와 아랫사람이 따른다.",
+  "modern_summary": "안정적이고 적당히 둥근 하관은 만년 생활 기반, 조직 통솔력, 정서적 안정감을 상징한다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(만년운·포용·통솔)",
+  "service_fit": "사용 가능",
+  "measurability": "정량",
+  "measurability_raw": "정량(하정·턱각)",
+  "metric_ids": [
+   "MET-16"
+  ],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "CHIN-02",
+  "part_group": "CHIN",
+  "rule_title": "승장 심명 (承漿)",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "고전 만년운 vs 현대 소화·음주 절제 병기",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《石室賦》·《神相全編》 vs 소민봉",
+  "classics_unmapped": [
+   "石室賦"
+  ],
+  "feature_condition": "승장(아랫입술 아래 오목한 부위) 심명",
+  "original_quote": "「承漿深兮地閣厚，三停等兮日月光。」「承漿地閣，管盡末年。」",
+  "edition_location": "《神相全編》 권9 〈袁柳莊人象賦〉(639권); 《麻衣相法·石室賦》(ctext.org/wiki.pl?if=gb&chapter=393397)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《石室賦》 → 《神相全編》 1·9권; 현대 홍콩파(소민봉) 확장",
+  "literal_translation": "승장이 깊고 지각이 두터우면 복수가 깃든다. 승장과 지각은 말년(61세 이후)을 총괄한다.",
+  "modern_summary": "고전은 아랫입술 아래 승장의 적당한 깊이를 만년운과 수용력의 지표로 보며, 현대 홍콩파는 주량 및 소화 습관과 연결한다.",
+  "translation_note": "",
+  "traditional_verdict": "길(만년 수용력)",
+  "service_fit": "학파별 해석",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(측면)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "CHIN-03",
+  "part_group": "CHIN",
+  "rule_title": "지각 첨삭·왜사·후퇴턱",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "고전 만년 보완 vs 현대 V라인·사상형 병기",
+  "classic_ids": [
+   "CLS-03",
+   "CLS-05"
+  ],
+  "classics_summary": "《玉管》·《神相全編》 vs 현대 심미",
+  "classics_unmapped": [],
+  "feature_condition": "지각 첨삭·왜사·후퇴턱 (턱이 좁고 뾰족하거나 뒤로 물러남)",
+  "original_quote": "「郎郎當當者地閣瘦尖」「地閣尖斜，受恩深而反成怨恨」「額闊頤尖，迍否還從晚景」",
+  "edition_location": "《玉管照神局》 권상 〈呂洞賓賦〉; 《神相全編》 권1 〈十二宮訣·奴僕/福德宮〉",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局》 → 《神相全編》 1·6권",
+  "literal_translation": "지각이 여위고 뾰족하면 안정이 없고, 뾰족하고 기울면 말년에 막힘이 있다.",
+  "modern_summary": "고전은 뾰족한 턱을 만년 안정성 저하로 경계하나, 현대 한국 심미 기준(Jang et al. 2017)과 서양 3분법에서는 ‘사상형(지적·예술적·민첩함)’으로 긍정 해석된다.",
+  "translation_note": "",
+  "traditional_verdict": "흉(만년 불안) vs 길(지적·심미)",
+  "service_fit": "학파별 해석 (현대 심미 대비 안내)",
+  "measurability": "정량",
+  "measurability_raw": "정량(턱끝각)",
+  "metric_ids": [
+   "MET-16"
+  ],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "CHIN-04",
+  "part_group": "CHIN",
+  "rule_title": "중이풍함 (이중턱·풍만 하관)",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "고전 복덕 vs 현대 건강 체지방 균형 병기",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《神異賦》·《神相全編》 6·9권",
+  "classics_unmapped": [],
+  "feature_condition": "중이풍함(重頤豐頷: 두텁고 겹쳐진 턱·넓은 턱선)",
+  "original_quote": "「重頤豐頷，北方之人貴且強。」「眉圓背負兮重閣豐頤」",
+  "edition_location": "《神相全編》 권6 〈神異賦〉(636권); 권9 〈袁柳莊人象賦〉(639권)",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "본문+주석",
+  "first_source": "《神異賦》 → 《神相全編》 6·9권",
+  "literal_translation": "턱이 겹치고 풍만하면 북방 사람은 귀하고 강하다. 겹턱과 풍만한 하관은 여성에게도 귀격이다.",
+  "modern_summary": "고전은 풍만한 하관을 부유함과 말년 복덕으로 평가하나, 현대 건강·인상학에서는 과도한 안면 지방도와 적정 체중 균형을 함께 고려한다.",
+  "translation_note": "",
+  "traditional_verdict": "길(부귀·만년 안락)",
+  "service_fit": "학파별 해석",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(지방도)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "EAR-01",
+  "part_group": "EAR",
+  "rule_title": "채청관 성(윤곽·성두곽·첩뇌이)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "478점 미지원 → 자가선택/v2 귀모델 연계",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-02"
+  ],
+  "classics_summary": "《神相全編》 2권·《太清》",
+  "classics_unmapped": [],
+  "feature_condition": "채청관 성(成): 윤곽분명·성두곽·첩뇌이 (정면에서 귀가 들뜨지 않고 단단함)",
+  "original_quote": "「耳須要色鮮，高聳過於眉，輪廓完成，貼肉敦厚，風門寬大者，謂之「採聽官成。」」「輪為城，內為廓。城兜廓吉，廓兜城凶。」「對面不見耳，問是誰家子。」",
+  "edition_location": "《神相全編》 권2 〈採聽官〉(632권, 《太清神鑑》 인용)",
+  "text_layer": [
+   "본문",
+   "인용"
+  ],
+  "text_layer_raw": "본문+인용",
+  "first_source": "《太清神鑑》·《許負相耳》 → 《神相全編》 2·4권",
+  "literal_translation": "귀는 색이 선명하고 눈썹보다 높으며 윤곽이 완성되고 살에 밀착해 두터우며 귀구멍이 넓으면 채청관이 이룬 것이다. 바깥 테두리(輪)가 안쪽 뼈(廓)를 감싸면 길하고 반대면 흉하다. 정면에서 귀가 안 보이면 귀한 집 자제다.",
+  "modern_summary": "귓바퀴 구조가 뚜렷하고 머리에 단단히 붙은 귀는 경청 능력·안정된 기반·초년 복덕을 상징한다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(총명·부귀·안정)",
+  "service_fit": "사용 가능 (별도 귀 검출 필요)",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(귀모델)",
+  "metric_ids": [
+   "MET-17"
+  ],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "EAR-02",
+  "part_group": "EAR",
+  "rule_title": "수주조구·후대 (복귀/福耳)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "한·중·일 최상위 합의 길상",
+  "classic_ids": [
+   "CLS-02",
+   "CLS-05",
+   "CLS-01"
+  ],
+  "classics_summary": "《太清》·《神相全編》·《大統賦》",
+  "classics_unmapped": [],
+  "feature_condition": "수주조구·후대(복귀: 귓불이 두툼하고 입 쪽을 향함)",
+  "original_quote": "「耳有垂珠富貴雙居，輪廓皆成一世豐榮。」「輪廓分明，聰悟垂珠朝口者，主財壽。」",
+  "edition_location": "《太清神鑑》 사고본; 《神相全編》 권4 〈相耳〉(634권); 《人倫大統賦》 권하",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》·《人倫大統賦》 → 《神相全編》 2·4·9권",
+  "literal_translation": "귀에 드리운 구슬(귓불)이 있으면 부귀가 함께 머물고, 귓불이 입을 향하면 재물과 수명을 얻는다.",
+  "modern_summary": "도톰하고 부드럽게 내려온 귓불(복귀)은 한·중·일 모두에서 풍요와 온화한 인복의 상징으로 일치한다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(재복·수복·인복)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(귀모델)",
+  "metric_ids": [
+   "MET-17"
+  ],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "EAR-03",
+  "part_group": "EAR",
+  "rule_title": "이고어미·이백과면",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "명망·학식 상징 해설",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-06"
+  ],
+  "classics_summary": "《東坡志林》·《神相全編》·《冰鑑》",
+  "classics_unmapped": [
+   "東坡志林"
+  ],
+  "feature_condition": "이고어미·이백과면 (귀 상단이 눈썹 이상·귀 색이 얼굴보다 맑고 희다)",
+  "original_quote": "「耳高眉一寸，永不受貧困。」「耳白過面，終身錢穀」「白或過面，主聲譽之飛揚」",
+  "edition_location": "《神相全編》 권2 〈採聽官〉(632권, 《萬金相》·《大統賦》 인용); 《冰鑑》 〈容貌章〉; 송 소식 《東坡志林》",
+  "text_layer": [
+   "본문",
+   "인용"
+  ],
+  "text_layer_raw": "본문+인용",
+  "first_source": "《東坡志林》(북송 구양수 일화)·《人倫大統賦》 → 《神相全編》·《冰鑑》",
+  "literal_translation": "귀가 눈썹보다 한 치 높으면 영원히 빈곤을 겪지 않는다. 귀가 얼굴보다 희면 평생 명성과 재곡이 따른다.",
+  "modern_summary": "귀 위치가 높고 안색보다 맑고 밝은 혈색을 띠면 지적 성취와 대외 평판이 높다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(명망·학식)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(귀+색)",
+  "metric_ids": [
+   "MET-17"
+  ],
+  "remedy_ids": [
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "EAR-04",
+  "part_group": "EAR",
+  "rule_title": "이반·전우이·칼귀(무이주)",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "파조·빈천 순화 → 독립·자수성가형",
+  "classic_ids": [
+   "CLS-02",
+   "CLS-05"
+  ],
+  "classics_summary": "《太清》·《神相全編》 vs 현대",
+  "classics_unmapped": [],
+  "feature_condition": "이반·전우이·무이주(칼귀: 귓바퀴 뒤집힘·귓불 없음)",
+  "original_quote": "「耳返賣盡田産，耳如箭翅貧窮破祖」「反無珠而不貼肉兮，雖見成而不久。」",
+  "edition_location": "《太清神鑑》 사고본; 《神相全編》 권9 〈袁柳莊人象賦〉(639권)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》·《五總龜》 → 《神相全編》 2·4·9권",
+  "literal_translation": "귀가 뒤집히면 전답을 다 팔고 화살깃 같으면 조업을 깬다. 귓불 없이 들뜨면 이룬 것을 오래 지키지 못한다.",
+  "modern_summary": "고전은 귓바퀴가 뒤집히거나 귓불이 없는 형태를 유산 유지 어려움으로 보았으나, 현대에는 독립적 개척 성향·자수성가형으로 재해석한다. (파산 단정 순화)",
+  "translation_note": "",
+  "traditional_verdict": "흉(파조) vs 중립(독립·자수성가)",
+  "service_fit": "학파별 해석 (순화 후 사용)",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(귀모델)",
+  "metric_ids": [
+   "MET-17"
+  ],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "EYE-01",
+  "part_group": "EYE",
+  "rule_title": "감찰관 성(흑백분명·장신·평정)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "2D 사진의 ‘신(神)’ 한계 고지",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-06",
+   "CLS-01"
+  ],
+  "classics_summary": "《神相全編》·《冰鑑》·《大統賦》",
+  "classics_unmapped": [],
+  "feature_condition": "감찰관 성(成): 흑백분명·장신불로·시첨평정 (눈빛 수렴·안정)",
+  "original_quote": "「眼須要含藏不露，黑白分明，瞳子端定，光彩射人，或細長極寸，乃為「監察官成。」」「視瞻平正，為人剛介平心。」",
+  "edition_location": "《神相全編》 권2 〈監察官〉(632권); 권6 〈神異賦〉(636권); 《人倫大統賦》 권상",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《月波洞中記》·《太清神鑑》·《人倫大統賦》 → 《神相全編》·《冰鑑》 총합",
+  "literal_translation": "눈은 신을 감추어 드러내지 않고 흑백이 분명하며 동자가 바르고 안정되며 광채가 사람을 쏘거나 가늘고 길어 1촌에 이르면 감찰관이 이룬 것이다. 시선이 바르면 강직하고 공정하다.",
+  "modern_summary": "맑은 눈동자 대비, 안정된 응시, 과하지 않은 안광은 판단력과 신뢰감의 최상위 핵심 지표다.",
+  "translation_note": "",
+  "traditional_verdict": "최상길(지혜·귀격·신뢰)",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(대비/시선)",
+  "metric_ids": [
+   "MET-20"
+  ],
+  "remedy_ids": [
+   "REM-QI-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "EYE-02",
+  "part_group": "EYE",
+  "rule_title": "세장수목·용안·봉안",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "연령대별 EAR 백분위(표 A4-2) 보정",
+  "classic_ids": [
+   "CLS-01",
+   "CLS-05"
+  ],
+  "classics_summary": "《大統賦》·《神相全編》 3·9권",
+  "classics_unmapped": [],
+  "feature_condition": "세장수목·용안·봉안 (길고 수려하며 눈꼬리가 정돈됨)",
+  "original_quote": "「龍睛大而光明兮，鳳睛秀而入鬢長。神收斂而澄徹兮，朱門顯達乎侯王。」「後尾有如刀裁，文斯博雅」",
+  "edition_location": "《神相全編》 권9 〈袁柳莊人象賦〉(639권); 《人倫大統賦》 권상",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人倫大統賦》·《玉管照神局》 → 《神相全編》 3·9권",
+  "literal_translation": "용의 눈은 크고 밝으며 봉황의 눈은 수려하고 길게 귀밑으로 향한다. 신이 수렴되고 맑으면 고귀하게 현달한다. 눈꼬리가 칼로 자른 듯하면 문장이 박아하다.",
+  "modern_summary": "가로 폭이 길고 안검선이 선명한 눈매는 침착한 전략성과 지적 세련미를 전달한다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(문장·귀격)",
+  "service_fit": "사용 가능",
+  "measurability": "정량",
+  "measurability_raw": "정량(EAR)",
+  "metric_ids": [
+   "MET-07"
+  ],
+  "remedy_ids": [
+   "REM-QI-02"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "EYE-03",
+  "part_group": "EYE",
+  "rule_title": "좌우 대소안·짝눈 (음양/자웅안)",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "부모상·단명 제거, Roll <2° 게이트 필수",
+  "classic_ids": [
+   "CLS-02",
+   "CLS-04"
+  ],
+  "classics_summary": "《太清》·《月波》 vs 현대 한·일",
+  "classics_unmapped": [],
+  "feature_condition": "좌우 대소안·짝눈 (음양안·자웅안)",
+  "original_quote": "「左眼小而右眼髙，父母必定㓜年拋；右眼小而左眼反，家財宮中多破散。」 (髙=高, 㓜=幼)",
+  "edition_location": "《太清神鑑》 사고본; 《月波洞中記·心隱》(“兩眼大小不等…短壽” 요지)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《月波洞中記》·《太清神鑑》 → 《神相全編》 권3 〈陰陽眼〉",
+  "literal_translation": "왼쪽 눈이 작고 오른쪽이 높으면 어린 시절 부모를 여의고, 반대면 가재가 흩어진다.",
+  "modern_summary": "고전은 좌우 눈 크기·높이 비대칭을 불안정·가정 파란으로 보았으나, 현대(한·일·중)에서는 입체적 사고·양면성·상황 적응력(자웅안)으로 재해석된다. (부모 손상·단명 문구 제외)",
+  "translation_note": "",
+  "traditional_verdict": "흉(불안정) vs 중립(양면성·전략성)",
+  "service_fit": "학파별 해석 (비극 문구 제거 후 사용)",
+  "measurability": "정량",
+  "measurability_raw": "정량(비대칭)",
+  "metric_ids": [
+   "MET-08"
+  ],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "EYE-04",
+  "part_group": "EYE",
+  "rule_title": "도화안·애교살·상하 삼백안",
+  "status": "현대 해석",
+  "v1_included": true,
+  "trust_score": 2,
+  "exclusion_reasons": [],
+  "service_note": "[현대 해석] 분리, 고전 원의(자녀·음덕) 병기",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《神相全編》(臥蠶=자녀) vs 현대(연애·집념)",
+  "classics_unmapped": [],
+  "feature_condition": "",
+  "original_quote": "",
+  "edition_location": "",
+  "text_layer": [],
+  "text_layer_raw": "",
+  "first_source": "",
+  "literal_translation": "",
+  "modern_summary": "",
+  "translation_note": "",
+  "traditional_verdict": "",
+  "service_fit": "",
+  "measurability": "정량",
+  "measurability_raw": "정량(홍채비)",
+  "metric_ids": [
+   "MET-09"
+  ],
+  "remedy_ids": [
+   "REM-QI-02"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FACE-01",
+  "part_group": "FACE",
+  "rule_title": "삼정 균등 (三停平等)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "한국인 연령별 백분위(표 A4-2) 보정 필수",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-02"
+  ],
+  "classics_summary": "《神異賦》·《太清》·《神相全編》",
+  "classics_unmapped": [],
+  "feature_condition": "삼정 균등 (상·중·하정 조화, 비왜사·비첨삭 조건)",
+  "original_quote": "「三停平等，一生衣祿無虧。」「不露不麄不枯槁，三停大體求相稱。」 (麄=粗 이체자)",
+  "edition_location": "《神相全編》 권6 〈神異賦〉(《古今圖書集成》 636권, zh.wikisource.org/.../第636卷); 《太清神鑑》 사고본(zh.wikisource.org/.../太清神鑑)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "송 이전 《太清神鑑》·《神異賦》 → 《神相全編》·《麻衣相法》 재수록",
+  "literal_translation": "삼정이 평등하면 평생 의록에 모자람이 없다. 드러나거나 거칠거나 마르지 않고 삼정의 대강이 서로 걸맞기를 구한다.",
+  "modern_summary": "이마·코·턱 세 구간의 균형이 안정적이고 골육이 고르면 생애 전반의 기반이 안정적이다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(초·중·말년 균형)",
+  "service_fit": "사용 가능 (한국인 비율 보정 필수)",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(이마주의)",
+  "metric_ids": [
+   "MET-01"
+  ],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FACE-02",
+  "part_group": "FACE",
+  "rule_title": "오악 조공 (五嶽朝歸)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "다섯 중심 골격 조화 설명",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-02",
+   "CLS-04"
+  ],
+  "classics_summary": "《神異賦》·《太清》·《月波》",
+  "classics_unmapped": [],
+  "feature_condition": "오악 조공 (이마·코·양광대·턱이 중앙 코를 향해 풍만하게 호응)",
+  "original_quote": "「五嶽朝歸，今世錢財自旺。」「五嶽四瀆要相應，或長或短不須論。」",
+  "edition_location": "《神相全編》 권6 〈神異賦〉(636권); 《太清神鑑》 사고본",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "본문+주석",
+  "first_source": "《月波洞中記·河嶽》·《太清神鑑》 → 《神相全編》 1·2·6권 재수록",
+  "literal_translation": "오악이 서로 조회하여 돌아오면 금세의 재물이 저절로 왕성하다. 오악과 사독은 서로 호응함이 중요하니 길고 짧음은 논할 필요가 없다.",
+  "modern_summary": "얼굴의 다섯 중심 골격이 입체적으로 조화를 이루면 절대 길이에 관계없이 추진력과 성취 기반이 탄탄하다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(권위·재물 조화)",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [
+   "MET-02"
+  ],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FACE-03",
+  "part_group": "FACE",
+  "rule_title": "골육 상칭·형신 조화",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "계급어(‘하천’) 제거 후 골격-균형 해설",
+  "classic_ids": [
+   "CLS-01",
+   "CLS-05"
+  ],
+  "classics_summary": "《人倫大統賦》·《神相全編》",
+  "classics_unmapped": [],
+  "feature_condition": "골육 상칭 및 형신 조화 (뼈=군, 살=신하 균형)",
+  "original_quote": "「骨為君肉為臣，骨肉欲其相輔為貴，骨露肉薄者主於下賤」「骨與肉相稱，氣與色相和者，福相也。」",
+  "edition_location": "《人倫大統賦》 사고전서본(zh.wikisource.org/.../人倫大統賦_(四庫全書本))",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "주석+본문",
+  "first_source": "《人倫大統賦》(금) 원문+원 설연년 주 → 《神相全編》 7–8권 재수록",
+  "literal_translation": "뼈는 임금이요 살은 신하로, 뼈와 살이 서로 도우면 귀하고 뼈가 드러나고 살이 얇으면 하천하다. 뼈와 살이 걸맞고 기와 색이 조화로우면 복상이다.",
+  "modern_summary": "골격과 연부조직의 균형, 생기 있는 안색이 함께 갖춰질 때 안정적인 인상을 준다.",
+  "translation_note": "",
+  "traditional_verdict": "길(복상) vs 흉(고빈)",
+  "service_fit": "사용 가능 (계급어 ‘하천’ 순화)",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [
+   "MET-20"
+  ],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FACE-04",
+  "part_group": "FACE",
+  "rule_title": "오행형상 정국·순역합",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "5형 기질 참고(오색 피부색 직결 금지)",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-06",
+   "CLS-03"
+  ],
+  "classics_summary": "《神相全編》·《冰鑑》·《玉管》",
+  "classics_unmapped": [],
+  "feature_condition": "오행형상 정국 및 순·역합 (금방·목수·수비·화첨·토후 + 기색 일치)",
+  "original_quote": "「金形白色喜白，木形瘦喜青，水喜肥黑，火不嫌尖，宜赤色，土喜厚兮色宜黃，此五行正局也。」「木合火，水合木，此順而合……金形帶火則然」",
+  "edition_location": "《神相全編》 권1(631권); 《冰鑑》 권2 〈剛柔章〉(zh.wikisource.org/zh-hant/冰鑑)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局·風鑑》 → 《神相全編》·《冰鑑》 재수록·발전",
+  "literal_translation": "금형은 희고 모나며, 목형은 마르고 푸르며, 수형은 살찌고 검으며, 화형은 뾰족함을 꺼리지 않고 붉으며, 토형은 두텁고 누런 것이 오행 정국이다.",
+  "modern_summary": "얼굴 윤곽과 체질·기색의 조화를 5가지 유형으로 분류하며, 상생(순합)·상극(역합) 조합에 따라 기질이 달라진다. (해석",
+  "translation_note": "불확실: 현대 피부색에 오색 직결 불가)",
+  "traditional_verdict": "정국·순합=부, 정격 역합=대귀",
+  "service_fit": "학파별 해석 (유형론 참고)",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FACE-05",
+  "part_group": "FACE",
+  "rule_title": "한자 십자면형·서양 3분법",
+  "status": "현대 해석",
+  "v1_included": true,
+  "trust_score": 2,
+  "exclusion_reasons": [],
+  "service_note": "[현대 대중 해석] 배지 분리 표기",
+  "classic_ids": [
+   "CLS-08"
+  ],
+  "classics_summary": "《相理衡真》·소민봉(《公篤》 비판)",
+  "classics_unmapped": [
+   "公篤"
+  ],
+  "feature_condition": "",
+  "original_quote": "",
+  "edition_location": "",
+  "text_layer": [],
+  "text_layer_raw": "",
+  "first_source": "",
+  "literal_translation": "",
+  "modern_summary": "",
+  "translation_note": "",
+  "traditional_verdict": "",
+  "service_fit": "",
+  "measurability": "정량",
+  "measurability_raw": "정량",
+  "metric_ids": [
+   "MET-02"
+  ],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FORE-01",
+  "part_group": "FORE",
+  "rule_title": "천정 고광·이마 방활",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "이마 노출률 ≥80% 시 산출",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-01"
+  ],
+  "classics_summary": "《神異賦》·《人倫大統賦》",
+  "classics_unmapped": [],
+  "feature_condition": "천정 고광·이마 방활 (복간·입벽 형태, 무편함·무란문 조건)",
+  "original_quote": "「額方而闊，初主榮華。骨有削偏，早年偃蹇。」「天庭高聳，少年富貴可期。」",
+  "edition_location": "《神相全編》 권6 〈神異賦〉(636권); 《人倫大統賦》 권상",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人倫大統賦》·《神異賦》 → 《神相全編》 재수록",
+  "literal_translation": "이마가 모나고 넓으면 초년에 영화롭고, 뼈가 깎이고 치우치면 일찍 곤궁하다. 천정이 높게 솟으면 소년 부귀를 기약할 수 있다.",
+  "modern_summary": "이마가 적당히 넓고 균형 잡히며 매끄러우면 초년 활동력과 지적 기반이 안정적이다.",
+  "translation_note": "",
+  "traditional_verdict": "길(초년운·지성)",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(이마주의)",
+  "metric_ids": [
+   "MET-03"
+  ],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FORE-02",
+  "part_group": "FORE",
+  "rule_title": "인당 관평명윤 (명궁)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "중립 표정 Blendshape 확인 후 산출",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《神相全編》 1·4권",
+  "classics_unmapped": [],
+  "feature_condition": "인당(명궁) 관평명윤 (양미간 넓고 밝으며 흠결 없음)",
+  "original_quote": "「一命宮，命宮者，居兩眉之間，山根之上，光明如鏡，學問皆通」「印堂為紫炁星……要豐闊平正」 (炁=氣 이체자)",
+  "edition_location": "《神相全編》 권1 〈十二宮訣〉(golla.tw/xs/mianxiang/46205.html 대조, 631권 목차); 권4 〈相印堂〉(634권)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《神相全編》·《麻衣相法》 공통 수록",
+  "literal_translation": "명궁은 양 눈썹 사이 산근 위에 있으니 거울처럼 밝으면 학문이 통한다. 인당은 자기성으로 풍만하고 넓으며 평정해야 한다.",
+  "modern_summary": "미간이 적당히 트이고 매끄러우며 밝은 인상을 주면 포용력·사고 유연성과 대인 호감도가 높다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(지혜·수복·귀인)",
+  "service_fit": "사용 가능",
+  "measurability": "정량",
+  "measurability_raw": "정량+색도",
+  "metric_ids": [
+   "MET-04"
+  ],
+  "remedy_ids": [
+   "REM-QI-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FORE-03",
+  "part_group": "FORE",
+  "rule_title": "인당 천자문 (川字紋)",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "동일 원전 내 양론 병기(사려·리더십)",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《神相全編》 4권(多憂) vs 1권(將相)",
+  "classics_unmapped": [],
+  "feature_condition": "인당 천자문 (미간 세로 주름 3줄 ‘川’자형)",
+  "original_quote": "①「印堂中有三紋直下如「川」字者，主多憂事也。」 ②「有川字紋者，為將相」",
+  "edition_location": "①《神相全編》 권4 〈相印堂〉(634권); ②《神相全編》 권1 〈命宮論〉",
+  "text_layer": [
+   "본문",
+   "증보"
+  ],
+  "text_layer_raw": "본문 vs 論(증보)",
+  "first_source": "동일 총서 《神相全編》 내 권1과 권4의 직접 충돌",
+  "literal_translation": "① 인당에 세 줄이 곧게 내려 ‘川’자 같으면 근심이 많다. ② 천자문이 있으면 장상이 된다.",
+  "modern_summary": "미간 3줄 세로 주름은 사려와 걱정이 깊은 징표(흉)로도, 강한 결단과 책임감을 지닌 리더 징표(길)로도 정반대 해석된다. (해석 충돌)",
+  "translation_note": "",
+  "traditional_verdict": "충돌(다우 vs 장상)",
+  "service_fit": "학파별 해석 (양론 병기)",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크(주름)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "FORE-04",
+  "part_group": "FORE",
+  "rule_title": "인당 현침문·미간 협착",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "극처자 문구 제거, 긴장·고집 순화",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《神相全編》 1·4·9권",
+  "classics_unmapped": [],
+  "feature_condition": "인당 현침문·협착 (미간 세로 1줄 깊은 주름 또는 좁고 꺼짐)",
+  "original_quote": "「懸針印上，骨肉拋離。」「懸針主破，克妻害子」「尖狹貧乏」",
+  "edition_location": "《神相全編》 권9(639권); 권1 〈命宮論〉; 권4 〈相印堂〉(634권)",
+  "text_layer": [
+   "본문",
+   "증보"
+  ],
+  "text_layer_raw": "본문+論",
+  "first_source": "《神相全編》 1·4·9권 반복 수록",
+  "literal_translation": "인당 위 현침문은 골육과 떨어지고 파재하며 처자를 해친다. 뾰족하고 좁으면 빈핍하다.",
+  "modern_summary": "미간이 과도하게 좁거나 깊은 세로 1줄 주름이 잡히면 완고함·긴장·고집으로 대인 마찰을 빚기 쉽다. (원전 극처자 문구 순화 필수)",
+  "translation_note": "",
+  "traditional_verdict": "흉(완고·갈등)",
+  "service_fit": "표현 순화 후 사용 (가족 해악 문구 제거)",
+  "measurability": "정량",
+  "measurability_raw": "정량(미간폭)",
+  "metric_ids": [
+   "MET-04"
+  ],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOLE-01",
+  "part_group": "MOLE",
+  "rule_title": "흑자 위치·색택 원칙(현흉은길)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "위치·색택 2축 해설(‘면무선지’ 오해 교정)",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-10"
+  ],
+  "classics_summary": "《神相全編》 12권·《鐵關刀》",
+  "classics_unmapped": [],
+  "feature_condition": "흑자(점) 총론: 현처다흉·은처다길 및 색택(칠흑·주홍)",
+  "original_quote": "「凡黑子生於顯處多凶，生於隱處多吉。其色黑如漆，赤如朱者，善也；帶赤者主口舌鬥競，帶白者主憂驚刑厄，帶黃者主遺忘失脫。」 (朱/硃 이체자)",
+  "edition_location": "《神相全編》 〈相黑子〉(《古今圖書集成》 642권 목차 대조·인용); 《神相鐵關刀》 권3 〈相血痣秘訣〉",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《神相全編》 권12(642권) 〈論黑子/相黑子〉 → 《相理衡真》·《鐵關刀》",
+  "literal_translation": "무릇 점은 드러난 곳에 나면 흉함이 많고 숨겨진 곳에 나면 길함이 많다. 색이 옻처럼 검거나 주사처럼 붉으면 길하다.",
+  "modern_summary": "점은 위치의 노출 여부와 색의 선명도·윤기를 함께 보며, ‘얼굴 점은 무조건 나쁘다’는 속설은 고전 본문을 과잉 단순화한 것이다.",
+  "translation_note": "",
+  "traditional_verdict": "은처·선명색=길, 현처·탁색=유의",
+  "service_fit": "사용 가능",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크(색소)",
+  "metric_ids": [
+   "MET-18"
+  ],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOLE-02",
+  "part_group": "MOLE",
+  "rule_title": "미중지(미리장주)·이내지",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "숨은 재능·총명 길상 예외",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-01"
+  ],
+  "classics_summary": "《神相全編》 4권·《大統賦》",
+  "classics_unmapped": [],
+  "feature_condition": "미중지(미리장주)·이내지 (눈썹 속·귀 속 숨은 점)",
+  "original_quote": "「耳有黑子，生貴子，主聰明。」「輪靨生乎黑子，智足經邦」 (눈썹 속 점 고전 원문 미확인; 《論眉》 현대 석의 확인)",
+  "edition_location": "《神相全編》 권4 〈相耳〉(634권); 《人倫大統賦》 권하; golla.tw 《論眉》 현대 석의",
+  "text_layer": [
+   "본문",
+   "현대 덧붙임"
+  ],
+  "text_layer_raw": "본문+현대 석의",
+  "first_source": "《人倫大統賦》 → 《神相全編》 4권·12권",
+  "literal_translation": "귀에 검은 점이 있으면 총명하고, 귓바퀴에 점이 있으면 나라를 다스릴 지혜가 있다. (눈썹 속 점은 현대 석의에서 총명·존귀로 풀이).",
+  "modern_summary": "털이나 귓바퀴 속에 감춰진 선명한 점(眉裏藏珠·耳痣)은 숨은 재능과 영민함의 대표적 길상 예외다.",
+  "translation_note": "",
+  "traditional_verdict": "길(총명·숨은 재능)",
+  "service_fit": "사용 가능",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크(색소)",
+  "metric_ids": [
+   "MET-18"
+  ],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOLE-03",
+  "part_group": "MOLE",
+  "rule_title": "눈물점·인당/입가점",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "고전(감정파란) vs 현대(매력·연애) 양론",
+  "classic_ids": [
+   "CLS-05"
+  ],
+  "classics_summary": "《神相全編》 1·12권 vs 현대 한·일",
+  "classics_unmapped": [],
+  "feature_condition": "눈물점(적루지)·인당지·천중지 (안면 핵심 궁위 노출 점)",
+  "original_quote": "「印堂有痣人多厄，食祿定須多退職」「黑子天中及陷紋，退官多厄豈堪論」「黑痣斜紋，到老兒孫有克」",
+  "edition_location": "《神相全編》 권12 〈額紋部相〉(642권); 권1 〈男女宮〉",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《神相全編》 1·12권; 회고록 인용 《麻衣相法》(“滴淚黶”)",
+  "literal_translation": "인당·천중에 점이 있으면 관직 변동과 액이 많고, 누당(눈 밑)에 점·사문이 있으면 자녀·감정 파란이 있다.",
+  "modern_summary": "고전은 인당·눈 밑의 노출 점을 대인 갈등·감정 기복으로 경계했으나, 현대 일본·한국에서는 눈물점을 매력·연애 활성화 지표로 긍정 해석하기도 한다.",
+  "translation_note": "",
+  "traditional_verdict": "흉(갈등·애곡) vs 길(매력·소통)",
+  "service_fit": "학파별 해석 (파탄 문구 순화)",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크(색소)",
+  "metric_ids": [
+   "MET-18"
+  ],
+  "remedy_ids": [
+   "REM-QI-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOLE-04",
+  "part_group": "MOLE",
+  "rule_title": "음즐문·어미문 (눈가 선주름)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "선행·긍정 표정 축적 해설",
+  "classic_ids": [
+   "CLS-06",
+   "CLS-05"
+  ],
+  "classics_summary": "《冰鑑》·《神相全編》 1권",
+  "classics_unmapped": [],
+  "feature_condition": "음즐문(눈 밑/눈꼬리 선한 주름)·어미문",
+  "original_quote": "「須看科名星、陰騭紋為主。」「魚尾及龍宮黃色環遶，主為陰騭紋見，曾懷陰德濟於人，必有果報」 (《冰鑑》 19–46세 눈꼬리 삼차문 상세 한문 원문은 미확인·요지 확인)",
+  "edition_location": "《冰鑑》 〈容貌章〉; 《神相全編》 권1 〈男女宮論〉",
+  "text_layer": [
+   "본문",
+   "증보"
+  ],
+  "text_layer_raw": "본문+論",
+  "first_source": "《神相全編》 1권 → 《冰鑑》 〈容貌章〉",
+  "literal_translation": "과명성과 음즐문을 주로 본다. 눈꼬리·용궁(눈 밑)에 황색 기운이 감돌고 음즐문이 드러나면 남몰래 덕을 베푼 과보가 있다.",
+  "modern_summary": "눈가의 온화한 표정 주름과 밝은 안색은 긍정적 습관·선행이 축적된 만년 복덕의 징표다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(음덕·만년복)",
+  "service_fit": "사용 가능",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크(주름)",
+  "metric_ids": [
+   "MET-18"
+  ],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOLE-06",
+  "part_group": "MOLE",
+  "rule_title": "현대 ‘호쿠로 메이크업’·미인점 연출",
+  "status": "현대 해석",
+  "v1_included": true,
+  "trust_score": 2,
+  "exclusion_reasons": [],
+  "service_note": "[현대 해석] 분리(비침습 메이크업 한정)",
+  "classic_ids": [],
+  "classics_summary": "일본(오카이 조코)·현대 뷰티",
+  "classics_unmapped": [],
+  "feature_condition": "",
+  "original_quote": "",
+  "edition_location": "",
+  "text_layer": [],
+  "text_layer_raw": "",
+  "first_source": "",
+  "literal_translation": "",
+  "modern_summary": "",
+  "translation_note": "",
+  "traditional_verdict": "",
+  "service_fit": "",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOUTH-01",
+  "part_group": "MOUTH",
+  "rule_title": "출납관 성(사자구·앙월구·순홍)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "폐구 무표정 조건 산출",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-07",
+   "CLS-06"
+  ],
+  "classics_summary": "《神相全編》 2권·《麻衣》·《冰鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "출납관 성(成): 구방활·사자구·앙월구·순홍단후",
+  "original_quote": "「口須要方大，脣紅端厚，角弓開大合小，乃為出納官成。」「口闊而方祿千鍾」「口如仰月上朝彎，面白唇紅如抹丹」",
+  "edition_location": "《神相全編》 권2 〈出納官〉(632권); 《冰鑑》 〈容貌章〉; 《麻衣相法》 권2 〈相口〉(buxizhizhou.top/read/mayi-xiangfa/6)",
+  "text_layer": [
+   "본문",
+   "도설"
+  ],
+  "text_layer_raw": "본문+도설詩",
+  "first_source": "《人倫大統賦》·《太清神鑑》 → 《神相全編》·《麻衣相法》·《冰鑑》",
+  "literal_translation": "입은 모나고 크며 입술이 붉고 두터우며 활처럼 열면 크고 닫으면 작아야 출납관이 이룬 것이다. 입꼬리가 초승달처럼 위로 휘고 입술이 붉으면 문장과 부귀를 얻는다.",
+  "modern_summary": "윤곽이 또렷하고 입꼬리가 살짝 올라가며 혈색이 좋은 입매는 소통력·신뢰감·정서적 여유를 준다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(복록·신의·표현력)",
+  "service_fit": "사용 가능",
+  "measurability": "정량",
+  "measurability_raw": "정량",
+  "metric_ids": [
+   "MET-14"
+  ],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOUTH-02",
+  "part_group": "MOUTH",
+  "rule_title": "인중 심장·상협하광",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "연령별 인중 신장 노화 보정 안내",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-01"
+  ],
+  "classics_summary": "《神相全編》 4권·《大統賦》",
+  "classics_unmapped": [],
+  "feature_condition": "인중 심장·상협하광 (깊고 길며 위는 좁고 아래가 넓음)",
+  "original_quote": "「人中者，一身溝洫之象也。……欲長而不欲縮，中深而外闊，直而不斜，闊而下垂者，皆善相也。」「上狹下廣者多子孫。……深而長者長壽」",
+  "edition_location": "《神相全編》 권4 〈人中論〉(634권); 《人倫大統賦》 권하",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人倫大統賦》 → 《神相全編》 권4·9권 재수록",
+  "literal_translation": "인중은 몸의 수로와 같아 길고 오그라들지 않으며 가운데가 깊고 밖이 넓으며 곧아야 선상이다. 위가 좁고 아래가 넓으면 자손이 번성하고 깊고 길면 장수한다.",
+  "modern_summary": "인중의 윤곽이 선명하고 깊으며 곧으면 활력·자기 통제력·신뢰의 징표로 본다. (단, 노화에 따라 인중이 자연 신장됨 유의)",
+  "translation_note": "",
+  "traditional_verdict": "길(신의·활력·후손)",
+  "service_fit": "사용 가능 (수명 단정 제외)",
+  "measurability": "정량",
+  "measurability_raw": "정량(인중비)",
+  "metric_ids": [
+   "MET-15"
+  ],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOUTH-03",
+  "part_group": "MOUTH",
+  "rule_title": "치아 제밀·언불현치",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "정성 자가체크 연계",
+  "classic_ids": [
+   "CLS-06",
+   "CLS-07",
+   "CLS-01"
+  ],
+  "classics_summary": "《冰鑑》·《麻衣》·《大統賦》",
+  "classics_unmapped": [],
+  "feature_condition": "치아 제밀·언불현치 (가지런하고 촘촘하며 말할 때 과도 노출 없음)",
+  "original_quote": "「齒多而固不家食」「言不見齒者，富貴。」「康寧者齊且密……齊如編貝，優登廊廟之賢。」",
+  "edition_location": "《冰鑑》 〈容貌章〉; 《麻衣相法》 권2 〈論齒〉; 《人倫大統賦》 권하",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人倫大統賦》·《玉管照神局》 → 《神相全編》·《麻衣相法》·《冰鑑》",
+  "literal_translation": "치아가 많고 단단하면 집에서 놀지 않고 관직을 얻는다. 말할 때 치아가 드러나지 않으면 부귀하고, 조개를 꿴 듯 가지런하면 현달한다.",
+  "modern_summary": "치열의 정돈과 단정한 구강 표현은 성실성·신중함·언어 절제를 나타낸다.",
+  "translation_note": "",
+  "traditional_verdict": "길(신중·학당·성실)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "MOUTH-04",
+  "part_group": "MOUTH",
+  "rule_title": "복선구·취화구·상하순 두께비",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "빈곤 비하 순화 + 정/욕 현대 해석 병기",
+  "classic_ids": [
+   "CLS-07"
+  ],
+  "classics_summary": "《麻衣》 2권·소민봉",
+  "classics_unmapped": [],
+  "feature_condition": "복선구(입꼬리 처짐)·취화구(입 오므림)·입술 두께 불균형",
+  "original_quote": "「口角深如覆破船……人逢此口多為丐」「口如吹火開不收，嘴尖衣食苦難求」「上下俱厚者，忠信之人。上下俱薄者，妄语下劣。」",
+  "edition_location": "《麻衣相法》 권2 〈相口/論唇〉; 《神相全編》 권9 〈袁柳莊人象賦〉(639권)",
+  "text_layer": [
+   "본문",
+   "도설"
+  ],
+  "text_layer_raw": "본문+도설詩",
+  "first_source": "《人倫大統賦》(“如吹火以寒酸”) → 《神相全編》·《麻衣相法》",
+  "literal_translation": "입꼬리가 엎어진 배처럼 처지면 빈고하고, 불을 부는 듯 오므려지면 의식이 어렵다. 상하 입술이 모두 두터우면 충신하고 얇으면 경박하다.",
+  "modern_summary": "입꼬리가 처지거나 긴장된 입매는 비관적·방어적 인상을 줄 수 있으며, 현대 홍콩파는 윗입술(정)과 아랫입술(욕)의 비중으로 정서 성향을 구분한다. (빈곤·비하 표현 순화)",
+  "translation_note": "",
+  "traditional_verdict": "흉(비관·과묵) vs 중립(정/욕 구분)",
+  "service_fit": "학파별 해석 (순화 후 사용)",
+  "measurability": "정량",
+  "measurability_raw": "정량(입꼬리각)",
+  "metric_ids": [
+   "MET-14"
+  ],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "NOSE-01",
+  "part_group": "NOSE",
+  "rule_title": "심변관 성(단직·현담·준두원풍)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "30 cm 셀카 +30% 왜곡 경고 및 거리 가이드",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-02"
+  ],
+  "classics_summary": "《神相全編》 2·4·6권·《太清》",
+  "classics_unmapped": [],
+  "feature_condition": "심변관 성(成): 비량 단직·현담/절통비·준두 원풍 (재백궁)",
+  "original_quote": "「鼻須要梁柱端直，印堂平闊，山根連印，年壽高隆，準圓庫起，形如懸膽，齊如截筒，色鮮黃明，乃為審辨官成。」「準頭豐大心無毒」",
+  "edition_location": "《神相全編》 권2 〈審辨官〉(632권); 권4 〈相鼻〉(634권); 권6 〈神異賦〉(636권)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人倫大統賦》·《太清神鑑》 → 《神相全編》 1·2·4·6권 집성",
+  "literal_translation": "콧대가 곧고 산근이 인당에 이어지며 연수(콧등)가 솟고 코끝이 둥글며 콧방울이 일어서 쓸개를 매단 듯(懸膽), 대통을 자른 듯(截筒)하고 빛이 밝으면 심변관이 이룬 것이다. 코끝이 풍만하면 마음에 독이 없다.",
+  "modern_summary": "곧은 콧대와 둥글고 탄탄한 코끝·균형 잡힌 콧방울은 성실한 실행력과 안정적 재무 관리 역량을 상징한다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(중년운·재물·신의)",
+  "service_fit": "사용 가능 (셀카 원근 보정 필수)",
+  "measurability": "정량",
+  "measurability_raw": "정량(원근보정)",
+  "metric_ids": [
+   "MET-10"
+  ],
+  "remedy_ids": [
+   "REM-QI-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "NOSE-02",
+  "part_group": "NOSE",
+  "rule_title": "산근 평만·연액 불절",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "정면 사진 단독 높이 단정 금지",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-03"
+  ],
+  "classics_summary": "《神相全編》 1·4권·《玉管》",
+  "classics_unmapped": [],
+  "feature_condition": "산근(질액궁) 평만·연액 불절 (미간-콧대 연결부 충실)",
+  "original_quote": "「山根為孛星，鼻梁上也。宜高不宜低折。……山根連額，鼻梁隆隆而起，與額平者，主位至三公。」「山根不陷，主壽」",
+  "edition_location": "《神相全編》 권4 〈相山根〉(634권); 권1 〈十二宮訣·疾厄宮〉",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局·呂洞賓賦》(“山根不折者功名俊美”) → 《神相全編》 1·4·9권",
+  "literal_translation": "산근은 콧대 상단으로 높아야 하고 낮거나 꺾이지 않아야 한다. 산근이 이마에 이어져 융기하면 삼공에 이르며, 꺼지지 않으면 장수한다.",
+  "modern_summary": "눈 사이 콧뿌리가 끊기지 않고 매끄럽게 이어지면 회복탄력성과 중년 전환기의 안정성이 높다.",
+  "translation_note": "",
+  "traditional_verdict": "길(건강·중년 기반)",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(측면필요)",
+  "metric_ids": [
+   "MET-11"
+  ],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "NOSE-03",
+  "part_group": "NOSE",
+  "rule_title": "콧방울·들창코(정재비 vs 편재비)",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "요절 문구 제거, 재무·소비 스타일 안내",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-01"
+  ],
+  "classics_summary": "《神相全編》 4권·《大統賦》·소민봉",
+  "classics_unmapped": [],
+  "feature_condition": "난대·정위(콧방울) 및 비공 앙로 (들창코·콧구멍 노출)",
+  "original_quote": "「準頭圓，鼻孔不昂不露，又得蘭臺、廷尉二部相應。」「孔仰露出，夭折寒索。」「蘭廷明兮庭旅實，井灶露兮廚無粟。」",
+  "edition_location": "《神相全編》 권4 〈相鼻〉(634권); 《人倫大統賦》 권하",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문+訣",
+  "first_source": "《人倫大統賦》·《玉管照神局》 → 《神相全編》 1·4·9권",
+  "literal_translation": "코끝이 둥글고 콧구멍이 들려 드러나지 않으며 콧방울이 호응해야 좋다. 콧구멍이 드러나면 부엌에 곡식이 없다.",
+  "modern_summary": "고전은 콧방울이 빈약하고 콧구멍이 정면 노출되면 저축이 어렵다고 보았으며, 현대(홍콩파 등)는 ‘편재비(偏財鼻)’로 분류해 호방한 소비·유통·투자 성향으로 해석한다. (요절 문구 제외)",
+  "translation_note": "",
+  "traditional_verdict": "흉(재물 누수) vs 중립(편재·개방)",
+  "service_fit": "학파별 해석 (요절 문구 제거 후 사용)",
+  "measurability": "정량",
+  "measurability_raw": "정량(비지수)",
+  "metric_ids": [
+   "MET-10"
+  ],
+  "remedy_ids": [
+   "REM-DIET-02"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "NOSE-04",
+  "part_group": "NOSE",
+  "rule_title": "응취비·고봉비 (매부리·고립코)",
+  "status": "학파별 해석",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "극단 악평 순화, 협업·유연성 조언",
+  "classic_ids": [
+   "CLS-05",
+   "CLS-02",
+   "CLS-06"
+  ],
+  "classics_summary": "《神相全編》 4권·《太清》·《冰鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "응취비(매부리코)·고봉비 (콧대 각짐·코끝 갈고리형·양관 빈약)",
+  "original_quote": "「鼻梁露脊準頭尖，又如鷹嘴鎖脣邊。蘭臺廷尉俱短縮，啄人心髓惡奸殘。」「孤峰鼻：鼻大無肉竈門開。兩顴低小鼻崔嵬。此鼻縱大無財積。」",
+  "edition_location": "《神相全編》 권4 〈相鼻·鷹嘴鼻/孤峰鼻〉(634권); 《太清神鑑》; 《冰鑑》",
+  "text_layer": [
+   "본문",
+   "도설"
+  ],
+  "text_layer_raw": "본문+도설詩",
+  "first_source": "《太清神鑑》·《玉管照神局》 → 《神相全編》 권4·《冰鑑》",
+  "literal_translation": "콧등 뼈가 드러나고 코끝이 매부리처럼 입술을 향해 뾰족하면 남의 골수를 쪼는 듯 간악하다. 코만 홀로 높고 양 광대가 낮으면 재물이 모이지 않는다.",
+  "modern_summary": "날카로운 코끝이나 양 광대의 지지가 없는 돌출 코는 강한 자아·계산적 철저함과 고립 성향으로 읽히며, 협업과 유연성 보완이 권고된다. (‘악간잔’ 극단 표현 순화)",
+  "translation_note": "",
+  "traditional_verdict": "흉(독단·고립)",
+  "service_fit": "학파별 해석 (표현 순화 후 사용)",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(측면필요)",
+  "metric_ids": [
+   "MET-11"
+  ],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "NOSE-06",
+  "part_group": "NOSE",
+  "rule_title": "현대 ‘복코’·‘비절(鼻節)’ 해석",
+  "status": "현대 해석",
+  "v1_included": true,
+  "trust_score": 2,
+  "exclusion_reasons": [],
+  "service_note": "[현대 해석] 분리, 비절 성별 차별 배제",
+  "classic_ids": [],
+  "classics_summary": "현대 한국(조규문)·홍콩(소민봉)",
+  "classics_unmapped": [],
+  "feature_condition": "",
+  "original_quote": "",
+  "edition_location": "",
+  "text_layer": [],
+  "text_layer_raw": "",
+  "first_source": "",
+  "literal_translation": "",
+  "modern_summary": "",
+  "translation_note": "",
+  "traditional_verdict": "",
+  "service_fit": "",
+  "measurability": "정량",
+  "measurability_raw": "정량/측면",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "QI-01",
+  "part_group": "QI",
+  "rule_title": "황명·홍황윤택 길상 기색",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "조명·AWB 한계 고지 필수",
+  "classic_ids": [
+   "CLS-02",
+   "CLS-01",
+   "CLS-05"
+  ],
+  "classics_summary": "《太清》·《大統賦》·《神相全編》",
+  "classics_unmapped": [],
+  "feature_condition": "황명·홍황윤택·자색 길상 기색 (준두·인당·복당 중심)",
+  "original_quote": "「青多憂饒黑多病，白多破財黃乃昌。」「人將發，自準而明……似老蠶黃明之色，乃為極貴之光」「黃色氣騰騰，朝天祿位榮」",
+  "edition_location": "《太清神鑑》 사고본; 《神相全編》 권8 〈人倫大統賦下〉(638권); 《人倫大統賦》 사고본",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "본문+주석",
+  "first_source": "《月波洞中記》·《太清神鑑》·《人倫大統賦》 → 《神相全編》·《冰鑑》 전편 일치",
+  "literal_translation": "누런빛이 번창하며, 사람이 발복하려 할 때는 코끝(준두)부터 늙은 누에처럼 맑고 환한 황명색이 피어나 온 얼굴로 통한다.",
+  "modern_summary": "탁하지 않고 투명하게 감도는 건강한 혈색과 밝은 피부 톤은 활력과 순조로운 흐름의 대표 징표다. (현대 카로티노이드·혈류 지각 연구와 상응)",
+  "translation_note": "",
+  "traditional_verdict": "최상길(희경·재물·승진)",
+  "service_fit": "사용 가능 (조명 보정 필수)",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(조명보정)",
+  "metric_ids": [
+   "MET-19"
+  ],
+  "remedy_ids": [
+   "REM-QI-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "QI-02",
+  "part_group": "QI",
+  "rule_title": "오색 기본 상의·사시생극",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "계절·피로 맥락 해설(‘사묘’ 순화)",
+  "classic_ids": [
+   "CLS-01",
+   "CLS-05",
+   "CLS-04"
+  ],
+  "classics_summary": "《大統賦》·《神相全編》·《月波》",
+  "classics_unmapped": [],
+  "feature_condition": "오색 기본 상의 및 사시(四時) 오행 생극 법칙",
+  "original_quote": "「青憂疑、赤口舌、白哭泣、黑死墓、黃喜慶」「春青只向三陽取，夏赤須於卬內求。秋白只看年壽上，冬觀學舘黑光浮。」「春見白色為相刑」 (卬=印 오각 추정, 舘=館 이체자)",
+  "edition_location": "《人倫大統賦》 사고본; 《神相全編》 권9 〈袁柳莊人象賦〉(639권)",
+  "text_layer": [
+   "본문",
+   "주석"
+  ],
+  "text_layer_raw": "본문+주석",
+  "first_source": "《月波洞中記》·《人倫大統賦》 → 《神相全編》 9·12권·《冰鑑》",
+  "literal_translation": "푸른빛은 근심, 붉은빛은 구설, 흰빛은 슬픔, 검은빛은 병·죽음, 누런빛은 경사를 주관하며 봄 청·여름 적·가을 백·겨울 흑의 사시 상생상형을 살핀다.",
+  "modern_summary": "안색의 편향은 고정 길흉이 아니라 계절·피로·감정 상태의 맥락 속에서 해석해야 한다. (‘사묘·곡읍’ 표현 순화)",
+  "translation_note": "",
+  "traditional_verdict": "계절 순응=길, 상형=주의",
+  "service_fit": "사용 가능 (표현 순화)",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(조명보정)",
+  "metric_ids": [
+   "MET-19"
+  ],
+  "remedy_ids": [
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "QI-03",
+  "part_group": "QI",
+  "rule_title": "기실색허·안면 균일도",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 5,
+  "exclusion_reasons": [],
+  "service_note": "피부 균일도·생기 중심 안내",
+  "classic_ids": [
+   "CLS-10",
+   "CLS-02"
+  ],
+  "classics_summary": "《鐵關刀》·《太清》",
+  "classics_unmapped": [],
+  "feature_condition": "기실색허·안면 무하예 (겉 피부색보다 속 생기와 피부 균일도)",
+  "original_quote": "「色屬虛，色從肉現；氣屬實，氣從骨來。有色無氣不發，有氣無色終榮。」「湛然沉靜無瑕翳，青雲萬里㸔翺翔。」 (㸔=看)",
+  "edition_location": "《神相鐵關刀》 권2 〈相氣秘訣〉; 《太清神鑑》 사고본",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》·《玉管照神局》 → 《神相鐵關刀》",
+  "literal_translation": "색은 허하여 살에서 드러나고 기는 실하여 뼈에서 온다. 맑고 차분하며 티와 얼룩이 없으면 청운만리에 날아오른다.",
+  "modern_summary": "일시적 피부 톤보다 내면 활력과 균일·청정한 피부 상태가 긍정적 인상과 건강감의 핵심이다.",
+  "translation_note": "",
+  "traditional_verdict": "대길(청정·발복)",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량(균일도)",
+  "metric_ids": [
+   "MET-19"
+  ],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": true,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ },
+ {
+  "rule_id": "QI-04",
+  "part_group": "QI",
+  "rule_title": "기색 4기 순환(일·월·연·생애)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 4,
+  "exclusion_reasons": [],
+  "service_note": "3개월·일일 컨디션 트래킹 기획 연결",
+  "classic_ids": [
+   "CLS-06"
+  ],
+  "classics_summary": "《冰鑑》 〈氣色章〉",
+  "classics_unmapped": [],
+  "feature_condition": "기색 4기 순환 (일생·1년·1개월·하루 주기 변화)",
+  "original_quote": "「面部如命，氣色如運……大者主一生禍福，小者亦三月吉凶。」「人以氣為主，於內為精神，於外為氣色。」 (일생·1년·1개월·하루 4주기 세부 한문 구절은 원문 미확인·요지 확인)",
+  "edition_location": "《冰鑑》 〈氣色章第七〉(zh.wikisource.org/zh-hant/冰鑑)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《冰鑑》 독자 체계화",
+  "literal_translation": "얼굴 골격은 명(命)이고 기색은 운(運)이니 큰 것은 평생, 작은 것은 석 달의 길흉을 주관한다. 사람은 기를 주로 삼아 안으로는 정신, 밖으로는 기색이 된다.",
+  "modern_summary": "얼굴 형태는 고정 기질, 안색·생기는 생활 리듬과 컨디션에 따라 단기(3개월·일일) 변동하는 가변 지표다.",
+  "translation_note": "",
+  "traditional_verdict": "동태적 해석 원칙",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(시계열)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-001",
+  "verification": "미검증"
+ }
+]

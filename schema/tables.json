@@ -1,0 +1,197 @@
+{
+  "version": "1.0.0",
+  "list_separator": ";",
+  "enums": {
+    "part_group": ["FACE", "FORE", "BROW", "EYE", "NOSE", "CHEEK", "MOUTH", "CHIN", "EAR", "MOLE", "QI", "BODY"],
+    "rule_status": ["표준", "학파별 해석", "현대 해석", "서비스 사용 제외"],
+    "exclusion_reason": ["수명·사망 단정", "성차별·극부", "범죄·장애 비하", "의료진단·유인", "원문 미확인"],
+    "text_layer": ["본문", "주석", "증보", "도설", "인용", "현대 덧붙임"],
+    "measurability": ["정량", "반정량", "비랜드마크(보조CV)", "별도모달(음성/영상)", "측정불가(정성)"],
+    "compliance": ["미검토", "통과", "문구 순화 완료", "차단(제외)", "법무 재검토"],
+    "verification": ["미검증", "검증중", "검증됨", "수정필요"],
+    "agreement_level": ["최상", "높음", "중간", "낮음", "최저", "신생"],
+    "module": ["A", "B", "C", "D", "E", "F"]
+  },
+  "tables": {
+    "reports": {
+      "label": "리서치 보고서 원본 목록",
+      "primary_key": "report_id",
+      "columns": [
+        {"name": "report_id", "type": "id", "pattern": "^RPT-[A-F]-\\d{3}$", "required": true},
+        {"name": "module", "type": "enum", "enum": "module", "required": true},
+        {"name": "title", "type": "text", "required": true},
+        {"name": "file", "type": "text", "required": true, "desc": "reports/ 아래 원본 경로"},
+        {"name": "received_date", "type": "date", "required": true},
+        {"name": "generator", "type": "text", "desc": "작성 도구 (예: 딥리서치 도구 이름)"},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true},
+        {"name": "note", "type": "text"}
+      ]
+    },
+    "classics": {
+      "label": "관상 원전 (A-1)",
+      "primary_key": "classic_id",
+      "columns": [
+        {"name": "classic_id", "type": "id", "pattern": "^CLS-\\d{2}$", "required": true},
+        {"name": "title_ko", "type": "text", "required": true},
+        {"name": "title_hanja", "type": "text", "required": true, "desc": "자연키"},
+        {"name": "aliases", "type": "list", "desc": "다른 표의 《약칭》을 이 원전에 연결할 때 쓰는 별칭"},
+        {"name": "region_period", "type": "text"},
+        {"name": "traditional_author", "type": "text"},
+        {"name": "attribution_note", "type": "text"},
+        {"name": "editions", "type": "text"},
+        {"name": "tier", "type": "int", "min": 1, "max": 4},
+        {"name": "tier_label", "type": "text"},
+        {"name": "url", "type": "text"},
+        {"name": "note", "type": "text"},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    },
+    "archives": {
+      "label": "디지털 원문 아카이브 (A-1)",
+      "primary_key": "archive_id",
+      "columns": [
+        {"name": "archive_id", "type": "id", "pattern": "^ARC-\\d{2}$", "required": true},
+        {"name": "name", "type": "text", "required": true},
+        {"name": "url", "type": "text"},
+        {"name": "holdings", "type": "text"},
+        {"name": "quality_note", "type": "text"},
+        {"name": "copyright_note", "type": "text"},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    },
+    "rules": {
+      "label": "정법 규칙 (A-2 + A-6 통합)",
+      "primary_key": "rule_id",
+      "columns": [
+        {"name": "rule_id", "type": "id", "pattern": "^[A-Z]{2,5}-\\d{2}$", "required": true},
+        {"name": "part_group", "type": "enum", "enum": "part_group", "required": true},
+        {"name": "rule_title", "type": "text", "required": true},
+        {"name": "status", "type": "enum", "enum": "rule_status", "required": true},
+        {"name": "v1_included", "type": "bool", "required": true},
+        {"name": "trust_score", "type": "int", "min": 1, "max": 5, "required": true},
+        {"name": "exclusion_reasons", "type": "list", "enum": "exclusion_reason", "desc": "status=서비스 사용 제외이면 필수"},
+        {"name": "service_note", "type": "text", "desc": "제외 사유 또는 서비스 표시 지침"},
+        {"name": "classic_ids", "type": "list", "ref": "classics"},
+        {"name": "classics_summary", "type": "text"},
+        {"name": "classics_unmapped", "type": "list", "desc": "원전 목록에 없는 《약칭》 (검토 대상)"},
+        {"name": "feature_condition", "type": "text", "desc": "세부 특징과 조합 조건"},
+        {"name": "original_quote", "type": "text"},
+        {"name": "edition_location", "type": "text"},
+        {"name": "text_layer", "type": "list", "enum": "text_layer"},
+        {"name": "text_layer_raw", "type": "text"},
+        {"name": "first_source", "type": "text"},
+        {"name": "literal_translation", "type": "text"},
+        {"name": "modern_summary", "type": "text"},
+        {"name": "translation_note", "type": "text"},
+        {"name": "traditional_verdict", "type": "text"},
+        {"name": "service_fit", "type": "text"},
+        {"name": "measurability", "type": "enum", "enum": "measurability"},
+        {"name": "measurability_raw", "type": "text"},
+        {"name": "metric_ids", "type": "list", "ref": "metrics"},
+        {"name": "remedy_ids", "type": "list", "ref": "remedies"},
+        {"name": "panel_candidate", "type": "bool"},
+        {"name": "compliance_check", "type": "enum", "enum": "compliance", "required": true},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    },
+    "remedies": {
+      "label": "개운·수양 카드 (A-3)",
+      "primary_key": "remedy_id",
+      "columns": [
+        {"name": "remedy_id", "type": "id", "pattern": "^REM-[A-Z]+-\\d{2}$", "required": true},
+        {"name": "domain", "type": "text", "required": true},
+        {"name": "stance", "type": "text", "desc": "원전 태도 vs 현대 덧붙임 구분"},
+        {"name": "active", "type": "bool", "required": true, "desc": "FALSE = 서비스 미사용 (예: 원전 근거 없는 시술 개운)"},
+        {"name": "original_quote", "type": "text"},
+        {"name": "edition_location", "type": "text"},
+        {"name": "layer", "type": "text"},
+        {"name": "literal_translation", "type": "text"},
+        {"name": "modern_summary", "type": "text"},
+        {"name": "cross_evidence", "type": "text", "desc": "현대 과학·인상학 교차 근거"},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    },
+    "location_defs": {
+      "label": "부위 위치 정의 (A-2-2)",
+      "primary_key": "loc_id",
+      "columns": [
+        {"name": "loc_id", "type": "id", "pattern": "^LOC-\\d{2}$", "required": true},
+        {"name": "concept", "type": "text", "required": true},
+        {"name": "def_primary", "type": "text"},
+        {"name": "def_alternative", "type": "text"},
+        {"name": "adopted_standard", "type": "text"},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    },
+    "metrics": {
+      "label": "측정 지표 매핑 (A-4-1)",
+      "primary_key": "metric_id",
+      "columns": [
+        {"name": "metric_id", "type": "id", "pattern": "^MET-\\d{2}$", "required": true},
+        {"name": "rule_ids", "type": "list", "ref": "rules", "required": true},
+        {"name": "rule_ids_raw", "type": "text"},
+        {"name": "target_feature", "type": "text", "required": true},
+        {"name": "measurability", "type": "enum", "enum": "measurability"},
+        {"name": "measurability_raw", "type": "text"},
+        {"name": "formula", "type": "text", "desc": "MediaPipe 478점 인덱스 수식"},
+        {"name": "normal_criterion", "type": "text"},
+        {"name": "distortion_risk", "type": "text"},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    },
+    "kr_norms": {
+      "label": "한국인 안면 계측 기준치 (A-4-2)",
+      "primary_key": "norm_id",
+      "columns": [
+        {"name": "norm_id", "type": "id", "pattern": "^NORM-\\d{2}$", "required": true},
+        {"name": "metric_name", "type": "text", "required": true},
+        {"name": "population", "type": "text"},
+        {"name": "mean_sd", "type": "text"},
+        {"name": "p20", "type": "text"},
+        {"name": "p25", "type": "text"},
+        {"name": "p50", "type": "text"},
+        {"name": "p75", "type": "text"},
+        {"name": "p80", "type": "text"},
+        {"name": "source_note", "type": "text", "desc": "1차 학술 출처와 한계 (원문 확인 전까지 미검증)"},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    },
+    "features": {
+      "label": "대중 관상 특징 비교 (A-5-1)",
+      "primary_key": "feature_id",
+      "columns": [
+        {"name": "feature_id", "type": "id", "pattern": "^FEAT-\\d{2}$", "required": true},
+        {"name": "part_group", "type": "enum", "enum": "part_group", "required": true},
+        {"name": "feature", "type": "text", "required": true},
+        {"name": "classic_reading", "type": "text"},
+        {"name": "korea_modern", "type": "text"},
+        {"name": "japan_modern", "type": "text"},
+        {"name": "china_hk_modern", "type": "text"},
+        {"name": "agreement_level", "type": "enum", "enum": "agreement_level"},
+        {"name": "agreement_type", "type": "text"},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    },
+    "panel_candidates": {
+      "label": "패널 인상 실험 후보 (A-5)",
+      "primary_key": "panel_id",
+      "columns": [
+        {"name": "panel_id", "type": "id", "pattern": "^PANEL-\\d{2}$", "required": true},
+        {"name": "title", "type": "text", "required": true},
+        {"name": "hypothesis", "type": "text"},
+        {"name": "rule_ids", "type": "list", "ref": "rules"},
+        {"name": "remedy_ids", "type": "list", "ref": "remedies"},
+        {"name": "source_report", "type": "ref", "ref": "reports", "required": true},
+        {"name": "verification", "type": "enum", "enum": "verification", "required": true}
+      ]
+    }
+  }
+}
