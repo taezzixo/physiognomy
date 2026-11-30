@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관상도감 개운 시뮬레이터</title>
+<meta name="description" content="사진은 내 기기 안에서만 분석됩니다. 원전 관상 규칙으로 나의 강점과 오늘 해볼 개운 처방을 찾아보세요.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#"><span class="seal">相</span> 관상도감</a>
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="sim">개운 시뮬레이터</button>
+      <button role="tab" aria-selected="false" data-tab="dict">도감</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="tab-sim">
+    <div id="intro">
+      <h1>내 얼굴의 강점부터 찾고,<br>오늘 해볼 개운법을 고릅니다</h1>
+      <p class="lede">관상 원전 규칙 52개와 얼굴 기준점 478개로 계산합니다. 사진은 서버로 보내지 않고 이 기기 안에서만 분석합니다.</p>
+
+      <form id="form" class="card form">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" hidden>
+          <span class="drop-main">정면 사진 고르기</span>
+          <span class="drop-sub">무표정 · 입 다물기 · 앞머리를 넘기면 더 정확해요</span>
+          <img id="preview" alt="" hidden>
+        </label>
+
+        <fieldset>
+          <legend>성별 <small>기준치 선택에만 씁니다</small></legend>
+          <div class="seg">
+            <label><input type="radio" name="sex" value="F" checked><span>여성</span></label>
+            <label><input type="radio" name="sex" value="M"><span>남성</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>나이대</legend>
+          <div class="seg">
+            <label><input type="radio" name="age" value="20-39" checked><span>20–39</span></label>
+            <label><input type="radio" name="age" value="40-59"><span>40–59</span></label>
+            <label><input type="radio" name="age" value="60+"><span>60+</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>지금 가장 바라는 것</legend>
+          <div class="seg seg-wrap">
+            <label><input type="radio" name="goal" value="career" checked><span>면접·일</span></label>
+            <label><input type="radio" name="goal" value="love"><span>연애·대인관계</span></label>
+            <label><input type="radio" name="goal" value="wealth"><span>재물·사업</span></label>
+            <label><input type="radio" name="goal" value="daily"><span>건강·일상</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="primary" id="go" disabled>분석하기</button>
+        <p class="status" id="status" aria-live="polite">얼굴 인식 모델을 불러오는 중…</p>
+      </form>
+    </div>
+
+    <div id="result" hidden>
+      <div class="result-head">
+        <div class="photo-box"><canvas id="overlay"></canvas></div>
+        <div>
+          <p class="eyebrow">나의 관상 요약</p>
+          <h2 id="headline"></h2>
+          <p id="subline" class="muted"></p>
+          <ul id="quality" class="quality"></ul>
+          <div class="actions">
+            <button type="button" id="save-card" class="ghost">결과 카드 저장</button>
+            <button type="button" id="again" class="ghost">다른 사진으로</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec">나의 강점 <small>살리면 운이 따라오는 부위</small></h3>
+      <div id="strengths" class="cards"></div>
+
+      <h3 class="sec">개운 처방 3 <small id="goal-label"></small></h3>
+      <div id="prescriptions" class="cards"></div>
+
+      <div id="persp-wrap">
+        <h3 class="sec">다른 관점 <small>원전·학파마다 읽는 법이 갈리는 부위</small></h3>
+        <div id="perspectives" class="cards"></div>
+      </div>
+
+      <details class="card measure">
+        <summary>측정값 자세히 보기</summary>
+        <p class="muted small">막대의 진한 구간이 기준 범위(한국인 계측 P20–P80 등)입니다. 기준치는 실측(mm) 논문 값이라, 얼굴 인식 모델에 든 표준 얼굴 모형을 평균 얼굴로 삼아 사진 비율을 보정했습니다. 이 보정과 '잠정' 표시 기준은 한국인 사진 표본으로 다시 맞추기 전까지 임시값입니다.</p>
+        <div id="measures"></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="tab-dict" hidden>
+    <h1>관상도감</h1>
+    <p class="lede">원전에서 모은 부위별 규칙입니다. 원문과 직역, 현대어 풀이를 함께 봅니다.</p>
+    <div class="chips" id="dict-parts"></div>
+    <div id="dict-list" class="cards"></div>
+  </section>
+
+  <footer class="foot">
+    <p>인상과 개운 참고용 엔터테인먼트이며 의학적 진단이나 치료 권고가 아닙니다. 규칙과 기준치는 리서치 보고서(RPT-A-001)에서 가져온 <b>미검증</b> 데이터로, 원문 대조와 패널 검증을 거쳐 갱신됩니다.</p>
+    <p class="small muted">얼굴 인식: MediaPipe Face Landmarker (Apache-2.0), 브라우저 안에서 실행 · 데이터 <span id="data-ver"></span></p>
+  </footer>
+</main>
+
+<template id="tpl-rule">
+  <article class="card rule">
+    <div class="rule-top"><span class="part"></span><span class="badge"></span></div>
+    <h4></h4>
+    <p class="why"></p>
+    <p class="summary"></p>
+    <details><summary>원문과 출전</summary>
+      <blockquote class="quote"></blockquote>
+      <p class="trans"></p>
+      <p class="src small muted"></p>
+    </details>
+  </article>
+</template>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+ "schema_version": "1.0.0",
+ "built": "2026-11-24",
+ "reports": [
+  "RPT-A-001"
+ ],
+ "warning": "verification=미검증 행은 1차 자료 확인 전 데이터다. 사용자 화면에 내보내기 전 검수하라.",
+ "files": {
+  "rules.json": {
+   "rows": 52,
+   "unverified": 52
+  },
+  "remedies.json": {
+   "rows": 12,
+   "unverified": 12
+  },
+  "metrics.json": {
+   "rows": 20,
+   "unverified": 19
+  },
+  "kr_norms.json": {
+   "rows": 15,
+   "unverified": 15
+  },
+  "location_defs.json": {
+   "rows": 9,
+   "unverified": 9
+  }
+ }
+}
