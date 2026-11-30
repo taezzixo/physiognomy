@@ -55,6 +55,8 @@ python3 scripts/sync_notion.py --verify   # 모든 칸이 CSV와 같은지 확�
 
 ## 앱 (개운 시뮬레이터 MVP)
 
+공개 주소: https://taezzixo.github.io/physiognomy/ — `main`에서 `app/`이 바뀌면 `.github/workflows/pages.yml`이 검사 후 `gh-pages` 브랜치로 자동 배포한다.
+
 ```bash
 python3 scripts/build_app.py                       # dist → app/data 복사, 연결표 검사, 표준 얼굴 모형 추출
 cd app && python3 -m http.server 8000              # http://localhost:8000

@@ -1,0 +1,38 @@
+# app/ 이 바뀌면 검사(build_app.py)를 거쳐 gh-pages 브랜치로 배포한다.
+# 공개 주소: https://taezzixo.github.io/physiognomy/
+name: 앱 배포 (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "dist/**"
+      - "scripts/build_app.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 연결표 검사 · 데이터 복사
+        run: python3 scripts/build_app.py
+      - name: gh-pages 브랜치에 배포
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./app
+          publish_branch: gh-pages
+          commit_message: "앱 배포"
