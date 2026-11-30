@@ -1,8 +1,9 @@
 {
- "schema_version": "1.0.0",
- "built": "2026-11-24",
+ "schema_version": "1.1.0",
+ "built": "2026-11-30",
  "reports": [
-  "RPT-A-001"
+  "RPT-A-001",
+  "RPT-APP-001"
  ],
  "warning": "verification=미검증 행은 1차 자료 확인 전 데이터다. 사용자 화면에 내보내기 전 검수하라.",
  "files": {
@@ -25,6 +26,22 @@
   "location_defs.json": {
    "rows": 9,
    "unverified": 9
+  },
+  "measure_items.json": {
+   "rows": 16,
+   "unverified": 16
+  },
+  "interpretations.json": {
+   "rows": 44,
+   "unverified": 44
+  },
+  "goal_remedies.json": {
+   "rows": 16,
+   "unverified": 16
+  },
+  "remedy_actions.json": {
+   "rows": 12,
+   "unverified": 12
   }
  }
 }

@@ -1,2 +1,3 @@
 ﻿report_id,module,title,file,received_date,generator,verification,note
 RPT-A-001,A,모듈 A 정법 규칙 DB 고도화 리서치,reports/module-a/2026-11-24_RPT-A-001.md,2026-11-24,딥리서치 (사용자 제공 보고서),미검증,딥리서치 결과. 수치·서지·원문은 1차 자료로 확인 전까지 미검증
+RPT-APP-001,APP,개운 시뮬레이터 연결표 v1 (측정 항목·측정-해석 연결·목표별 처방·실천 카드),data/measure_items.csv; data/interpretations.csv; data/goal_remedies.csv; data/remedy_actions.csv,2026-11-30,Claude 작성 (RPT-A-001 규칙·처방·기준치 기반 앱 설계),미검증,해석 문장은 RPT-A-001 규칙의 현대어 요약을 사진 측정 결과에 맞게 풀어 쓴 것. 관상 전문가 검수와 패널 검증 전까지 미검증

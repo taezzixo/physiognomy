@@ -62,6 +62,33 @@ def main() -> int:
         if row.get("classics_unmapped"):
             warnings.append(f"rules {row['rule_id']}: unmapped classics {row['classics_unmapped']}")
 
+    # 앱 연결표: 측정 항목 × 결과 구간은 한 번만, 연결 규칙은 앱에 노출되는 규칙(v1)이어야 한다
+    v1 = {r["rule_id"] for r in data.get("rules", []) if r["v1_included"] == "TRUE"}
+    seen_ic = set()
+    for row in data.get("interpretations", []):
+        k = (row["item_id"], row["category"])
+        if k in seen_ic:
+            errors.append(f"interpretations {row['interp_id']}: {k} 중복")
+        seen_ic.add(k)
+        if row["rule_id"] and row["rule_id"] not in v1:
+            errors.append(f"interpretations {row['interp_id']}: 규칙 {row['rule_id']}은 v1 노출 대상이 아님")
+        if row["role"] != "서술" and not row["rule_id"]:
+            errors.append(f"interpretations {row['interp_id']}: 역할 {row['role']}에는 rule_id가 필요")
+    rng = re.compile(r"^[FM](@(20-39|40-59|60\+))?:-?\d+(\.\d+)?~-?\d+(\.\d+)?$")
+    num = re.compile(r"^-?\d+(\.\d+)?$")
+    for row in data.get("measure_items", []):
+        for item in filter(None, row["ranges"].split(LIST_SEP)):
+            if not rng.match(item):
+                errors.append(f"measure_items {row['item_id']}: ranges 항목 {item!r} 형식 오류 (예: F:0.2~0.3, F@20-39:0.3~0.4)")
+        if row["threshold"] and not num.match(row["threshold"]):
+            errors.append(f"measure_items {row['item_id']}: threshold {row['threshold']!r} 숫자 아님")
+        if row["band"] and not re.match(r"^-?\d+(\.\d+)?~-?\d+(\.\d+)?$", row["band"]):
+            errors.append(f"measure_items {row['item_id']}: band {row['band']!r} 형식 오류")
+        if sum(bool(row[c]) for c in ("ranges", "threshold", "band")) > 1:
+            errors.append(f"measure_items {row['item_id']}: ranges·threshold·band 중 하나만")
+        if not any((r["item_id"] == row["item_id"]) for r in data.get("interpretations", [])):
+            warnings.append(f"measure_items {row['item_id']}: 해석 문장이 하나도 없음")
+
     for w in warnings:
         print("WARN ", w)
     for e in errors:

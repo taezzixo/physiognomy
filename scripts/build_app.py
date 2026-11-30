@@ -1,11 +1,11 @@
-"""앱(app/)이 읽는 데이터를 dist/standards에서 복사하고, 연결표(bindings.json)를 검사한다.
+"""앱(app/)이 읽는 데이터를 만든다.
 
     python3 scripts/build_app.py
 
-- dist/standards/*.json → app/data/
+- dist/standards 의 규칙·처방 → app/data/
+- DB 표 measure_items · interpretations · goal_remedies · remedy_actions → app/data/bindings.json
+  (연결된 규칙이 v1 노출 대상인지, 처방이 활성인지 확인. 하나라도 틀리면 종료 코드 1)
 - 모델 파일 속 표준 얼굴 모형 → app/config/canonical_face.json (측정 보정용)
-- app/config/bindings.json 의 규칙ID·처방ID·측정지표ID가 실제 데이터에 있는지,
-  규칙이 v1 노출 대상인지, 처방이 활성 상태인지 확인한다. 하나라도 틀리면 종료 코드 1.
 """
 import json
 import shutil
@@ -77,50 +77,74 @@ def load(name):
     return json.loads((DIST / f"{name}.json").read_text(encoding="utf-8"))
 
 
-def main():
-    errors = []
+ROLE = {"강점": "strength", "보완": "improve", "다른 관점": "perspective", "서술": "describe"}
+
+
+def parse_range(text):
+    lo, hi = text.split("~")
+    return [float(lo), float(hi)]
+
+
+def build_bindings(errors):
+    """DB 표(측정 항목·측정-해석 연결·목표별 처방·실천 카드)를 앱 엔진이 읽는 하나의 JSON으로 묶는다."""
     rules = {r["rule_id"]: r for r in load("rules")}
     remedies = {r["remedy_id"]: r for r in load("remedies")}
-    metrics = {m["metric_id"] for m in load("metrics")}
-    bindings = json.loads((APP / "config" / "bindings.json").read_text(encoding="utf-8"))
+    items = sorted(load("measure_items"), key=lambda r: r["sort"])
+    interps = load("interpretations")
+    out_items = []
+    for it in items:
+        o = {"id": it["item_id"], "label": it["label"], "part": it["part_group"], "zone": it["zone"],
+             "view": it["view"], "metric": it["metric_id"], "calib": None if it["calib"] == "없음" else it["calib"],
+             "provisional": it["provisional"], "grade": it["evidence_grade"], "formula": it["formula"],
+             "rangeNote": it["range_note"], "caution": it["caution"], "verification": it["verification"], "cats": {}}
+        for r in it["ranges"]:
+            key, val = r.split(":", 1)
+            if "@" in key:
+                sex, age = key.split("@")
+                o.setdefault("rangesByAge", {}).setdefault(sex, {})[age] = parse_range(val)
+            else:
+                o.setdefault("ranges", {})[key] = parse_range(val)
+        if it["threshold"]:
+            o["threshold"] = float(it["threshold"])
+        if it["band"]:
+            o["band"] = parse_range(it["band"])
+        for row in interps:
+            if row["item_id"] != it["item_id"]:
+                continue
+            if row["rule_id"] and row["rule_id"] not in rules:
+                errors.append(f"{row['interp_id']}: 규칙 {row['rule_id']}이 앱 데이터에 없음")
+            o["cats"][row["category"]] = {"id": row["interp_id"], "word": row["word"], "reading": row["reading"],
+                                          "rule": row["rule_id"] or None, "role": ROLE[row["role"]]}
+        out_items.append(o)
 
-    def check_rule(rid, where):
-        if rid not in rules:
-            errors.append(f"{where}: 규칙 {rid} 없음 (v1 노출 규칙만 dist에 들어감)")
+    goals = {}
+    for g in sorted(load("goal_remedies"), key=lambda r: (r["goal_id"], r["priority"])):
+        if g["remedy_id"] not in remedies:
+            errors.append(f"{g['gr_id']}: 처방 {g['remedy_id']} 없음 또는 비활성")
+        goals.setdefault(g["goal_id"], {"label": g["goal_label"], "remedies": []})["remedies"].append(
+            {"id": g["remedy_id"], "priority": g["priority"], "reason": g["reason"]})
 
-    def check_remedy(rid, where):
-        if rid not in remedies:
-            errors.append(f"{where}: 처방 {rid} 없음 또는 비활성")
+    actions = {}
+    for a in load("remedy_actions"):
+        if a["remedy_id"] not in remedies:
+            errors.append(f"{a['action_id']}: 처방 {a['remedy_id']} 없음 또는 비활성")
+        actions[a["remedy_id"]] = {"id": a["action_id"], "title": a["title"], "timing": a["timing"],
+                                   "steps": a["steps"], "check": a["self_check"], "caution": a["caution"]}
+    for rid in remedies:
+        if rid not in actions:
+            print(f"참고: 처방 {rid}에 실천 카드가 없음")
 
-    ids = set()
-    for item in bindings["items"]:
-        where = f"items.{item['id']}"
-        if item["id"] in ids:
-            errors.append(f"{where}: id 중복")
-        ids.add(item["id"])
-        if item.get("metric") not in metrics:
-            errors.append(f"{where}: 측정지표 {item.get('metric')} 없음")
-        for cat, m in (item.get("bind") or {}).items():
-            check_rule(m["rule"], f"{where}.bind.{cat}")
-            if m["role"] not in ("strength", "improve", "perspective"):
-                errors.append(f"{where}.bind.{cat}: role '{m['role']}' 허용 안 됨")
-    for key, g in bindings["goals"].items():
-        for rid in g["remedies"]:
-            check_remedy(rid, f"goals.{key}")
-    for rid in bindings["immediate"]:
-        check_remedy(rid, "immediate")
+    manifest = load("manifest")
+    return {"version": f"{manifest['schema_version']} · {manifest['built']}", "reports": manifest["reports"],
+            "items": out_items, "goals": goals, "actions": actions}
 
-    # 연결된 규칙이 가리키는 처방도 살아 있어야 한다
-    for item in bindings["items"]:
-        for m in (item.get("bind") or {}).values():
-            for rem in rules.get(m["rule"], {}).get("remedy_ids", []):
-                if rem not in remedies:
-                    print(f"참고: {m['rule']}의 처방 {rem}은 비활성이라 앱에서 빠짐")
 
+def main():
+    errors = []
+    bindings = build_bindings(errors)
     missing = [f for f in VENDOR_FILES if not (APP / f).exists()]
     for f in missing:
         errors.append(f"app/{f} 없음 (MediaPipe 파일, README의 '앱' 절 참고)")
-
     if errors:
         print("오류:")
         for e in errors:
@@ -133,9 +157,14 @@ def main():
                    separators=(",", ":")), encoding="utf-8")
 
     OUT.mkdir(exist_ok=True)
-    for src in sorted(DIST.glob("*.json")):
-        shutil.copy2(src, OUT / src.name)
-    print(f"app/data에 {len(list(DIST.glob('*.json')))}개 파일 복사, 연결표 {len(bindings['items'])}개 항목 검사 통과")
+    for name in ("rules", "remedies", "manifest"):
+        shutil.copy2(DIST / f"{name}.json", OUT / f"{name}.json")
+    for stale in ("metrics", "kr_norms", "location_defs"):
+        (OUT / f"{stale}.json").unlink(missing_ok=True)
+    (OUT / "bindings.json").write_text(json.dumps(bindings, ensure_ascii=False, indent=1), encoding="utf-8")
+    n = sum(len(i["cats"]) for i in bindings["items"])
+    print(f"app/data: rules·remedies·manifest 복사, bindings.json 생성 (측정 {len(bindings['items'])}개 · 해석 {n}개 · "
+          f"목표 {len(bindings['goals'])}개 · 실천 카드 {len(bindings['actions'])}개)")
 
 
 if __name__ == "__main__":

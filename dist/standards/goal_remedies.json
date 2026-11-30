@@ -1,0 +1,162 @@
+[
+ {
+  "gr_id": "GR-01",
+  "goal_id": "career",
+  "goal_label": "면접·일",
+  "remedy_id": "REM-POST-01",
+  "priority": 1,
+  "reason": "바른 자세와 안정된 걸음이 면접·회의에서 곧바로 신뢰감을 준다",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-02",
+  "goal_id": "career",
+  "goal_label": "면접·일",
+  "remedy_id": "REM-VOIC-01",
+  "priority": 2,
+  "reason": "또렷한 발성과 끝맺음이 리더십 인상을 만든다",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-03",
+  "goal_id": "career",
+  "goal_label": "면접·일",
+  "remedy_id": "REM-GROOM-01",
+  "priority": 3,
+  "reason": "이마·눈썹 정돈으로 단정하고 밝은 첫인상",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-04",
+  "goal_id": "career",
+  "goal_label": "면접·일",
+  "remedy_id": "REM-POST-02",
+  "priority": 4,
+  "reason": "안정된 시선 접촉과 미소",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-05",
+  "goal_id": "love",
+  "goal_label": "연애·대인관계",
+  "remedy_id": "REM-POST-02",
+  "priority": 1,
+  "reason": "자연스러운 미소와 경청이 호감의 가장 큰 레버",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-06",
+  "goal_id": "love",
+  "goal_label": "연애·대인관계",
+  "remedy_id": "REM-QI-01",
+  "priority": 2,
+  "reason": "밝은 혈색과 피부 결",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-07",
+  "goal_id": "love",
+  "goal_label": "연애·대인관계",
+  "remedy_id": "REM-GROOM-01",
+  "priority": 3,
+  "reason": "얼굴을 가리는 머리·눈썹 정돈",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-08",
+  "goal_id": "love",
+  "goal_label": "연애·대인관계",
+  "remedy_id": "REM-MIND-04",
+  "priority": 4,
+  "reason": "포용과 베풂의 태도",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-09",
+  "goal_id": "wealth",
+  "goal_label": "재물·사업",
+  "remedy_id": "REM-DIET-02",
+  "priority": 1,
+  "reason": "충동·과소비를 절제하는 습관",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-10",
+  "goal_id": "wealth",
+  "goal_label": "재물·사업",
+  "remedy_id": "REM-MIND-03",
+  "priority": 2,
+  "reason": "신뢰를 쌓는 선행과 자기 절제",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-11",
+  "goal_id": "wealth",
+  "goal_label": "재물·사업",
+  "remedy_id": "REM-QI-01",
+  "priority": 3,
+  "reason": "밝은 안색이 주는 신뢰감",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-12",
+  "goal_id": "wealth",
+  "goal_label": "재물·사업",
+  "remedy_id": "REM-POST-01",
+  "priority": 4,
+  "reason": "당당한 자세와 걸음",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-13",
+  "goal_id": "daily",
+  "goal_label": "건강·일상",
+  "remedy_id": "REM-QI-02",
+  "priority": 1,
+  "reason": "숙면으로 맑은 눈빛",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-14",
+  "goal_id": "daily",
+  "goal_label": "건강·일상",
+  "remedy_id": "REM-DIET-01",
+  "priority": 2,
+  "reason": "규칙적인 식사와 절식",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-15",
+  "goal_id": "daily",
+  "goal_label": "건강·일상",
+  "remedy_id": "REM-MIND-01",
+  "priority": 3,
+  "reason": "마음 습관이 만드는 편안한 표정",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ },
+ {
+  "gr_id": "GR-16",
+  "goal_id": "daily",
+  "goal_label": "건강·일상",
+  "remedy_id": "REM-QI-01",
+  "priority": 4,
+  "reason": "안색과 피부 결 관리",
+  "source_report": "RPT-APP-001",
+  "verification": "미검증"
+ }
+]

@@ -9,6 +9,10 @@
     "features": "4226a73e15598140870fc2f3efff191b",
     "archives": "4226a73e15598161aa7afa30731b3ddb",
     "location_defs": "4226a73e15598161aa7afa30731b3ddb",
-    "panel_candidates": "4226a73e155981cdb4f8d9e76d79141c"
+    "panel_candidates": "4226a73e155981cdb4f8d9e76d79141c",
+    "measure_items": "4286a73e155981408e4adfcaeb8f2479",
+    "interpretations": "4286a73e155981a79c11dee2e039cb5f",
+    "goal_remedies": "4286a73e15598103bb25d01b5abdbbf0",
+    "remedy_actions": "4286a73e15598119aecbddf53806925c"
   }
 }

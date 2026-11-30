@@ -1,0 +1,17 @@
+﻿gr_id,goal_id,goal_label,remedy_id,priority,reason,source_report,verification
+GR-01,career,면접·일,REM-POST-01,1,바른 자세와 안정된 걸음이 면접·회의에서 곧바로 신뢰감을 준다,RPT-APP-001,미검증
+GR-02,career,면접·일,REM-VOIC-01,2,또렷한 발성과 끝맺음이 리더십 인상을 만든다,RPT-APP-001,미검증
+GR-03,career,면접·일,REM-GROOM-01,3,이마·눈썹 정돈으로 단정하고 밝은 첫인상,RPT-APP-001,미검증
+GR-04,career,면접·일,REM-POST-02,4,안정된 시선 접촉과 미소,RPT-APP-001,미검증
+GR-05,love,연애·대인관계,REM-POST-02,1,자연스러운 미소와 경청이 호감의 가장 큰 레버,RPT-APP-001,미검증
+GR-06,love,연애·대인관계,REM-QI-01,2,밝은 혈색과 피부 결,RPT-APP-001,미검증
+GR-07,love,연애·대인관계,REM-GROOM-01,3,얼굴을 가리는 머리·눈썹 정돈,RPT-APP-001,미검증
+GR-08,love,연애·대인관계,REM-MIND-04,4,포용과 베풂의 태도,RPT-APP-001,미검증
+GR-09,wealth,재물·사업,REM-DIET-02,1,충동·과소비를 절제하는 습관,RPT-APP-001,미검증
+GR-10,wealth,재물·사업,REM-MIND-03,2,신뢰를 쌓는 선행과 자기 절제,RPT-APP-001,미검증
+GR-11,wealth,재물·사업,REM-QI-01,3,밝은 안색이 주는 신뢰감,RPT-APP-001,미검증
+GR-12,wealth,재물·사업,REM-POST-01,4,당당한 자세와 걸음,RPT-APP-001,미검증
+GR-13,daily,건강·일상,REM-QI-02,1,숙면으로 맑은 눈빛,RPT-APP-001,미검증
+GR-14,daily,건강·일상,REM-DIET-01,2,규칙적인 식사와 절식,RPT-APP-001,미검증
+GR-15,daily,건강·일상,REM-MIND-01,3,마음 습관이 만드는 편안한 표정,RPT-APP-001,미검증
+GR-16,daily,건강·일상,REM-QI-01,4,안색과 피부 결 관리,RPT-APP-001,미검증

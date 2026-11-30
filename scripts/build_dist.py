@@ -38,6 +38,11 @@ def main() -> None:
         "metrics": lambda r: True,
         "kr_norms": lambda r: True,
         "location_defs": lambda r: True,
+        # 앱 연결표 (RPT-APP-001~)
+        "measure_items": lambda r: True,
+        "interpretations": lambda r: True,
+        "goal_remedies": lambda r: True,
+        "remedy_actions": lambda r: True,
     }
     manifest = {"schema_version": schema["version"], "built": date.today().isoformat(),
                 "reports": [r["report_id"] for r in read_csv("reports")],

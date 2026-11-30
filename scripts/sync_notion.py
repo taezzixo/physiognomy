@@ -4,6 +4,8 @@ Usage:
     python scripts/sync_notion.py            # upsert every table, then verify
     python scripts/sync_notion.py --verify   # only compare Notion with the CSVs
     python scripts/sync_notion.py --tables rules,metrics
+    python scripts/sync_notion.py --pull --tables interpretations,remedy_actions
+                                             # Notion에서 고친 내용을 CSV로 가져오기 (노션 → git)
 
 Rows are matched on the ID in each database's title column, so re-running is safe:
 existing pages are updated when they differ, missing ones are created. Pages that
@@ -24,7 +26,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from common import LIST_SEP, ROOT, read_csv
+from common import LIST_SEP, ROOT, read_csv, write_csv
 
 API = "https://api.notion.com/v1"
 VERSION = "2022-06-28"
@@ -58,8 +60,15 @@ def lst(v: str) -> list[str]:
 
 # ---------- property specs: (notion property, type, value from row) ----------
 
-def V(col):
-    return lambda r: r.get(col, "")
+def V(col, lines=False):
+    """CSV 열 하나를 그대로 옮기는 속성. lines=True면 ;-목록을 노션에서 줄바꿈으로 보여준다.
+    col 속성이 붙어 있어 --pull 때 노션 값을 같은 열로 되돌릴 수 있다."""
+    if lines:
+        fn = lambda r: "\n".join(lst(r.get(col, "")))  # noqa: E731
+    else:
+        fn = lambda r: r.get(col, "")  # noqa: E731
+    fn.col, fn.lines = col, lines
+    return fn
 
 
 SPECS: dict[str, list] = {
@@ -136,12 +145,59 @@ SPECS: dict[str, list] = {
         ("관련 개운 카드", "relation:remedies", V("remedy_ids")),
         ("검증 상태", "select", V("verification")), ("출처 보고서", "text", V("source_report")),
     ],
+    # ---- 앱 연결표 (RPT-APP-001~). 노션에서 고치고 --pull 로 가져올 수 있다. ----
+    "measure_items": [
+        ("항목키", "title", V("item_id")), ("순서", "number", V("sort")), ("항목", "text", V("label")),
+        ("부위", "select", V("part_group")), ("삼정", "select", V("zone")), ("사진 방향", "select", V("view")),
+        ("측정 지표", "relation:metrics", V("metric_id")), ("한국인 기준치", "relation:kr_norms", V("norm_ids")),
+        ("계산식", "text", V("formula")), ("보정 방식", "select", V("calib")),
+        ("기준 범위", "text", V("ranges", lines=True)), ("임계값", "text", V("threshold")),
+        ("보통 구간", "text", V("band")), ("잠정 기준", "checkbox", V("provisional")),
+        ("근거 등급", "select", V("evidence_grade")), ("기준 설명", "text", V("range_note")),
+        ("촬영 주의", "text", V("caution")),
+        ("검증 상태", "select", V("verification")), ("출처 보고서", "text", V("source_report")),
+    ],
+    "interpretations": [
+        ("해석ID", "title", V("interp_id")), ("측정 항목", "relation:measure_items", V("item_id")),
+        ("결과 구간", "select", V("category")), ("짧은 묘사", "text", V("word")),
+        ("해석 문장", "text", V("reading")), ("역할", "select", V("role")),
+        ("연결 규칙", "relation:rules", V("rule_id")),
+        ("검증 상태", "select", V("verification")), ("출처 보고서", "text", V("source_report")),
+    ],
+    "goal_remedies": [
+        ("ID", "title", V("gr_id")), ("목표", "select", V("goal_id")), ("목표 이름", "text", V("goal_label")),
+        ("개운 카드", "relation:remedies", V("remedy_id")), ("우선순위", "number", V("priority")),
+        ("이유", "text", V("reason")),
+        ("검증 상태", "select", V("verification")), ("출처 보고서", "text", V("source_report")),
+    ],
+    "remedy_actions": [
+        ("실천ID", "title", V("action_id")), ("개운 카드", "relation:remedies", V("remedy_id")),
+        ("제목", "text", V("title")), ("시기", "select", V("timing")),
+        ("실천 단계", "text", V("steps", lines=True)), ("스스로 확인", "text", V("self_check")),
+        ("주의", "text", V("caution")),
+        ("검증 상태", "select", V("verification")), ("출처 보고서", "text", V("source_report")),
+    ],
 }
 ORDER = ["classics", "remedies", "metrics", "rules", "panel_candidates",
-         "kr_norms", "features", "archives", "location_defs"]
+         "kr_norms", "features", "archives", "location_defs",
+         "measure_items", "interpretations", "goal_remedies", "remedy_actions"]
 PK = {"classics": "classic_id", "remedies": "remedy_id", "metrics": "metric_id", "rules": "rule_id",
       "panel_candidates": "panel_id", "kr_norms": "norm_id", "features": "feature_id",
-      "archives": "archive_id", "location_defs": "loc_id"}
+      "archives": "archive_id", "location_defs": "loc_id",
+      "measure_items": "item_id", "interpretations": "interp_id", "goal_remedies": "gr_id",
+      "remedy_actions": "action_id"}
+
+# 스크립트가 처음 만들 데이터베이스: (제목, 설명, 관계 속성의 반대편 이름)
+NEW_DBS = {
+    "measure_items": ("측정 항목", "사진에서 재는 값과 한국인 기준 범위, 보정 방식. 정본: data/measure_items.csv",
+                      {"측정 지표": "앱 측정 항목", "한국인 기준치": "앱 측정 항목"}),
+    "interpretations": ("측정-해석 연결", "측정 결과 구간별 해석 문장과 정법 규칙. 앱 총평·강점·보완에 그대로 쓰인다. 정본: data/interpretations.csv",
+                        {"측정 항목": "해석 문장", "연결 규칙": "앱 측정 해석"}),
+    "goal_remedies": ("목표별 개운 처방", "사용자 목표(면접·연애·재물·건강)별 우선 처방. 정본: data/goal_remedies.csv",
+                      {"개운 카드": "목표별 처방"}),
+    "remedy_actions": ("개운 실천 카드", "개운 처방을 오늘 할 행동으로 옮긴 카드. 정본: data/remedy_actions.csv",
+                       {"개운 카드": "실천 카드"}),
+}
 
 
 def chunks(s: str, n: int = 1900) -> list[str]:
@@ -248,17 +304,103 @@ def ensure_panel_db(cfg: dict) -> None:
     print("created database 패널 실험 후보", res["id"])
 
 
+def ensure_db(cfg: dict, table: str) -> None:
+    if cfg["databases"].get(table):
+        return
+    title, desc, back = NEW_DBS[table]
+    sel = {"options": [{"name": n, "color": c} for n, c in
+                       [("미검증", "gray"), ("검증중", "yellow"), ("검증됨", "green"), ("수정필요", "red")]]}
+    props = {}
+    for name, typ, _ in SPECS[table]:
+        if typ == "title":
+            props[name] = {"title": {}}
+        elif typ in ("text", "url"):
+            props[name] = {"rich_text": {}} if typ == "text" else {"url": {}}
+        elif typ == "select":
+            props[name] = {"select": sel if name == "검증 상태" else {}}
+        elif typ == "multi":
+            props[name] = {"multi_select": {}}
+        elif typ == "checkbox":
+            props[name] = {"checkbox": {}}
+        elif typ == "number":
+            props[name] = {"number": {}}
+        elif typ.startswith("relation:"):
+            target = cfg["databases"][typ.split(":", 1)[1]]
+            props[name] = {"relation": {"database_id": target, "type": "dual_property",
+                                        "dual_property": {"synced_property_name": back[name]}}}
+    res = call("POST", "/databases", {
+        "parent": {"type": "page_id", "page_id": cfg["hub_page"]},
+        "title": [{"text": {"content": title}}],
+        "description": [{"text": {"content": desc}}],
+        "properties": props})
+    cfg["databases"][table] = res["id"].replace("-", "")
+    CONFIG.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"created database {title}", res["id"])
+
+
+def to_csv(fn, typ: str, have, rev: dict) -> str:
+    """노션 속성 값을 CSV 칸 값으로 되돌린다 (from_prop 결과 → 문자열)."""
+    if typ.startswith("relation:"):
+        t = typ.split(":", 1)[1]
+        return LIST_SEP.join(sorted(rev[t][x] for x in have))
+    if typ == "multi":
+        return LIST_SEP.join(have)
+    if typ == "checkbox":
+        return "TRUE" if have else "FALSE"
+    if typ == "number":
+        return "" if have is None else (str(int(have)) if float(have).is_integer() else str(have))
+    if getattr(fn, "lines", False):
+        return LIST_SEP.join(x.strip() for x in have.splitlines() if x.strip())
+    return have
+
+
+def pull(tables: list[str], existing: dict, ids: dict) -> int:
+    rev = {t: {pid.replace("-", ""): key for key, pid in m.items()} for t, m in ids.items()}
+    changed_total = 0
+    for t in tables:
+        rows = read_csv(t)
+        by_key = {r[PK[t]]: r for r in rows}
+        changed = []
+        for key, page in existing.get(t, {}).items():
+            row = by_key.get(key)
+            if row is None:
+                print(f"  {t}/{key}: 노션에만 있는 행 — CSV에 새로 추가하려면 직접 넣어 주세요 (ID 규칙 확인)")
+                continue
+            for name, typ, fn in SPECS[t]:
+                col = getattr(fn, "col", None)
+                if not col or typ == "title" or name not in page["properties"]:
+                    continue
+                new = to_csv(fn, typ, from_prop(page["properties"][name], typ), rev)
+                if new != (row.get(col) or ""):
+                    changed.append(f"{key}.{col}: {row.get(col)!r} → {new!r}")
+                    row[col] = new
+        if changed:
+            write_csv(t, rows)
+            for c in changed:
+                print("  ", c[:160])
+        print(f"pull {t:<17} {len(changed)} cells changed")
+        changed_total += len(changed)
+    if changed_total:
+        print("\n다음: python3 scripts/validate.py → build_dist.py → build_app.py → 커밋·푸시하면 홈페이지에 반영")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true", help="compare only, write nothing")
+    ap.add_argument("--pull", action="store_true", help="Notion → CSV (앱 연결표 등 V() 열만)")
     ap.add_argument("--tables", default=",".join(ORDER))
     a = ap.parse_args()
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     ids = json.loads(IDS.read_text(encoding="utf-8")) if IDS.exists() else {}
     ids = {k: v for k, v in ids.items() if not k.startswith("_")}
     tables = [t for t in ORDER if t in a.tables.split(",")]
-    if not a.verify and "panel_candidates" in tables:
+    if not a.verify and not a.pull and "panel_candidates" in tables:
         ensure_panel_db(cfg)
+    if not a.verify and not a.pull:
+        for t in tables:
+            if t in NEW_DBS:
+                ensure_db(cfg, t)
 
     # Map every table's existing pages first so relations resolve in any order.
     existing: dict[str, dict] = {}
@@ -274,6 +416,9 @@ def main() -> int:
                 continue
             existing.setdefault(t, {})[key] = page
         ids[t] = {k: p["id"] for k, p in existing.get(t, {}).items()}
+
+    if a.pull:
+        return pull(tables, existing, ids)
 
     problems = 0
     for t in tables:
