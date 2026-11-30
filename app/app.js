@@ -547,7 +547,7 @@ function initDict() {
     b.addEventListener("click", () => renderDict(k));
     return b;
   }));
-  renderDict("ALL");
+  renderDict("FACE");
 }
 
 document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {

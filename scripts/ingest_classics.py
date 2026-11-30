@@ -83,10 +83,17 @@ def main() -> int:
         if k in seen:
             errors.append(f"인용문 중복: {r['rule_title']} / {seen[k]}")
         seen[k] = r["rule_title"]
-    existing = {norm(r["original_quote"]) for r in read_csv("rules") if r["source_report"] != a.report_id}
+    import re as _re
+    existing = []
+    for r in read_csv("rules"):
+        if r["source_report"] != a.report_id:
+            existing += [norm(q) for q in _re.findall(r"「([^」]+)」", r["original_quote"])]
     for r in rows:
-        if norm(r["original_quote"]) in existing:
-            errors.append(f"기존 규칙과 인용문이 같음: {r['rule_title']}")
+        for q in _re.findall(r"「([^」]+)」", r["original_quote"]):
+            nq = norm(q)
+            clash = next((e for e in existing if nq in e or e in nq), None)
+            if clash:
+                errors.append(f"기존 규칙 인용문과 겹침: {r['rule_title']} — {q} / {clash[:20]}")
     for e in errors:
         print("ERROR", e)
     by_part: dict[str, int] = {}
