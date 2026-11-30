@@ -5,7 +5,8 @@
 ## 구조
 
 ```
-reports/            받은 리서치 보고서 원본 (모듈별)
+reports/            받은 리서치 보고서 원본 (모듈별), reports/classics/ 원전 대조형 규칙 입력
+sources/kanripo/    四庫全書 文淵閣本 관상서 4종 원문 (Kanripo, 쪽 표시 포함)
 data/               정본 데이터 (CSV, UTF-8 BOM, 목록은 ; 로 구분)
 schema/tables.json  표마다 열 정의, 형식, 허용값, 참조 관계
 scripts/            보고서 변환 · 검증 · 앱용 JSON 빌드
@@ -49,6 +50,20 @@ python3 scripts/sync_notion.py --verify   # 모든 칸이 CSV와 같은지 확�
 - 보고서 원문 자체의 결함(깨진 표 등)은 `corrections/<보고서ID>.json`에 기록한다. 변환할 때마다 다시 적용되므로 같은 보고서를 다시 넣어도 보정이 유지된다.
 - 모듈 B~E 보고서는 표 구성이 다르므로 모듈별 변환 스크립트(`ingest_module_b.py` 등), `schema/tables.json`의 표 정의, `sync_notion.py`의 SPECS를 추가한다.
 - `validate.py`는 필수값, ID 형식, 허용값, 참조 무결성을 검사한다.
+
+## 원전 대조형 규칙 추가하기 (도감)
+
+```bash
+python3 scripts/classics_corpus.py search 眉 --main          # 원문에서 찾기 (본문만)
+python3 scripts/classics_corpus.py locate "眉過眼者富"         # 인용문 위치 확인
+python3 scripts/ingest_classics.py reports/classics/RPT-A-002 --report-id RPT-A-002 --check   # 대조만
+python3 scripts/ingest_classics.py reports/classics/RPT-A-002 --report-id RPT-A-002 --title "..." --date 2026-11-30
+```
+
+- 입력은 JSON 항목(부위·규칙명·원문 인용·직역·현대어 요약·판정·상태·신뢰점수·개운 카드·측정 등급). 형식은 `scripts/ingest_classics.py` 맨 위 설명.
+- 인용문이 원문에 글자 그대로(공백·구두점 무시) 없으면 적재가 멈춘다. 찾으면 원전 ID, 권·쪽(예: `KR3g0045_005-8a`), 본문/주석 층위를 자동으로 채운다.
+- 이렇게 들어간 규칙은 `verification=검증중`(인용문 일치는 기계 확인, 번역·해석은 검수 전).
+- 지금 원문: 月波洞中記·玉管照神局·太清神鑑·人倫大統賦. 神相全編·麻衣相法·柳莊相法·冰鑑은 四庫全書에 없어 다른 판본 확보가 필요하다.
 
 ## 노션 동기화
 
