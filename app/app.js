@@ -1,20 +1,30 @@
-import { measure, qualityChecks, classify, interpret, canonicalValues, P } from "./engine.js";
+import { analyzePhoto, combine, interpret, canonicalValues, P } from "./engine.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const PART = { FACE: "얼굴형", FORE: "이마·미간", BROW: "눈썹", EYE: "눈", NOSE: "코", CHEEK: "광대", MOUTH: "입", CHIN: "턱", EAR: "귀", MOLE: "점", BODY: "목소리·몸", QI: "기색" };
 const STATUS_BADGE = { "표준": ["원전 일치", ""], "학파별 해석": ["학파별 해석", "alt"], "현대 해석": ["현대 해석", "alt"] };
+const ICON = {
+  front: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="24" cy="24" rx="13" ry="17"/><circle cx="19" cy="21" r="1.6" fill="currentColor"/><circle cx="29" cy="21" r="1.6" fill="currentColor"/><path d="M24 24v5h-2M20 33q4 2 8 0"/></svg>',
+  side: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="25" cy="24" rx="12" ry="17"/><circle cx="21" cy="21" r="1.6" fill="currentColor"/><path d="M14 23l-3 5 3 1M17 33q3 1.5 6 0M34 21q3 3 0 6"/></svg>',
+};
+const SLOTS = [
+  { key: "f1", slot: "front", name: "정면 (필수)", guide: "카메라를 똑바로 보고 무표정으로", required: true },
+  { key: "f2", slot: "front", name: "정면 한 장 더", guide: "다른 때·다른 조명의 정면. 측정이 같은지 확인해요" },
+  { key: "s1", slot: "side", name: "옆모습 45°", guide: "고개를 45° 돌려 한쪽 귀가 보이게" },
+  { key: "s2", slot: "side", name: "반대쪽 45°", guide: "반대 방향으로 45° 돌려서" },
+];
 
-const state = { data: null, landmarker: null, image: null, last: null };
+const state = { data: null, landmarker: null, slots: SLOTS.map((s) => ({ ...s })), last: null };
 
+// ---------- 데이터·모델 ----------
 async function loadData() {
   const get = (p) => fetch(p).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
   const [rules, remedies, bindings, manifest, canonical] = await Promise.all([
-    get("./data/rules.json"), get("./data/remedies.json"), get("./config/bindings.json"), get("./data/manifest.json"),
+    get("./data/rules.json"), get("./data/remedies.json"), get("./data/bindings.json"), get("./data/manifest.json"),
     get("./config/canonical_face.json"),
   ]);
   return {
-    rules, bindings, manifest,
-    canon: canonicalValues(canonical.vertices),
+    rules, bindings, manifest, canon: canonicalValues(canonical.vertices),
     rulesById: Object.fromEntries(rules.map((r) => [r.rule_id, r])),
     remediesById: Object.fromEntries(remedies.filter((r) => r.active !== false).map((r) => [r.remedy_id, r])),
   };
@@ -26,8 +36,11 @@ async function loadLandmarker() {
   return FaceLandmarker.createFromOptions(fileset, {
     baseOptions: { modelAssetPath: "./models/face_landmarker.task", delegate: "CPU" },
     runningMode: "IMAGE",
-    numFaces: 1,
+    numFaces: 2,
+    minFaceDetectionConfidence: 0.6,
+    minFacePresenceConfidence: 0.6,
     outputFaceBlendshapes: true,
+    outputFacialTransformationMatrixes: true,
   });
 }
 
@@ -37,107 +50,286 @@ function setStatus(text, err = false) {
   s.classList.toggle("err", err);
 }
 
-function updateGo() {
-  $("#go").disabled = !(state.landmarker && state.image);
+const profile = () => {
+  const v = (n) => document.querySelector(`input[name=${n}]:checked`).value;
+  return { sex: v("sex"), age: v("age"), goal: v("goal") };
+};
+
+// ---------- 사진 ----------
+// 큰 사진은 긴 변 1280px로 줄여 분석한다 (속도·메모리).
+function toCanvas(img) {
+  const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * k);
+  c.height = Math.round(img.naturalHeight * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c;
 }
 
-// ---------- 입력 ----------
-$("#file").addEventListener("change", (e) => {
-  const f = e.target.files[0];
-  if (!f) return;
-  const url = URL.createObjectURL(f);
+// 얼굴 영역의 선명도(라플라시안 분산)·밝기·노출 뭉개짐 비율
+function imageStats(canvas, lm) {
+  if (!lm) return null;
+  const xs = lm.map((p) => p.x * canvas.width), ys = lm.map((p) => p.y * canvas.height);
+  const x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(canvas.width, Math.max(...xs));
+  const y0 = Math.max(0, Math.min(...ys)), y1 = Math.min(canvas.height, Math.max(...ys));
+  const w = 160, h = Math.max(8, Math.round(((y1 - y0) / Math.max(1, x1 - x0)) * w));
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(canvas, x0, y0, Math.max(1, x1 - x0), Math.max(1, y1 - y0), 0, 0, w, h);
+  const d = ctx.getImageData(0, 0, w, h).data;
+  const g = new Float32Array(w * h);
+  let sum = 0, clip = 0;
+  for (let i = 0; i < w * h; i++) {
+    const v = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+    g[i] = v; sum += v;
+    if (v < 12 || v > 245) clip++;
+  }
+  let ls = 0, ls2 = 0, n = 0;
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const i = y * w + x;
+    const L = g[i - 1] + g[i + 1] + g[i - w] + g[i + w] - 4 * g[i];
+    ls += L; ls2 += L * L; n++;
+  }
+  const lm_ = ls / n;
+  return { brightness: sum / (w * h), clipped: clip / (w * h), sharpness: ls2 / n - lm_ * lm_ };
+}
+
+function analyzeSlot(s) {
+  if (!s.res) return;
+  const { data } = state;
+  const biggest = (s.res.faceLandmarks || []).slice().sort((a, b) => spread(b) - spread(a))[0];
+  s.stats = s.stats || imageStats(s.canvas, biggest);
+  s.photo = analyzePhoto(s.res, s.canvas.width, s.canvas.height, s.stats, s.slot, data.bindings, profile(), data.canon);
+}
+const spread = (lm) => Math.max(...lm.map((p) => p.x)) - Math.min(...lm.map((p) => p.x));
+
+async function onFile(s, file) {
+  if (!file) return;
+  if (!state.landmarker) { setStatus("얼굴 인식 모델을 아직 불러오는 중이에요. 잠시 뒤 다시 넣어 주세요.", true); return; }
+  const url = URL.createObjectURL(file);
   const img = new Image();
-  img.onload = () => {
-    state.image = img;
-    const pv = $("#preview");
-    pv.src = url;
-    pv.hidden = false;
-    $(".drop-main").textContent = "사진 바꾸기";
-    if (state.landmarker) setStatus("준비됐어요. 분석하기를 눌러 주세요.");
-    updateGo();
-  };
-  img.onerror = () => setStatus("이 파일은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.", true);
-  img.src = url;
-});
-
-$("#form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!state.image || !state.landmarker) return;
-  const fd = new FormData(e.target);
-  const profile = { sex: fd.get("sex"), age: fd.get("age"), goal: fd.get("goal") };
-  setStatus("분석하는 중…");
-  requestAnimationFrame(() => setTimeout(() => run(profile), 10));
-});
-
-$("#again").addEventListener("click", () => {
-  $("#result").hidden = true;
-  $("#intro").hidden = false;
-  window.scrollTo({ top: 0 });
-});
-
-// ---------- 분석 ----------
-function run(profile) {
-  let res;
   try {
-    res = state.landmarker.detect(state.image);
+    img.src = url;
+    await img.decode();
+  } catch {
+    s.photo = { ok: false, issues: [{ level: "error", text: "이 파일은 열 수 없어요. JPG나 PNG 사진을 넣어 주세요." }] };
+    renderSlot(s);
+    return;
+  }
+  if (s.url) URL.revokeObjectURL(s.url);
+  Object.assign(s, { url, img, canvas: toCanvas(img), stats: null, res: null, photo: null });
+  renderSlot(s, true);
+  await new Promise((r) => setTimeout(r, 20));
+  try {
+    s.res = state.landmarker.detect(s.canvas);
   } catch (err) {
     console.error(err);
-    setStatus("분석 중 문제가 생겼어요. 다른 사진으로 해 볼까요?", true);
+    s.photo = { ok: false, issues: [{ level: "error", text: "분석 중 문제가 생겼어요. 다른 사진으로 해 볼까요?" }] };
+    renderSlot(s);
     return;
   }
-  if (!res.faceLandmarks || !res.faceLandmarks.length) {
-    setStatus("얼굴을 찾지 못했어요. 얼굴이 크고 밝게 나온 정면 사진을 골라 주세요.", true);
+  analyzeSlot(s);
+  renderSlot(s);
+  run(true);
+}
+
+function removeSlot(s) {
+  if (s.url) URL.revokeObjectURL(s.url);
+  ["url", "img", "canvas", "stats", "res", "photo"].forEach((k) => delete s[k]);
+  renderSlot(s);
+  run(false);
+}
+
+function buildSlots() {
+  const wrap = $("#slots");
+  state.slots.forEach((s) => {
+    const el = $("#tpl-slot").content.firstElementChild.cloneNode(true);
+    s.el = el;
+    if (s.required) el.classList.add("required");
+    $(".slot-icon", el).innerHTML = ICON[s.slot];
+    $(".slot-name", el).textContent = s.name;
+    $(".slot-guide", el).textContent = s.guide;
+    const input = $("input", el);
+    input.addEventListener("change", (e) => { onFile(s, e.target.files[0]); e.target.value = ""; });
+    $(".change", el).addEventListener("click", () => input.click());
+    $(".remove", el).addEventListener("click", () => removeSlot(s));
+    wrap.append(el);
+  });
+}
+
+function renderSlot(s, busy = false) {
+  const el = s.el;
+  const thumb = $(".slot-thumb", el);
+  thumb.hidden = !s.url;
+  if (s.url) thumb.src = s.url;
+  el.classList.toggle("filled", !!s.url);
+  $(".slot-btns", el).hidden = !s.url;
+  const st = $(".slot-state", el);
+  st.replaceChildren();
+  if (busy) { st.textContent = "분석 중…"; return; }
+  if (!s.photo) return;
+  if (!s.photo.ok) {
+    const p = document.createElement("span");
+    p.className = "err";
+    p.textContent = s.photo.issues[0].text;
+    st.append(p);
     return;
   }
-  const W = state.image.naturalWidth, H = state.image.naturalHeight;
-  const lm = res.faceLandmarks[0];
-  const bs = res.faceBlendshapes && res.faceBlendshapes[0] ? res.faceBlendshapes[0].categories : [];
-  const m = measure(lm, W, H, bs);
-  const qc = qualityChecks(m.quality);
-  const { data } = state;
-  const rows = classify(m.values, data.bindings, profile, qc.block, data.canon);
-  const out = interpret(rows, data.rulesById, data.remediesById, data.bindings, profile.goal);
-  state.last = { profile, m, qc, rows, out, lm, W, H };
-  render();
-  setStatus("");
+  const b = document.createElement("span");
+  b.className = "score" + (s.photo.score < 60 ? " bad" : s.photo.score < 80 ? " mid" : "");
+  b.textContent = `사진 점수 ${s.photo.score}`;
+  st.append(b);
+  if (s.photo.issues.length) {
+    const ul = document.createElement("ul");
+    s.photo.issues.forEach((i) => { const li = document.createElement("li"); li.textContent = i.text; ul.append(li); });
+    st.append(ul);
+  }
+}
+
+// 같은 사진을 두 칸에 넣으면 '반복 확인'이 부풀려지므로 뒤 칸을 뺀다.
+function markDuplicates() {
+  const ok = state.slots.filter((s) => s.photo && s.photo.ok);
+  ok.forEach((s, j) => {
+    const dup = ok.slice(0, j).find((o) => {
+      const a = o.photo.face.lm, b = s.photo.face.lm;
+      if (o.canvas.width / o.canvas.height !== s.canvas.width / s.canvas.height) return false;
+      let d = 0;
+      for (let i = 0; i < a.length; i += 7) d += Math.abs(a[i].x - b[i].x) + Math.abs(a[i].y - b[i].y);
+      return d / (a.length / 7) < 0.0015;
+    });
+    if (dup) {
+      s.photo = { ok: false, score: 0, issues: [{ level: "error", text: `「${dup.name}」 칸과 같은 사진이에요. 다른 때 찍은 사진을 넣어야 신뢰도가 올라가요.` }] };
+      renderSlot(s);
+    }
+  });
+}
+
+// ---------- 분석 ----------
+function run(scroll) {
+  markDuplicates();
+  const filled = state.slots.filter((s) => s.photo);
+  if (!filled.length) {
+    $("#result").hidden = true;
+    $("#float-change").hidden = true;
+    setStatus("정면 사진을 넣으면 바로 분석해요.");
+    return;
+  }
+  const photos = state.slots.filter((s) => s.photo && s.photo.ok).map((s) => ({ ...s.photo, key: s.key }));
+  const fronts = photos.filter((p) => p.slot === "front");
+  $("#result").hidden = false;
+  $("#float-change").hidden = false;
+  if (!fronts.length) {
+    renderNoFront();
+    setStatus("정면 사진이 있어야 해석할 수 있어요.", true);
+  } else {
+    const p = profile();
+    const { rows, confidence } = combine(photos, state.data.bindings, p, state.data.canon);
+    const out = interpret(rows, state.data, p.goal);
+    const main = state.slots.filter((s) => s.photo && s.photo.ok && s.slot === "front").sort((a, b) => b.photo.score - a.photo.score)[0];
+    state.last = { profile: p, rows, confidence, out, main };
+    render();
+    setStatus(`분석 완료 · 사진 ${photos.length}장 사용. 사진을 바꾸거나 더 넣으면 바로 다시 계산해요.`);
+  }
+  if (scroll) $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderNoFront() {
+  const c = $("#conf");
+  c.className = "card conf error";
+  c.replaceChildren();
+  const h = document.createElement("h2");
+  h.textContent = "해석할 수 없는 사진이에요";
+  const ul = document.createElement("ul");
+  state.slots.filter((s) => s.photo && !s.photo.ok).forEach((s) => {
+    const li = document.createElement("li");
+    li.textContent = `${s.name}: ${s.photo.issues[0].text}`;
+    ul.append(li);
+  });
+  if (!ul.children.length) { const li = document.createElement("li"); li.textContent = "정면 사진 칸에 카메라를 똑바로 본 사진을 넣어 주세요."; ul.append(li); }
+  c.append(h, ul);
+  $("#body").hidden = true;
 }
 
 // ---------- 화면 ----------
-function drawOverlay(canvas, img, lm, W, H) {
-  const maxW = 900;
-  const scale = Math.min(1, maxW / W);
-  canvas.width = Math.round(W * scale);
-  canvas.height = Math.round(H * scale);
+function drawOverlay(canvas, src, lm) {
+  const scale = Math.min(1, 720 / src.width);
+  canvas.width = Math.round(src.width * scale);
+  canvas.height = Math.round(src.height * scale);
   const ctx = canvas.getContext("2d");
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
   const pt = (i) => [lm[i].x * canvas.width, lm[i].y * canvas.height];
-  const u = canvas.width / 300;
-
+  const u = Math.max(1, (pt(P.faceL)[0] - pt(P.faceR)[0]) / 120);
   ctx.fillStyle = "rgba(255,255,255,.55)";
-  for (let i = 0; i < lm.length; i += 3) {
-    const [x, y] = pt(i);
-    ctx.fillRect(x - 0.6 * u, y - 0.6 * u, 1.2 * u, 1.2 * u);
-  }
-  // 삼정 경계선
+  for (let i = 0; i < lm.length; i += 3) { const [x, y] = pt(i); ctx.fillRect(x - 0.6 * u, y - 0.6 * u, 1.2 * u, 1.2 * u); }
   const left = pt(P.faceR)[0], right = pt(P.faceL)[0], pad = (right - left) * 0.12;
   ctx.strokeStyle = "rgba(240,190,90,.95)";
   ctx.lineWidth = 1.2 * u;
   ctx.setLineDash([4 * u, 3 * u]);
-  for (const i of [P.foreheadTop, P.glabella, P.subnasale, P.chin]) {
-    const y = pt(i)[1];
-    ctx.beginPath(); ctx.moveTo(left - pad, y); ctx.lineTo(right + pad, y); ctx.stroke();
-  }
+  for (const i of [P.glabella, P.subnasale, P.chin]) { const y = pt(i)[1]; ctx.beginPath(); ctx.moveTo(left - pad, y); ctx.lineTo(right + pad, y); ctx.stroke(); }
   ctx.setLineDash([]);
-  // 측정 선
   ctx.strokeStyle = "rgba(120,170,255,.95)";
   const seg = (a, b) => { const [x1, y1] = pt(a), [x2, y2] = pt(b); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
   [[P.eyeOutR, P.eyeInR], [P.eyeOutL, P.eyeInL], [P.browOutR, P.browInR], [P.browOutL, P.browInL],
     [P.alarR, P.alarL], [P.mouthR, P.mouthL], [P.jawR, P.jawL], [P.faceR, P.faceL]].forEach(([a, b]) => seg(a, b));
   ctx.fillStyle = "rgba(120,170,255,1)";
-  Object.values(P).forEach((i) => { const [x, y] = pt(i); ctx.beginPath(); ctx.arc(x, y, 1.8 * u, 0, Math.PI * 2); ctx.fill(); });
+  Object.values(P).forEach((i) => { const [x, y] = pt(i); ctx.beginPath(); ctx.arc(x, y, 1.6 * u, 0, Math.PI * 2); ctx.fill(); });
 }
 
-function ruleCard(rule, { why = "", badge = null, extra = null } = {}) {
+function renderConf(c) {
+  const el = $("#conf");
+  el.className = "card conf";
+  const cls = c.level === "높음" || c.level === "보통" ? "" : c.level === "낮음" ? "low" : "bad";
+  el.innerHTML = `
+    <p class="eyebrow">이 사진들의 관상 해석 신뢰도</p>
+    <div class="conf-top"><span class="conf-num"></span><span class="conf-level ${cls}"></span><span class="muted small conf-what"></span></div>
+    <div class="conf-bar"><span></span></div>
+    <div class="conf-grid">
+      <div>사진 품질<b class="g1"></b></div>
+      <div>측정한 항목<b class="g2"></b></div>
+      <div>반복 확인<b class="g3"></b></div>
+      <div>옆모습<b class="g4"></b></div>
+    </div>
+    <ul class="tips"></ul>
+    <p class="muted small">신뢰도는 사진 조건과 측정 범위를 나타냅니다. 해석에 쓰는 규칙은 원전 기반 전통 해석(미검증)이라, 신뢰도가 높아도 과학적 예측은 아닙니다.</p>`;
+  $(".conf-num", el).textContent = c.overall;
+  $(".conf-level", el).textContent = c.level;
+  $(".conf-what", el).textContent = `정면 ${c.fronts}장 · 옆모습 ${c.sides}장`;
+  $(".conf-bar span", el).style.width = `${c.overall}%`;
+  $(".g1", el).textContent = `${c.photoQ}점`;
+  $(".g2", el).textContent = `${c.measured} / ${c.total}`;
+  $(".g3", el).textContent = c.fronts >= 2 ? (c.agree === null ? "정면 2장" : `일치 ${Math.round(c.agree * 100)}%`) : "정면 1장";
+  $(".g4", el).textContent = c.sides ? `${c.sides}장` : "없음";
+  const ul = $(".tips", el);
+  c.tips.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
+  if (!c.tips.length) ul.remove();
+}
+
+function renderSummary(sum) {
+  $("#headline").textContent = sum.headline;
+  $("#closing").textContent = sum.closing;
+  const wrap = $("#sections");
+  wrap.replaceChildren(...sum.sections.filter((s) => s.sentences.length || s.missing.length).map((s) => {
+    const sec = document.createElement("section");
+    sec.className = "zone";
+    const h = document.createElement("h4");
+    h.textContent = s.title;
+    const sm = document.createElement("small");
+    sm.textContent = s.sub;
+    h.append(sm);
+    sec.append(h);
+    s.sentences.forEach((x) => { const p = document.createElement("p"); p.className = x.role; p.textContent = x.text; sec.append(p); });
+    if (s.missing.length) {
+      const p = document.createElement("p");
+      p.className = "missing";
+      p.textContent = `옆모습 사진을 넣으면 ${s.missing.join(", ")}도 읽어요.`;
+      sec.append(p);
+    }
+    return sec;
+  }));
+}
+
+function ruleCard(rule, { why = "", badge = null } = {}) {
   const el = $("#tpl-rule").content.firstElementChild.cloneNode(true);
   $(".part", el).textContent = PART[rule.part_group] || rule.part_group;
   const [txt, cls] = badge || STATUS_BADGE[rule.status] || [rule.status, ""];
@@ -151,39 +343,47 @@ function ruleCard(rule, { why = "", badge = null, extra = null } = {}) {
   $(".trans", el).textContent = rule.literal_translation;
   const verdict = rule.traditional_verdict ? `전통 판정: ${rule.traditional_verdict} · ` : "";
   $(".src", el).textContent = `${verdict}출전 ${rule.edition_location || rule.classics_summary} · ${rule.verification}`;
-  if (extra) el.insertBefore(extra, $("details", el));
   return el;
 }
 
+const whyOf = (row) => `내 측정: ${row.item.label} — ${row.cat.word}${row.n > 1 ? ` (사진 ${row.n}장)` : ""} · 항목 신뢰도 ${row.confidence}`;
+
 function rxCard(p, i) {
-  const r = p.remedy;
+  const r = p.remedy, a = p.action;
   const el = document.createElement("article");
-  el.className = "card rule rx";
+  el.className = "card rule rx" + (p.core ? "" : " extra");
   el.innerHTML = `
     <div class="rule-top"><span class="num"></span><span class="badge"></span></div>
     <h4></h4>
     <p class="summary"></p>
+    <ol class="steps"></ol>
+    <p class="check"></p>
     <ul class="reasons"></ul>
     <p class="evidence"></p>
     <details><summary>원문과 출전</summary>
       <blockquote class="quote"></blockquote><p class="trans"></p><p class="src small muted"></p>
     </details>`;
   $(".num", el).textContent = String(i + 1);
-  $(".badge", el).textContent = p.immediate ? "오늘 바로" : "꾸준히";
-  $("h4", el).textContent = r.domain;
+  $(".badge", el).textContent = `${p.core ? "핵심" : "추가"} · ${a ? a.timing : "꾸준히"}`;
+  $("h4", el).textContent = a ? a.title : r.domain;
   $(".summary", el).textContent = r.modern_summary;
+  const ol = $(".steps", el);
+  if (a) a.steps.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ol.append(li); });
+  else ol.remove();
+  if (a && a.check) $(".check", el).textContent = `확인: ${a.check}${a.caution ? ` · 주의: ${a.caution}` : ""}`;
+  else $(".check", el).remove();
   const ul = $(".reasons", el);
   p.reasons.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.append(li); });
-  $(".evidence", el).textContent = r.cross_evidence ? `연구 참고(미검증): ${r.cross_evidence}` : "";
-  if (!r.cross_evidence) $(".evidence", el).remove();
+  if (r.cross_evidence) $(".evidence", el).textContent = `연구 참고(미검증): ${r.cross_evidence}`;
+  else $(".evidence", el).remove();
   $(".quote", el).textContent = r.original_quote;
   $(".trans", el).textContent = r.literal_translation;
-  $(".src", el).textContent = `${r.stance} · 출전 ${r.edition_location} · ${r.verification}`;
+  $(".src", el).textContent = `${r.domain} · ${r.stance} · 출전 ${r.edition_location} · ${r.verification}`;
   return el;
 }
 
 function fmt(v, item) {
-  if (/각도|°/.test(item.label)) return `${item.calib === "delta" && v > 0 ? "+" : ""}${v.toFixed(1)}°`;
+  if (/°/.test(item.label)) return `${item.calib === "delta" && v > 0 ? "+" : ""}${v.toFixed(1)}°`;
   if (/%/.test(item.label)) return `${v.toFixed(1)}%`;
   return v.toFixed(3);
 }
@@ -216,75 +416,70 @@ function measureRow(row) {
   label.className = "m-label";
   label.textContent = item.label;
   if (item.provisional) label.insertAdjacentHTML("beforeend", '<span class="tag">잠정</span>');
+  if (item.view === "측면") label.insertAdjacentHTML("beforeend", '<span class="tag">옆모습</span>');
   if (row.blocked) label.insertAdjacentHTML("beforeend", '<span class="tag off">사진 조건으로 제외</span>');
+  if (row.need) label.insertAdjacentHTML("beforeend", '<span class="tag off">옆모습 사진 필요</span>');
   const val = document.createElement("div");
   val.className = "m-val";
   val.textContent = row.value === undefined ? "–" : fmt(row.value, item);
   el.append(label, val);
-  if (!row.blocked && row.value !== undefined) {
-    if (row.range) {
-      const [a, b] = row.range;
-      const v = row.value;
-      let span;
-      if (item.threshold !== undefined) {
-        const d = Math.max(Math.abs(a) * 0.8, Math.abs(v - a) * 1.25, 1e-3);
-        span = [a - d, a + d];
-        el.append(bar(v, [a, span[1]], span));
-      } else {
-        const w = Math.max(b - a, 1e-3);
-        span = [Math.min(a - w, v - w * 0.25), Math.max(b + w, v + w * 0.25)];
-        el.append(bar(v, row.range, span));
-      }
+  const lim = row.range || item.band || (item.threshold !== undefined ? [item.threshold, item.threshold] : null);
+  if (row.value !== undefined && lim) {
+    const [a, b] = lim;
+    const v = row.value;
+    if (item.threshold !== undefined && !row.range) {
+      const d = Math.max(Math.abs(a) * 0.8, Math.abs(v - a) * 1.25, 1e-3);
+      el.append(bar(v, [a, a + d], [a - d, a + d]));
+    } else {
+      const w = Math.max(b - a, 1e-3);
+      el.append(bar(v, lim, [Math.min(a - w, v - w * 0.25), Math.max(b + w, v + w * 0.25)]));
     }
+  }
+  if (row.value !== undefined) {
+    const meta = document.createElement("div");
+    meta.className = "m-meta";
+    meta.textContent = `사진 ${row.n}장에서 측정 · 항목 신뢰도 ${row.confidence}${row.spread !== null && row.spread !== undefined ? (row.consistent ? " · 사진끼리 일치" : " · 사진마다 차이가 큼") : ""}`;
+    el.append(meta);
   }
   const word = document.createElement("div");
   word.className = "m-word";
-  const thirdsNote = item.kind === "thirds" && row.parts
+  const thirdsNote = item.id === "thirds" && row.parts
     ? `삼정 원측정 ${row.parts.upper.toFixed(0)} : ${row.parts.middle.toFixed(0)} : ${row.parts.lower.toFixed(0)} (상정은 머리선 기준점이 없어 참고)` : "";
-  const rawNote = item.calib && !row.blocked && row.raw !== undefined && row.raw !== row.value
-    ? `보정 전 ${typeof row.raw === "number" ? row.raw.toFixed(3) : ""}` : "";
-  const notes = [row.word, thirdsNote, row.refNote, item.range_note, item.caution, rawNote].filter(Boolean);
-  word.textContent = notes.join(" · ");
+  const rawNote = item.calib && row.raw !== undefined ? `보정 전 ${row.raw.toFixed(3)}` : "";
+  word.textContent = [row.cat ? row.cat.word : "", thirdsNote, row.refNote, item.rangeNote, item.caution, rawNote, `근거 ${item.grade}`].filter(Boolean).join(" · ");
   el.append(word);
   return el;
 }
 
 function render() {
-  const { m, qc, rows, out, profile, lm, W, H } = state.last;
-  drawOverlay($("#overlay"), state.image, lm, W, H);
+  const { rows, confidence, out, profile: p, main } = state.last;
+  $("#body").hidden = false;
+  renderConf(confidence);
+  drawOverlay($("#overlay"), main.canvas, main.photo.face.lm);
+  renderSummary(out.summary);
 
-  const parts = [...new Set(out.strengths.map((s) => PART[s.rule.part_group]))];
-  $("#headline").textContent = parts.length ? `강점은 ${parts.join(" · ")}` : "고르게 다듬어 가는 얼굴";
-  const thirds = rows.find((r) => r.id === "thirds");
-  const face = rows.find((r) => r.id === "faceIndex");
-  $("#subline").textContent = [face && face.word ? `얼굴형 ${face.word}` : "", thirds && thirds.word ? `삼정 ${thirds.word}` : ""].filter(Boolean).join(" · ");
-
-  const q = $("#quality");
-  q.replaceChildren(...qc.issues.map((i) => { const li = document.createElement("li"); li.className = i.level; li.textContent = i.text; return li; }));
-
+  $("#n-strengths").textContent = out.strengths.length;
   const s = $("#strengths");
-  s.replaceChildren(...out.strengths.map(({ rule, row }) => ruleCard(rule, { why: `내 측정: ${row.item.label} — ${row.word}` })));
+  s.replaceChildren(...out.strengths.map(({ rule, row }) => ruleCard(rule, { why: whyOf(row) })));
   if (!out.strengths.length) {
-    const p = document.createElement("p");
-    p.className = "muted";
-    p.textContent = "이 사진에서는 원전 기준에 딱 맞는 강점 부위를 확정하지 못했어요. 무표정 정면 사진으로 다시 해 보면 달라질 수 있어요.";
-    s.append(p);
+    const el = document.createElement("p");
+    el.className = "muted";
+    el.textContent = "이 사진들에서는 원전 기준에 딱 맞는 강점 부위를 확정하지 못했어요. 무표정 정면 사진을 더 넣으면 달라질 수 있어요.";
+    s.append(el);
   }
 
-  $("#goal-label").textContent = `목표: ${state.data.bindings.goals[profile.goal].label}`;
+  $("#goal-label").textContent = `목표: ${state.data.bindings.goals[p.goal].label} · 앞의 3개가 핵심`;
+  $("#n-rx").textContent = out.prescriptions.length;
   $("#prescriptions").replaceChildren(...out.prescriptions.map(rxCard));
 
   const persp = [...out.improves, ...out.perspectives];
+  $("#n-persp").textContent = persp.length;
   $("#persp-wrap").hidden = !persp.length;
   $("#perspectives").replaceChildren(...persp.map(({ rule, row }) => ruleCard(rule, {
-    why: `내 측정: ${row.item.label} — ${row.word}`,
-    badge: row.match.role === "improve" ? ["다듬을 곳", "alt"] : null,
+    why: whyOf(row),
+    badge: row.cat.role === "improve" ? ["다듬을 곳", "alt"] : null,
   })));
-
   $("#measures").replaceChildren(...rows.map(measureRow));
-  $("#intro").hidden = true;
-  $("#result").hidden = false;
-  window.scrollTo({ top: 0 });
 }
 
 // ---------- 결과 카드 (사진 없이) ----------
@@ -298,7 +493,7 @@ function wrapText(ctx, text, x, y, maxW, lh) {
 }
 
 $("#save-card").addEventListener("click", () => {
-  const { out, profile } = state.last;
+  const { out, profile: p, confidence } = state.last;
   const c = document.createElement("canvas");
   c.width = 1080; c.height = 1350;
   const ctx = c.getContext("2d");
@@ -307,22 +502,21 @@ $("#save-card").addEventListener("click", () => {
   ctx.fillStyle = "#9b3d1e"; ctx.fillRect(80, 80, 64, 64);
   ctx.fillStyle = "#fff"; ctx.font = `700 40px ${serif}`; ctx.textAlign = "center"; ctx.fillText("相", 112, 127);
   ctx.textAlign = "left"; ctx.fillStyle = "#1d2230"; ctx.font = `700 34px ${serif}`; ctx.fillText("관상도감 개운 카드", 164, 124);
-  ctx.font = `700 64px ${serif}`;
-  let y = wrapText(ctx, $("#headline").textContent, 80, 260, 920, 80);
-  ctx.font = `400 30px ${sans}`; ctx.fillStyle = "#5d6372";
-  y = wrapText(ctx, $("#subline").textContent, 80, y + 4, 920, 42);
-  y += 30;
-  ctx.fillStyle = "#9a6b1f"; ctx.font = `700 28px ${sans}`; ctx.fillText("나의 강점", 80, y); y += 50;
-  ctx.fillStyle = "#1d2230"; ctx.font = `600 34px ${serif}`;
-  out.strengths.forEach(({ rule }) => { y = wrapText(ctx, `· ${rule.rule_title}`, 80, y, 920, 46); });
-  y += 30;
+  ctx.font = `700 58px ${serif}`;
+  let y = wrapText(ctx, out.summary.headline, 80, 250, 920, 74);
+  ctx.font = `400 28px ${sans}`; ctx.fillStyle = "#5d6372";
+  y = wrapText(ctx, `해석 신뢰도 ${confidence.overall} (${confidence.level}) · 정면 ${confidence.fronts}장 · 옆모습 ${confidence.sides}장`, 80, y + 4, 920, 40) + 24;
+  ctx.fillStyle = "#9a6b1f"; ctx.font = `700 28px ${sans}`; ctx.fillText(`나의 강점 ${out.strengths.length}`, 80, y); y += 48;
+  ctx.fillStyle = "#1d2230"; ctx.font = `600 32px ${serif}`;
+  out.strengths.slice(0, 5).forEach(({ rule }) => { y = wrapText(ctx, `· ${rule.rule_title}`, 80, y, 920, 44); });
+  y += 24;
   ctx.fillStyle = "#23407a"; ctx.font = `700 28px ${sans}`;
-  ctx.fillText(`개운 처방 · ${state.data.bindings.goals[profile.goal].label}`, 80, y); y += 50;
-  out.prescriptions.forEach((p, i) => {
-    ctx.fillStyle = "#1d2230"; ctx.font = `600 32px ${sans}`;
-    y = wrapText(ctx, `${i + 1}. ${p.remedy.domain}`, 80, y, 920, 44);
-    ctx.fillStyle = "#5d6372"; ctx.font = `400 26px ${sans}`;
-    y = wrapText(ctx, p.remedy.modern_summary, 110, y, 890, 36) + 14;
+  ctx.fillText(`개운 처방 · ${state.data.bindings.goals[p.goal].label}`, 80, y); y += 48;
+  out.prescriptions.slice(0, 4).forEach((x, i) => {
+    if (y > 1200) return;
+    ctx.fillStyle = "#1d2230"; ctx.font = `600 30px ${sans}`;
+    y = wrapText(ctx, `${i + 1}. ${x.action ? x.action.title : x.remedy.domain}`, 80, y, 920, 42);
+    if (x.action) { ctx.fillStyle = "#5d6372"; ctx.font = `400 24px ${sans}`; y = wrapText(ctx, x.action.steps[0], 110, y, 890, 34) + 8; }
   });
   ctx.fillStyle = "#8a8f9c"; ctx.font = `400 22px ${sans}`;
   ctx.fillText("인상·개운 참고용 · 의학적 진단 아님 · 사진은 기기 밖으로 나가지 않았어요", 80, 1290);
@@ -362,12 +556,18 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
   $("#tab-dict").hidden = b.dataset.tab !== "dict";
   window.scrollTo({ top: 0 });
 }));
+document.querySelectorAll(".to-input").forEach((b) => b.addEventListener("click", () => $("#input").scrollIntoView({ behavior: "smooth" })));
+document.querySelectorAll("input[name=sex], input[name=age], input[name=goal]").forEach((i) => i.addEventListener("change", () => {
+  state.slots.forEach((s) => { analyzeSlot(s); renderSlot(s); });
+  run(false);
+}));
 
 // ---------- 시작 ----------
 (async () => {
+  buildSlots();
   try {
     state.data = await loadData();
-    $("#data-ver").textContent = `${state.data.bindings.version} · ${state.data.manifest.reports.join(", ")}`;
+    $("#data-ver").textContent = `${state.data.bindings.version} · ${state.data.bindings.reports.join(", ")}`;
     initDict();
   } catch (err) {
     console.error(err);
@@ -376,11 +576,10 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
   }
   try {
     state.landmarker = await loadLandmarker();
-    setStatus(state.image ? "준비됐어요. 분석하기를 눌러 주세요." : "준비됐어요. 사진을 골라 주세요.");
+    setStatus("준비됐어요. 정면 사진을 넣으면 바로 분석해요.");
   } catch (err) {
     console.error(err);
     setStatus("얼굴 인식 모델을 불러오지 못했어요. 최신 브라우저에서 다시 열어 주세요.", true);
   }
-  updateGo();
   window.__gw = state;
 })();

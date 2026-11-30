@@ -28,6 +28,10 @@ CHANGELOG.md        보고서를 넣을 때마다 무엇이 바뀌었는지
 | `kr_norms` | 한국인 안면 계측 기준치 | `NORM-01` | |
 | `features` | 대중 관상 특징 50종 학파 비교 | `FEAT-01` | |
 | `panel_candidates` | 패널 인상 실험 후보 | `PANEL-01` | `rules`, `remedies` |
+| `measure_items` | 앱 측정 항목 (계산식·기준 범위·보정 방식·사진 방향) | `noseWidth` | `metrics`, `kr_norms` |
+| `interpretations` | 측정-해석 연결 (결과 구간별 묘사·해석 문장·역할) | `INT-001` | `measure_items`, `rules` |
+| `goal_remedies` | 목표별 개운 처방 | `GR-01` | `remedies` |
+| `remedy_actions` | 개운 실천 카드 (단계·확인·주의) | `ACT-01` | `remedies` |
 
 모든 행에는 `source_report`(어느 보고서에서 왔는지)와 `verification`(미검증 / 검증중 / 검증됨 / 수정필요)이 붙는다. 딥리서치 결과는 들어올 때 모두 `미검증`이다. 원문 구절, 서지, 계측 수치를 1차 자료로 확인한 뒤 `검증됨`으로 바꾼다.
 
@@ -53,21 +57,31 @@ python3 scripts/sync_notion.py --verify   # 모든 칸이 CSV와 같은지 확�
 - 노션 키는 이 클라우드 환경의 네트워크 설정에 저장되어 자동으로 붙는다. 다른 곳에서 돌릴 때는 `NOTION_TOKEN` 환경 변수에 노션 통합 토큰을 넣고, 통합을 허브 페이지에 연결해야 한다.
 - 노션에서 직접 고친 내용은 다음 동기화 때 CSV 값으로 덮어써진다. 노션에서 검수한 수정은 먼저 CSV(또는 corrections)에 반영한다.
 
-## 앱 (개운 시뮬레이터 MVP)
+## 앱 (개운 시뮬레이터)
 
-공개 주소: https://taezzixo.github.io/physiognomy/ — `main`에서 `app/`이 바뀌면 `.github/workflows/pages.yml`이 검사 후 `gh-pages` 브랜치로 자동 배포한다.
+공개 주소: https://taezzixo.github.io/physiognomy/ — `main`에서 `app/`·`dist/`가 바뀌면 `.github/workflows/pages.yml`이 검사 후 `gh-pages` 브랜치로 자동 배포한다.
 
 ```bash
-python3 scripts/build_app.py                       # dist → app/data 복사, 연결표 검사, 표준 얼굴 모형 추출
+python3 scripts/build_app.py                       # DB 표 → app/data/bindings.json, 연결 검사, 표준 얼굴 모형 추출
 cd app && python3 -m http.server 8000              # http://localhost:8000
 ```
 
-- 정적 파일만으로 돈다 (GitHub Pages·Netlify 등에 `app/` 폴더를 그대로 올리면 된다). 사진은 서버로 가지 않는다.
-- `app/engine.js`: 478점 → 측정값 13종 → 보정 → 분류 → 규칙 연결 → 강점 3 · 다른 관점 · 개운 처방 3 (화면과 분리된 순수 함수).
-- `app/config/bindings.json`: 측정값과 규칙·처방을 잇는 연결표. 기준 범위, 보정 방식(calib), 목표별 처방이 여기 있다. 규칙을 바꾸려면 이 파일만 고치고 `build_app.py`로 검사한다.
-- 보정: MediaPipe 기준점은 인체계측 기준점과 위치가 달라(예: 10번은 머리선이 아니라 이마 중간) 비율이 체계적으로 어긋난다. 모델 파일에 든 표준 얼굴 모형(`app/config/canonical_face.json`)을 평균 얼굴로 보고, 그 값이 기준 범위 가운데에 오도록 맞춘다. 모형은 한국인 평균이 아니므로 한국인 사진 표본이 모이면 다시 맞춰야 한다.
-- 처방 점수: 다듬을 곳 +3, 다른 관점 +2, 강점 살리기 +1, 목표 +2, 오늘 바로 할 수 있는 처방 +1 → 상위 3개.
-- `app/vendor/mediapipe/`, `app/models/face_landmarker.task`: `@mediapipe/tasks-vision` 0.10.35 (Apache-2.0)와 공식 모델 파일을 그대로 넣었다 (CDN 없이 동작).
+화면 흐름
+1. 사진 칸 4개: 정면(필수) · 정면 한 장 더 · 옆모습 45° · 반대쪽 45°. 칸마다 촬영 가이드, 바꾸기·빼기 버튼. 사진을 넣거나 바꾸면 바로 다시 계산한다.
+2. 사진마다 품질 점수(얼굴 크기·선명도·밝기·각도·표정). 사람 얼굴이 없거나(동물·사물·그림), 여러 사람이거나, 칸과 방향이 다르거나, 같은 사진을 두 번 넣으면 그 사진은 쓰지 않고 이유를 알려 준다.
+3. 해석 신뢰도 = 사진 품질 50% + 측정한 항목 비율 25% + 정면 여러 장 일치 15% + 옆모습 10%.
+4. 전체 해석(얼굴의 틀 → 상정 → 중정 → 하정) → 나의 강점(전부) → 개운 처방(얼굴에서 나온 이유가 있거나 목표 1·2순위면 전부, 앞 3개가 핵심) → 다듬을 곳·다른 관점 → 측정값 상세.
+
+데이터 수정 흐름 (노션 → 홈페이지)
+1. 노션의 `측정-해석 연결`, `개운 실천 카드`, `목표별 개운 처방`, `측정 항목`에서 문장·기준을 고친다.
+2. `python3 scripts/sync_notion.py --pull --tables interpretations,remedy_actions,goal_remedies,measure_items` — 노션 수정분을 CSV로 가져온다.
+3. `validate.py` → `build_dist.py` → `build_app.py` → 커밋·푸시하면 홈페이지가 자동으로 바뀐다.
+
+계산 메모
+- `app/engine.js`: 사진별 측정 → 품질 → 여러 장 합치기(품질 가중 평균, 사진끼리 차이로 일치 판정) → 분류 → 총평·강점·처방. 화면과 분리된 순수 함수.
+- 보정: MediaPipe 기준점은 인체계측 기준점과 위치가 달라(예: 10번은 머리선이 아니라 이마 중간) 비율이 체계적으로 어긋난다. 모델 파일에 든 표준 얼굴 모형(`app/config/canonical_face.json`)을 평균 얼굴로 보고 보정한다. 모형은 한국인 평균이 아니므로 한국인 사진 표본으로 다시 맞춰야 한다.
+- 옆모습 항목(콧뿌리·코끝·턱끝)은 얼굴 좌표계의 앞쪽 깊이로 잰다. MediaPipe 깊이는 학습된 추정값이라 표준 모형 쪽으로 끌리는 경향이 있어 잠정이다.
+- `app/vendor/mediapipe/`, `app/models/face_landmarker.task`: `@mediapipe/tasks-vision` 0.10.35 (Apache-2.0)와 공식 모델 파일 (CDN 없이 동작).
 
 ## 규칙 상태
 
