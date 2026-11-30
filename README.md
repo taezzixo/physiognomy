@@ -10,6 +10,7 @@ data/               정본 데이터 (CSV, UTF-8 BOM, 목록은 ; 로 구분)
 schema/tables.json  표마다 열 정의, 형식, 허용값, 참조 관계
 scripts/            보고서 변환 · 검증 · 앱용 JSON 빌드
 dist/standards/     앱이 내려받는 JSON (빌드 결과)
+app/                개운 시뮬레이터 MVP (정적 웹앱, 사진은 브라우저 안에서만 분석)
 CHANGELOG.md        보고서를 넣을 때마다 무엇이 바뀌었는지
 ```
 
@@ -51,6 +52,20 @@ python3 scripts/sync_notion.py --verify   # 모든 칸이 CSV와 같은지 확�
 - `sync_notion.py`는 각 데이터베이스의 제목 열(ID)로 행을 찾아, 다르면 갱신하고 없으면 만든다. CSV에 없는 노션 행은 지우지 않고 알려만 준다.
 - 노션 키는 이 클라우드 환경의 네트워크 설정에 저장되어 자동으로 붙는다. 다른 곳에서 돌릴 때는 `NOTION_TOKEN` 환경 변수에 노션 통합 토큰을 넣고, 통합을 허브 페이지에 연결해야 한다.
 - 노션에서 직접 고친 내용은 다음 동기화 때 CSV 값으로 덮어써진다. 노션에서 검수한 수정은 먼저 CSV(또는 corrections)에 반영한다.
+
+## 앱 (개운 시뮬레이터 MVP)
+
+```bash
+python3 scripts/build_app.py                       # dist → app/data 복사, 연결표 검사, 표준 얼굴 모형 추출
+cd app && python3 -m http.server 8000              # http://localhost:8000
+```
+
+- 정적 파일만으로 돈다 (GitHub Pages·Netlify 등에 `app/` 폴더를 그대로 올리면 된다). 사진은 서버로 가지 않는다.
+- `app/engine.js`: 478점 → 측정값 13종 → 보정 → 분류 → 규칙 연결 → 강점 3 · 다른 관점 · 개운 처방 3 (화면과 분리된 순수 함수).
+- `app/config/bindings.json`: 측정값과 규칙·처방을 잇는 연결표. 기준 범위, 보정 방식(calib), 목표별 처방이 여기 있다. 규칙을 바꾸려면 이 파일만 고치고 `build_app.py`로 검사한다.
+- 보정: MediaPipe 기준점은 인체계측 기준점과 위치가 달라(예: 10번은 머리선이 아니라 이마 중간) 비율이 체계적으로 어긋난다. 모델 파일에 든 표준 얼굴 모형(`app/config/canonical_face.json`)을 평균 얼굴로 보고, 그 값이 기준 범위 가운데에 오도록 맞춘다. 모형은 한국인 평균이 아니므로 한국인 사진 표본이 모이면 다시 맞춰야 한다.
+- 처방 점수: 다듬을 곳 +3, 다른 관점 +2, 강점 살리기 +1, 목표 +2, 오늘 바로 할 수 있는 처방 +1 → 상위 3개.
+- `app/vendor/mediapipe/`, `app/models/face_landmarker.task`: `@mediapipe/tasks-vision` 0.10.35 (Apache-2.0)와 공식 모델 파일을 그대로 넣었다 (CDN 없이 동작).
 
 ## 규칙 상태
 
