@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>관상도감 개운 시뮬레이터</title>
-<meta name="description" content="사진은 내 기기 안에서만 분석됩니다. 원전 관상 규칙으로 나의 강점과 오늘 해볼 개운 처방을 찾아보세요.">
+<meta name="description" content="사진은 내 기기 안에서만 분석됩니다. 원전 관상 규칙으로 얼굴 전체를 읽고, 나의 강점과 개운 처방을 찾아보세요.">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -20,17 +20,24 @@
 
 <main class="wrap">
   <section id="tab-sim">
-    <div id="intro">
-      <h1>내 얼굴의 강점부터 찾고,<br>오늘 해볼 개운법을 고릅니다</h1>
-      <p class="lede">관상 원전 규칙 52개와 얼굴 기준점 478개로 계산합니다. 사진은 서버로 보내지 않고 이 기기 안에서만 분석합니다.</p>
+    <div id="input">
+      <h1>얼굴 전체를 읽고,<br>나에게 맞는 개운법을 찾습니다</h1>
+      <p class="lede">관상 원전 규칙과 얼굴 기준점 478개로 계산합니다. 사진은 서버로 보내지 않고 이 기기 안에서만 분석합니다.</p>
 
-      <form id="form" class="card form">
-        <label class="drop" id="drop">
-          <input type="file" id="file" accept="image/*" hidden>
-          <span class="drop-main">정면 사진 고르기</span>
-          <span class="drop-sub">무표정 · 입 다물기 · 앞머리를 넘기면 더 정확해요</span>
-          <img id="preview" alt="" hidden>
-        </label>
+      <div class="card form">
+        <div class="guide">
+          <p class="guide-title">이렇게 찍으면 정확해요</p>
+          <ul>
+            <li>밝은 곳에서, 빛이 얼굴 정면으로 오게</li>
+            <li>무표정으로 입을 다물고, 안경은 벗기</li>
+            <li>앞머리를 넘겨 이마와 눈썹이 보이게</li>
+            <li>카메라는 눈높이에, 팔 길이만큼 떨어져서</li>
+            <li>한 사람만 나오게 (동물·사물·그림은 분석하지 않아요)</li>
+          </ul>
+          <p class="guide-more">정면 1장만으로도 되지만, <b>정면 2장 + 옆모습(45°)</b>을 넣을수록 해석 신뢰도가 올라가요.</p>
+        </div>
+
+        <div class="slots" id="slots"></div>
 
         <fieldset>
           <legend>성별 <small>기준치 선택에만 씁니다</small></legend>
@@ -56,44 +63,50 @@
             <label><input type="radio" name="goal" value="daily"><span>건강·일상</span></label>
           </div>
         </fieldset>
-
-        <button type="submit" class="primary" id="go" disabled>분석하기</button>
         <p class="status" id="status" aria-live="polite">얼굴 인식 모델을 불러오는 중…</p>
-      </form>
+      </div>
     </div>
 
     <div id="result" hidden>
-      <div class="result-head">
-        <div class="photo-box"><canvas id="overlay"></canvas></div>
-        <div>
-          <p class="eyebrow">나의 관상 요약</p>
-          <h2 id="headline"></h2>
-          <p id="subline" class="muted"></p>
-          <ul id="quality" class="quality"></ul>
-          <div class="actions">
-            <button type="button" id="save-card" class="ghost">결과 카드 저장</button>
-            <button type="button" id="again" class="ghost">다른 사진으로</button>
+      <div id="conf" class="card conf"></div>
+
+      <div id="body">
+        <article class="card summary-card">
+          <div class="summary-head">
+            <div class="photo-box"><canvas id="overlay" aria-label="얼굴 기준점과 삼정 경계선을 표시한 사진"></canvas></div>
+            <div>
+              <p class="eyebrow">전체 해석</p>
+              <h2 id="headline"></h2>
+              <p id="closing" class="muted"></p>
+            </div>
           </div>
+          <div id="sections"></div>
+        </article>
+
+        <h3 class="sec">나의 강점 <span class="count" id="n-strengths"></span> <small>살리면 운이 따라오는 부위</small></h3>
+        <div id="strengths" class="cards"></div>
+
+        <h3 class="sec">개운 처방 <span class="count" id="n-rx"></span> <small id="goal-label"></small></h3>
+        <div id="prescriptions" class="cards"></div>
+
+        <div id="persp-wrap">
+          <h3 class="sec">다듬을 곳 · 다른 관점 <span class="count" id="n-persp"></span> <small>원전·학파마다 읽는 법이 갈리는 부위</small></h3>
+          <div id="perspectives" class="cards"></div>
+        </div>
+
+        <details class="card measure">
+          <summary>측정값 자세히 보기</summary>
+          <p class="muted small">막대의 진한 구간이 기준 범위(한국인 계측 P20–P80 등)입니다. 실측(mm) 기준치를 얼굴 인식 모델의 표준 얼굴 모형으로 보정했고, '잠정'은 근거가 약한 임시 기준입니다. 항목마다 몇 장의 사진에서 쟀는지와 항목 신뢰도를 함께 보여 줍니다.</p>
+          <div id="measures"></div>
+        </details>
+
+        <div class="actions bottom-actions">
+          <button type="button" id="save-card" class="ghost">결과 카드 저장</button>
+          <button type="button" class="ghost to-input">사진 바꾸기</button>
         </div>
       </div>
-
-      <h3 class="sec">나의 강점 <small>살리면 운이 따라오는 부위</small></h3>
-      <div id="strengths" class="cards"></div>
-
-      <h3 class="sec">개운 처방 3 <small id="goal-label"></small></h3>
-      <div id="prescriptions" class="cards"></div>
-
-      <div id="persp-wrap">
-        <h3 class="sec">다른 관점 <small>원전·학파마다 읽는 법이 갈리는 부위</small></h3>
-        <div id="perspectives" class="cards"></div>
-      </div>
-
-      <details class="card measure">
-        <summary>측정값 자세히 보기</summary>
-        <p class="muted small">막대의 진한 구간이 기준 범위(한국인 계측 P20–P80 등)입니다. 기준치는 실측(mm) 논문 값이라, 얼굴 인식 모델에 든 표준 얼굴 모형을 평균 얼굴로 삼아 사진 비율을 보정했습니다. 이 보정과 '잠정' 표시 기준은 한국인 사진 표본으로 다시 맞추기 전까지 임시값입니다.</p>
-        <div id="measures"></div>
-      </details>
     </div>
+    <button type="button" id="float-change" class="float-change to-input" hidden>사진 바꾸기</button>
   </section>
 
   <section id="tab-dict" hidden>
@@ -104,10 +117,27 @@
   </section>
 
   <footer class="foot">
-    <p>인상과 개운 참고용 엔터테인먼트이며 의학적 진단이나 치료 권고가 아닙니다. 규칙과 기준치는 리서치 보고서(RPT-A-001)에서 가져온 <b>미검증</b> 데이터로, 원문 대조와 패널 검증을 거쳐 갱신됩니다.</p>
+    <p>인상과 개운 참고용 엔터테인먼트이며 의학적 진단이나 치료 권고가 아닙니다. 규칙·해석 문장·기준치는 리서치 보고서에서 가져와 정리한 <b>미검증</b> 데이터로, 원문 대조와 패널 검증을 거쳐 갱신됩니다.</p>
     <p class="small muted">얼굴 인식: MediaPipe Face Landmarker (Apache-2.0), 브라우저 안에서 실행 · 데이터 <span id="data-ver"></span></p>
   </footer>
 </main>
+
+<template id="tpl-slot">
+  <div class="slot">
+    <label class="slot-drop">
+      <input type="file" accept="image/*" hidden>
+      <span class="slot-icon" aria-hidden="true"></span>
+      <span class="slot-name"></span>
+      <span class="slot-guide"></span>
+      <img class="slot-thumb" alt="" hidden>
+    </label>
+    <div class="slot-state"></div>
+    <div class="slot-btns" hidden>
+      <button type="button" class="ghost sm change">바꾸기</button>
+      <button type="button" class="ghost sm remove">빼기</button>
+    </div>
+  </div>
+</template>
 
 <template id="tpl-rule">
   <article class="card rule">
