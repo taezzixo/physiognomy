@@ -530,10 +530,71 @@ $("#save-card").addEventListener("click", () => {
 });
 
 // ---------- 도감 ----------
-function renderDict(part) {
-  document.querySelectorAll("#dict-parts button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.part === part)));
-  const list = state.data.rules.filter((r) => part === "ALL" || r.part_group === part);
-  $("#dict-list").replaceChildren(...list.map((r) => ruleCard(r)));
+// 번체·이체자 → 간체로 맞춰서, 원문이 번체(四庫本)든 간체(殆知閣본)든 같은 글자로 찾히게 한다.
+const VAR = "額额顴颧頤颐頰颊頦颏頷颔聲声氣气貴贵壽寿夀寿財财紋纹齒齿髮发鬚须準准凖准靣面黒黑隂阴陰阴陽阳㸔看觀观相相顏颜頭头頸颈項项髙高濶阔踈疏麄粗麤粗竒奇逺远囗口紅红黃黄綠绿藍蓝靑青長长門门開开關关鳳凤龍龙龜龟鶴鹤馬马鳥鸟魚鱼豐丰隆隆滿满潤润澤泽瑩莹顯显動动靜静淨净聽听鑑鉴鑒鉴傳传經经論论說说書书賦赋編编錄录術术劍剑鐵铁銀银錢钱寶宝貧贫賤贱榮荣夭夭禍祸祿禄權权勢势將将軍军從从來来後后爲为為为無无與与舉举學学問问視视見见變变脈脉腦脑膽胆腎肾臟脏腸肠膚肤臉脸鬢鬓懸悬膽胆斷断續续兩两亂乱嶽岳廣广營营曉晓應应憂忧歡欢樂乐愛爱惡恶難难險险寬宽";
+const V2S = {};
+for (let i = 0; i < VAR.length; i += 2) V2S[VAR[i]] = VAR[i + 1];
+const fold = (t) => Array.from((t || "").toLowerCase()).map((c) => V2S[c] || c).join("").replace(/[\s·,，。、；;:：「」《》〈〉()（）"'“”…\-]/g, "");
+const DICT_FIELDS = ["rule_id", "rule_title", "feature_condition", "original_quote", "literal_translation", "modern_summary", "traditional_verdict", "edition_location", "classics_summary", "status"];
+const HINTS = ["재물", "장수", "승진", "귀인", "건강", "개운", "자세", "목소리", "눈빛", "점", "수염", "冰鑑", "懸膽"];
+const dict = { part: "FACE", q: "", shown: 60, index: null };
+
+function dictIndex() {
+  if (!dict.index) dict.index = state.data.rules.map((r) => fold(DICT_FIELDS.map((f) => r[f] || "").join(" ")));
+  return dict.index;
+}
+
+function dictMatches() {
+  const terms = dict.q.trim().split(/\s+/).map(fold).filter(Boolean);
+  const idx = dictIndex();
+  return state.data.rules.filter((r, i) => terms.every((t) => idx[i].includes(t)));
+}
+
+function highlight(el, terms) {
+  // 직역·현대어 풀이·제목에서 검색어(한글)를 표시한다. 원문 한자는 이체자 때문에 표시하지 않는다.
+  if (!terms.length) return;
+  const re = new RegExp(`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+  el.querySelectorAll("h4, .summary, .trans").forEach((n) => {
+    const text = n.textContent;
+    if (!re.test(text)) return;
+    re.lastIndex = 0;
+    n.replaceChildren(...text.split(re).map((part, i) => {
+      if (i % 2 === 0) return document.createTextNode(part);
+      const m = document.createElement("mark");
+      m.textContent = part;
+      return m;
+    }));
+  });
+}
+
+function renderDict(part, keepShown = false) {
+  if (part) dict.part = part;
+  if (!keepShown) dict.shown = 60;
+  const matches = dict.q.trim() ? dictMatches() : state.data.rules;
+  const counts = {};
+  matches.forEach((r) => { counts[r.part_group] = (counts[r.part_group] || 0) + 1; });
+  document.querySelectorAll("#dict-parts button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.part === dict.part));
+    const n = b.dataset.part === "ALL" ? matches.length : counts[b.dataset.part] || 0;
+    b.textContent = `${b.dataset.part === "ALL" ? "전체" : PART[b.dataset.part]} ${n}`;
+    b.disabled = !!dict.q.trim() && n === 0 && b.dataset.part !== "ALL";
+  });
+  const list = matches.filter((r) => dict.part === "ALL" || r.part_group === dict.part);
+  const terms = dict.q.trim().split(/\s+/).filter((t) => t && !/[\u3400-\u9fff]/.test(t));
+  const cards = list.slice(0, dict.shown).map((r) => { const c = ruleCard(r); highlight(c, terms); return c; });
+  if (!list.length) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = dict.q.trim() ? `'${dict.q.trim()}'에 맞는 규칙이 없어요. 다른 낱말이나 한자로 찾아보세요.` : "규칙이 없어요.";
+    cards.push(p);
+  }
+  $("#dict-list").replaceChildren(...cards);
+  const more = $("#dict-more");
+  more.hidden = list.length <= dict.shown;
+  more.textContent = `더 보기 (${list.length - dict.shown}개 남음)`;
+  $("#dict-count").textContent = dict.q.trim()
+    ? `'${dict.q.trim()}' 검색 결과 ${matches.length}개${dict.part !== "ALL" ? ` · ${PART[dict.part]} ${list.length}개` : ""}`
+    : `${dict.part === "ALL" ? "전체" : PART[dict.part]} ${list.length}개`;
 }
 
 function initDict() {
@@ -542,11 +603,24 @@ function initDict() {
     const b = document.createElement("button");
     b.type = "button";
     b.dataset.part = k;
-    const n = k === "ALL" ? state.data.rules.length : state.data.rules.filter((r) => r.part_group === k).length;
-    b.textContent = `${k === "ALL" ? "전체" : PART[k]} ${n}`;
     b.addEventListener("click", () => renderDict(k));
     return b;
   }));
+  $("#dict-hints").replaceChildren(...HINTS.map((h) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = h;
+    b.addEventListener("click", () => { $("#dict-q").value = h; onDictQuery(); });
+    return b;
+  }));
+  let timer;
+  const onDictQuery = () => {
+    dict.q = $("#dict-q").value;
+    renderDict(dict.q.trim() ? "ALL" : dict.part);
+  };
+  $("#dict-q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(onDictQuery, 150); });
+  $("#dict-more").addEventListener("click", () => { dict.shown += 60; renderDict(null, true); });
+  window.__onDictQuery = onDictQuery;
   renderDict("FACE");
 }
 

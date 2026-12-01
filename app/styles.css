@@ -203,6 +203,14 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .tag.off { background: var(--warn-soft); color: var(--warn); }
 
 /* 도감 */
+.dict-search { position: sticky; top: 56px; z-index: 4; background: var(--bg); padding: 8px 0 4px; }
+.dict-search input { width: 100%; font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.dict-search input:focus { outline: none; border-color: var(--accent); }
+.dict-hints { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.dict-hints button { border: 0; background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 4px 10px; font-size: .82rem; }
+.dict-count { margin: 8px 0 0; font-size: .85rem; color: var(--muted); min-height: 1.2em; }
+.dict-more { display: block; width: 100%; margin-top: 12px; padding: 12px; }
+.rule mark { background: var(--gold-soft); color: inherit; border-radius: 3px; padding: 0 1px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .chips button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 6px 12px; font-size: .9rem; }
 .chips button[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
