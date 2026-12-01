@@ -23,12 +23,41 @@ BOOKS = {
     "KR3g0045": ("太清神鑑", "CLS-02"),
     "KR3g0046": ("人倫大統賦", "CLS-01"),
 }
+# 殆知閣 입력본(간체, 쪽 번호 없음): 파일명 → (책 제목, 원전 ID)
+TYPED = {
+    "神相全编": ("神相全編", "CLS-05"),
+    "冰鉴": ("冰鑑", "CLS-06"),
+    "柳庄相法": ("柳莊相法", "CLS-09"),
+    "神相铁关刀": ("神相鐵關刀", "CLS-10"),
+    "公笃相法": ("公篤相法", "CLS-15"),
+    "许负相法": ("許負相法", "CLS-16"),
+}
+TYPED_DIR = ROOT / "sources" / "daizhige"
 JUAN_KO = {"卷上": "권상", "卷中": "권중", "卷下": "권하", "提要": "제요"}
 PUNCT = re.compile(r"[\s　¶/，。、；：！？「」『』“”‘’・·,.;:!?()（）]")
 
 
 def norm(s: str) -> str:
     return PUNCT.sub("", s)
+
+
+VARIANTS = str.maketrans({"㸔": "看", "夀": "寿", "壽": "寿", "靣": "面", "隂": "阴", "黒": "黑", "凖": "准", "準": "准",
+                          "頥": "颐", "䑕": "鼠", "爲": "为", "㐫": "凶", "麄": "粗", "麤": "粗", "踈": "疏", "濶": "阔",
+                          "髙": "高", "顋": "腮", "腮": "腮", "栁": "柳", "竒": "奇", "逺": "远", "䘮": "丧", "㑹": "会"})
+
+
+@lru_cache(maxsize=1)
+def _t2s():
+    try:
+        import opencc
+        return opencc.OpenCC("t2s").convert
+    except ImportError:  # 변환기가 없으면 이체자 표만 적용
+        return lambda x: x
+
+
+def simp(s: str) -> str:
+    """중복 검사용: 이체자·번체를 간체로 맞춘 정규형."""
+    return _t2s()(norm(s).translate(VARIANTS)).translate(VARIANTS)
 
 
 @lru_cache(maxsize=None)
@@ -67,6 +96,22 @@ def load(book: str) -> list[dict]:
     return out
 
 
+@lru_cache(maxsize=None)
+def load_typed(name: str) -> dict:
+    """입력본 한 권: 본문 문자열과 글자마다 (줄 번호, 가장 가까운 앞 장 제목)."""
+    text, meta, head = [], [], ""
+    for n, line in enumerate((TYPED_DIR / f"{name}.txt").read_text(encoding="utf-8").splitlines(), 1):
+        t = line.strip().strip("　")
+        if 1 < len(t) <= 14 and not re.search(r"[，。；：！？]$", t) and "：" not in t:
+            head = t.strip("《》 ")
+        for ch in line:
+            if PUNCT.match(ch):
+                continue
+            text.append(ch)
+            meta.append((n, head))
+    return {"text": "".join(text), "meta": meta}
+
+
 def juan_label(j: str) -> str:
     m = re.match(r"卷([一二三四五六七八九十]+)", j)
     if m:
@@ -77,7 +122,20 @@ def juan_label(j: str) -> str:
 def locate(quote: str, books=None) -> list[dict]:
     q = norm(quote)
     hits = []
-    for book in books or BOOKS:
+    if books is None or any(b in TYPED for b in books):
+        for name, (title, cid) in TYPED.items():
+            if books and name not in books:
+                continue
+            vol = load_typed(name)
+            i = vol["text"].find(q)
+            if i >= 0:
+                line, head = vol["meta"][i]
+                hits.append({"book": name, "title": title, "classic_id": cid, "juan": head, "page": f"L{line}",
+                             "layer": "본문",
+                             "cite": f"《{title}》 〈{head}〉 (殆知閣 입력본 {line}행)" if head else f"《{title}》 (殆知閣 입력본 {line}행)"})
+        if books and all(b in TYPED for b in books):
+            return hits
+    for book in [b for b in (books or BOOKS) if b in BOOKS]:
         for vol in load(book):
             for layer, hay in (("본문", vol["main"]), ("주석", vol["full"])):
                 start = hay.find(q)

@@ -2,4 +2,5 @@
 RPT-A-001,A,모듈 A 정법 규칙 DB 고도화 리서치,reports/module-a/2026-11-24_RPT-A-001.md,2026-11-24,딥리서치 (사용자 제공 보고서),미검증,딥리서치 결과. 수치·서지·원문은 1차 자료로 확인 전까지 미검증
 RPT-A-002,A,四庫全書 관상서 4종 원문 기반 도감 확충 (부위별 20개),../reports/classics/RPT-A-002/*.json (원문: sources/kanripo),2026-11-30,"Claude 작성 (Kanripo 四庫全書 文淵閣本 원문 대조, 인용문 자동 검증)",검증중,인용문은 원문과 기계 대조로 일치 확인. 직역·현대어 요약·판정은 전문가 검수 전
 RPT-A-003,A,四庫全書 관상서 4종 원문·주석 기반 도감 2차 확충 (부위별 +20),../reports/classics/RPT-A-003/*.json (원문: sources/kanripo),2026-11-30,"Claude 작성 (Kanripo 四庫全書 文淵閣本 원문 대조, 인용문 자동 검증)",검증중,인용문은 원문과 기계 대조로 일치 확인. 직역·현대어 요약·판정은 전문가 검수 전
+RPT-A-004,A,殆知閣 입력본 상서 6종(神相全編·柳莊·冰鑑·鐵關刀·公篤·許負) 원문 대조 도감 3차 확충 (부위별 +30),../reports/classics/RPT-A-004/*.json (원문: sources/kanripo),2026-12-01,"Claude 작성 (Kanripo 四庫全書 文淵閣本 원문 대조, 인용문 자동 검증)",검증중,인용문은 원문과 기계 대조로 일치 확인. 직역·현대어 요약·판정은 전문가 검수 전
 RPT-APP-001,APP,개운 시뮬레이터 연결표 v1 (측정 항목·측정-해석 연결·목표별 처방·실천 카드),data/measure_items.csv; data/interpretations.csv; data/goal_remedies.csv; data/remedy_actions.csv,2026-11-30,Claude 작성 (RPT-A-001 규칙·처방·기준치 기반 앱 설계),미검증,해석 문장은 RPT-A-001 규칙의 현대어 요약을 사진 측정 결과에 맞게 풀어 쓴 것. 관상 전문가 검수와 패널 검증 전까지 미검증

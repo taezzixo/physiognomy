@@ -20,7 +20,7 @@ import json
 import sys
 from pathlib import Path
 
-from classics_corpus import locate, norm
+from classics_corpus import locate, norm, simp
 from common import read_csv, upsert, write_csv
 
 STATUS = {"표준", "학파별 해석", "현대 해석", "서비스 사용 제외"}
@@ -48,7 +48,7 @@ def build(entries: list[dict], report_id: str) -> tuple[list[dict], list[str]]:
             "part_group": e["p"], "rule_title": e["t"], "status": e["st"],
             "v1_included": e["st"] != "서비스 사용 제외", "trust_score": e["ts"],
             "exclusion_reasons": e.get("x", []),
-            "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+            "service_note": ("四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전" if all(h["book"].startswith("KR") for h in hits) else "殆知閣 입력본(간체) 원문과 인용문 일치를 자동 확인함. 판본 대조·직역 검수 전"),
             "classic_ids": cls, "classics_summary": "·".join(titles), "classics_unmapped": [],
             "feature_condition": e.get("f", e["t"]),
             "original_quote": "".join(f"「{q}」" for q in quotes),
@@ -87,10 +87,10 @@ def main() -> int:
     existing = []
     for r in read_csv("rules"):
         if r["source_report"] != a.report_id:
-            existing += [norm(q) for q in _re.findall(r"「([^」]+)」", r["original_quote"])]
+            existing += [simp(q) for q in _re.findall(r"「([^」]+)」", r["original_quote"])]
     for r in rows:
         for q in _re.findall(r"「([^」]+)」", r["original_quote"]):
-            nq = norm(q)
+            nq = simp(q)
             clash = next((e for e in existing if nq in e or e in nq), None)
             if clash:
                 errors.append(f"기존 규칙 인용문과 겹침: {r['rule_title']} — {q} / {clash[:20]}")
