@@ -296,7 +296,7 @@
         {
           "name": "rule_id",
           "type": "id",
-          "pattern": "^[A-Z]{2,5}-\\d{2}$",
+          "pattern": "^[A-Z]{2,5}-\\d{2,3}$",
           "required": true
         },
         {

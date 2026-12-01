@@ -22,7 +22,11 @@ BOOKS = {
     "KR3g0044": ("玉管照神局", "CLS-03"),
     "KR3g0045": ("太清神鑑", "CLS-02"),
     "KR3g0046": ("人倫大統賦", "CLS-01"),
+    "KR3j0080": ("論衡", "CLS-17"),      # 卷三 骨相篇 등
+    "KR3a0010": ("潛夫論", "CLS-18"),    # 卷六 相列
+    "KR3k0012": ("太平御覽", "CLS-19"),  # 卷729–731 方術部 相上·中·下
 }
+EDITION = {"WYG": "四庫全書 文淵閣本", "SBCK": "四部叢刊本", "SKQS": "四庫全書"}
 # 殆知閣 입력본(간체, 쪽 번호 없음): 파일명 → (책 제목, 원전 ID)
 TYPED = {
     "神相全编": ("神相全編", "CLS-05"),
@@ -66,6 +70,7 @@ def load(book: str) -> list[dict]:
     out = []
     for f in sorted((SRC / book).glob(f"{book}_*.txt")):
         juan = ""
+        base = "WYG"
         chars = []
         page = ""
         in_note = 0
@@ -74,6 +79,9 @@ def load(book: str) -> list[dict]:
                 m = re.match(r"#\+PROPERTY: JUAN (.+)", line)
                 if m:
                     juan = m.group(1).strip()
+                m = re.match(r"#\+PROPERTY: BASEEDITION (\S+)", line)
+                if m:
+                    base = m.group(1).strip()
                 continue
             for m in re.finditer(r"<pb:[^>]*_(\d{3}-\d+[ab])>|(.)", line):
                 if m.group(1):
@@ -89,7 +97,7 @@ def load(book: str) -> list[dict]:
                 if PUNCT.match(ch):
                     continue
                 chars.append((ch, page, in_note > 0))
-        out.append({"file": f.name, "juan": juan, "chars": chars,
+        out.append({"file": f.name, "juan": juan, "base": base, "chars": chars,
                     "full": "".join(c[0] for c in chars),
                     "main": "".join(c[0] for c in chars if not c[2]),
                     "main_idx": [i for i, c in enumerate(chars) if not c[2]]})
@@ -113,6 +121,8 @@ def load_typed(name: str) -> dict:
 
 
 def juan_label(j: str) -> str:
+    if j.isdigit():
+        return f"권{j}"
     m = re.match(r"卷([一二三四五六七八九十]+)", j)
     if m:
         return f"권{m.group(1)}"
@@ -145,7 +155,7 @@ def locate(quote: str, books=None) -> list[dict]:
                 page = vol["chars"][idx][1]
                 hits.append({"book": book, "title": BOOKS[book][0], "classic_id": BOOKS[book][1],
                              "juan": vol["juan"], "page": page, "layer": layer,
-                             "cite": f"《{BOOKS[book][0]}》 {juan_label(vol['juan'])} (四庫全書 文淵閣本 {book}_{page})"})
+                             "cite": f"《{BOOKS[book][0]}》 {juan_label(vol['juan'])} ({EDITION.get(vol['base'], vol['base'])} {book}_{page})"})
                 break
     return hits
 
