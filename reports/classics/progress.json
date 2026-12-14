@@ -110,7 +110,135 @@
     "CLS-19 太平御覽 人事部(권364–394) 확대"
    ],
    "note": "모든 부위 할당 30개 충족, 마감 부위 없음. MOLE·CHIN은 Tier 1–2 후보가 줄어 다음 실행에서 마감 가능성 있음"
+  },
+  {
+   "batch": "RPT-A-007",
+   "started_at": "2026-12-14T15:44:31Z",
+   "status": "done",
+   "date": "2026-12-14",
+   "target": 360,
+   "active_parts": 12,
+   "quota_per_part": 30,
+   "added": {
+    "FACE": 30,
+    "FORE": 30,
+    "BROW": 30,
+    "EYE": 30,
+    "NOSE": 30,
+    "CHEEK": 30,
+    "MOUTH": 30,
+    "CHIN": 30,
+    "EAR": 30,
+    "MOLE": 30,
+    "QI": 30,
+    "BODY": 30
+   },
+   "added_total": 360,
+   "closed": [],
+   "partial": [],
+   "redistribution_rounds": 0,
+   "rules_total": 1932,
+   "tier12": 172,
+   "tier3": 188,
+   "tier_by_part": {
+    "FACE": [
+     30,
+     0
+    ],
+    "QI": [
+     30,
+     0
+    ],
+    "BODY": [
+     30,
+     0
+    ],
+    "CHIN": [
+     18,
+     12
+    ],
+    "EAR": [
+     14,
+     16
+    ],
+    "FORE": [
+     13,
+     17
+    ],
+    "MOLE": [
+     13,
+     17
+    ],
+    "MOUTH": [
+     8,
+     22
+    ],
+    "EYE": [
+     5,
+     25
+    ],
+    "BROW": [
+     3,
+     27
+    ],
+    "CHEEK": [
+     4,
+     26
+    ],
+    "NOSE": [
+     4,
+     26
+    ]
+   },
+   "new_sources": [
+    "CLS-25 大戴禮記 권10 文王官人 (KR1d0076)",
+    "CLS-26 黃帝內經素問 권1–24 (KR3e0001)"
+   ],
+   "search_log": {
+    "FACE": "KR3k0012 권364–366·KR3j0011·KR1d0076 | 面·顔·色·容",
+    "QI": "KR3e0001·KR1d0076·KR3j0011·KR3l0002 | 氣·神·色·聲·精",
+    "BODY": "KR3k0012 권369–394·KR3e0001·KR3j0011 | 身·形·肩·腹·手·足·背",
+    "FORE": "KR3e0001·KR3g0043–46 → Tier 3 神相全編·柳莊·鐵關刀 | 額·庭·顙·印堂·天中·司空",
+    "BROW": "KR3k0012 권365·KR3g0043–46 → Tier 3 柳莊·神相全編·鐵關刀 | 眉·眉毛·眉頭·眉尾",
+    "EYE": "KR3e0001·KR3j0011·KR3g0043–46 → Tier 3 | 目·眼·睛·眸·瞳",
+    "NOSE": "KR3e0001·KR3k0012 권367 → Tier 3 | 鼻·準·準頭·山根·年壽",
+    "MOUTH": "KR3e0001·KR3j0011·KR3k0012 권367–368 → Tier 3 | 口·脣·唇·舌·齒·人中",
+    "EAR": "KR3e0001·KR3j0011·KR3g0043·KR3k0012 권366 → Tier 3 柳莊·鐵關刀·神相全編 | 耳·耳輪·命門·耳鳴",
+    "CHEEK": "KR3e0001·KR3e0002·KR3k0012 권367·KR3k0003 (대부분 기사용) → Tier 3 柳莊·鐵關刀·公篤·冰鑑 | 頰·顴·頄·腮·輔車",
+    "CHIN": "KR3e0001·KR3e0002·KR3k0012 권368·374 → Tier 3 鐵關刀·柳莊·公篤 | 頤·頷·頦·鬚·髯·髭·地閣·承漿",
+    "MOLE": "KR3g0045 권2·KR3g0046·KR3k0012 권730 (대부분 기사용) → Tier 3 鐵關刀·公篤·柳莊·神相全編 | 黑子·黒痣·痣·斑點·瘢·誌·靨"
+   },
+   "aux": "이번 실행은 부위 작업으로 여유가 없어 보조 표 작업 생략",
+   "note": "모든 부위 할당 30개 충족, 마감·미달 부위 없음. BROW·CHEEK·NOSE·EYE는 Tier 1–2 후보가 거의 소진돼 Tier 3 비중이 80% 이상. MOLE·CHEEK·CHIN의 Tier 1–2 후보도 많이 남지 않음",
+   "finished_at": "2026-12-14T16:23:34Z",
+   "notion_verify": "0 diffs"
   }
  ],
- "finished_on": null
+ "finished_on": null,
+ "aux": {
+  "classics": {
+   "status": "active",
+   "zero_runs": 0,
+   "last_batch": null,
+   "added_total": 0
+  },
+  "remedies": {
+   "status": "active",
+   "zero_runs": 0,
+   "last_batch": null,
+   "added_total": 0
+  },
+  "kr_norms": {
+   "status": "active",
+   "zero_runs": 0,
+   "last_batch": null,
+   "added_total": 0
+  },
+  "archives": {
+   "status": "active",
+   "zero_runs": 0,
+   "last_batch": null,
+   "added_total": 0
+  }
+ }
 }
