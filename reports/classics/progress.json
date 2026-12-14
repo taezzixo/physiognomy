@@ -75,6 +75,42 @@
    "note": ""
   }
  },
- "runs": [],
+ "runs": [
+  {
+   "batch": "RPT-A-006",
+   "date": "2026-12-14",
+   "target": 360,
+   "active_parts": 12,
+   "quota_per_part": 30,
+   "added": {
+    "FACE": 30,
+    "FORE": 30,
+    "BROW": 30,
+    "EYE": 30,
+    "NOSE": 30,
+    "CHEEK": 30,
+    "MOUTH": 30,
+    "CHIN": 30,
+    "EAR": 30,
+    "MOLE": 30,
+    "QI": 30,
+    "BODY": 30
+   },
+   "added_total": 360,
+   "closed": [],
+   "rules_total": 1572,
+   "tier12": 273,
+   "tier3": 87,
+   "new_sources": [
+    "CLS-20 人物志",
+    "CLS-21 世說新語",
+    "CLS-22 藝文類聚",
+    "CLS-23 靈樞經",
+    "CLS-24 荀子",
+    "CLS-19 太平御覽 人事部(권364–394) 확대"
+   ],
+   "note": "모든 부위 할당 30개 충족, 마감 부위 없음. MOLE·CHIN은 Tier 1–2 후보가 줄어 다음 실행에서 마감 가능성 있음"
+  }
+ ],
  "finished_on": null
 }

@@ -1,11 +1,12 @@
 {
- "version": "1.1.0 · 2026-12-01",
+ "version": "1.1.0 · 2026-12-14",
  "reports": [
   "RPT-A-001",
   "RPT-A-002",
   "RPT-A-003",
   "RPT-A-004",
   "RPT-A-005",
+  "RPT-A-006",
   "RPT-APP-001"
  ],
  "items": [

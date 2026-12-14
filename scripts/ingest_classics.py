@@ -48,7 +48,7 @@ def build(entries: list[dict], report_id: str) -> tuple[list[dict], list[str]]:
             "part_group": e["p"], "rule_title": e["t"], "status": e["st"],
             "v1_included": e["st"] != "서비스 사용 제외", "trust_score": e["ts"],
             "exclusion_reasons": e.get("x", []),
-            "service_note": ("四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전" if all(h["book"].startswith("KR") for h in hits) else "殆知閣 입력본(간체) 원문과 인용문 일치를 자동 확인함. 판본 대조·직역 검수 전"),
+            "service_note": (("四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전" if all(h["book"].startswith("KR3g") or h["book"] == "KR3k0003" for h in hits) else "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전") if all(h["book"].startswith("KR") for h in hits) else "殆知閣 입력본(간체) 원문과 인용문 일치를 자동 확인함. 판본 대조·직역 검수 전"),
             "classic_ids": cls, "classics_summary": "·".join(titles), "classics_unmapped": [],
             "feature_condition": e.get("f", e["t"]),
             "original_quote": "".join(f"「{q}」" for q in quotes),

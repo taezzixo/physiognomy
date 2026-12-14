@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from classics_corpus import ROOT, TYPED, TYPED_DIR, simp  # noqa: E402
+from classics_corpus import ROOT, TYPED, TYPED_DIR, norm, simp  # noqa: E402
 
 KW = {
     "FACE": ["三停", "五岳", "形", "面", "骨", "神", "相貌", "五官"],
@@ -73,7 +73,8 @@ def main() -> int:
                 if not any(k in sent for k in KW[a.part]) or any(b in sent for b in BAN):
                     continue
                 k = simp(sent)
-                if k in seen or any(k in u or (len(u) >= 6 and u in k) for u in used):
+                frags = [simp(f) for f in re.split(r"[，、：]", sent) if len(norm(f)) >= 6]
+                if k in seen or any(k in u or (len(u) >= 6 and u in k) or any(f in u for f in frags) for u in used):
                     continue
                 seen.add(k)
                 out.append(f"{name}|{head[:8]}|{n}| {sent}")
