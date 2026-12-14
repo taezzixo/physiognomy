@@ -1,0 +1,80 @@
+{
+ "rule": "실행마다 목표 360개(=부위 12×30). 진행 중 부위 수로 똑같이 나눠 할당(내림). 할당만큼 못 모은 부위는 찾은 만큼 넣고 closed로 바꾸며, 모자란 몫은 남은 진행 중 부위에 똑같이 다시 나눈다. 모든 부위가 closed면 작업 종료.",
+ "source_policy": "Tier 1–2(四庫全書·四部叢刊·正史·經子·醫經 등 학술 정본)를 먼저 찾고, 부족할 때만 Tier 3 명청 상서(神相全編·柳莊·冰鑑·鐵關刀·公篤)로 채운다. Tier 4(許負相法)는 쓰지 않는다.",
+ "parts": {
+  "FACE": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "FORE": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "BROW": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "EYE": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "NOSE": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "CHEEK": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "MOUTH": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "CHIN": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "EAR": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "MOLE": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "QI": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  },
+  "BODY": {
+   "status": "active",
+   "closed_on": null,
+   "closed_batch": null,
+   "note": ""
+  }
+ },
+ "runs": [],
+ "finished_on": null
+}

@@ -67,18 +67,27 @@ python3 scripts/ingest_classics.py reports/classics/RPT-A-002 --report-id RPT-A-
 - 지금 원문: 四庫全書 4종(月波洞中記·玉管照神局·太清神鑑·人倫大統賦, 권·쪽 위치), 四部叢刊本 3종(論衡 권3 骨相篇 등·潛夫論 권6 相列·太平御覽 권729–731 方術部 相, 권·쪽 위치)과 殆知閣 입력본 6종(神相全編·柳莊相法·冰鑑·神相鐵關刀·公篤相法·許負相法, 장·줄 위치). 麻衣相法은 아직 없다.
 - 중복 검사는 번체·간체·이체자를 맞춘 뒤 기존 인용문과 부분 겹침까지 본다(opencc 있으면 사용).
 
-## 도감 자동 확충 (5시간마다 30개)
+## 도감 자동 확충 (5시간마다, 소진될 때까지)
 
-예약 작업이 5시간마다 새 세션에서 아래 순서로 규칙 30개를 더한다.
+예약 작업이 5시간마다 아래 순서로 돈다. 진행 상태는 `reports/classics/progress.json`(부위별 active/closed, 실행 기록).
 
-1. 다음 배치 번호를 정한다: `data/reports.csv`의 마지막 `RPT-A-NNN` + 1 → `reports/classics/RPT-A-NNN/`
-2. 부위 고르기: `app/data/rules.json`에서 규칙 수가 적은 부위부터 30개를 나눈다(보통 6개 부위 ×3, 6개 부위 ×2). 부위 간 차이는 3개 이하로 유지.
-3. 후보 찾기: `python3 scripts/find_candidates.py <PART> --pending reports/classics/RPT-A-NNN` (입력본 6종), `python3 scripts/classics_corpus.py search <字> --main` (四庫·四部叢刊 원문)
-4. 고르는 기준: 원문 그대로 인용, 기존 규칙과 글자·주장 모두 겹치지 않을 것, 죽음·수명 예언·여성 전용·범죄 낙인 제외, 개운(바꿀 수 있는 것) 관점의 요약
-5. JSON 작성(형식은 `RPT-A-005/*.json` 참고) → `ingest_classics.py ... --check` 가 "오류 0개"일 때만 적재
-6. `validate.py`(0 errors) → `build_dist.py` → `build_app.py` → `sync_notion.py --tables reports,classics,rules` → `--verify`(차이 0건)
-7. CHANGELOG에 한 줄 기록, `main`에 커밋·푸시(Pages 자동 배포)
-8. 남은 후보가 부족하면 억지로 채우지 말고 개수를 줄인 뒤 CHANGELOG에 남긴다. 새 원전이 필요하면 Kanripo(四庫·四部叢刊)에서 해당 권을 `sources/kanripo/`에 받고 `classics_corpus.py`의 BOOKS와 `data/classics.csv`에 추가한다.
+**원전 우선순위 (학술 신뢰도)**
+1. Tier 1–2 정본: 四庫全書·四部叢刊 원문(Kanripo), 正史·經子의 관상 대목(《人物志》 KR3j0011, 《世說新語·容止》 KR3l0002, 《藝文類聚·人部》 KR3k0003, 《太平御覽·人事部》 KR3k0012, 《黃帝內經·靈樞》 五色·陰陽二十五人 등 醫經, 《論衡》 다른 편)
+2. 부족할 때만 Tier 3 명청 상서(殆知閣 입력본: 神相全編·柳莊相法·冰鑑·神相鐵關刀·公篤相法)
+3. Tier 4(許負相法)는 쓰지 않는다.
+새 Kanripo 원문은 add_repo(owner kanripo, repo <ID>, read)로 붙여 scratchpad에 clone한 뒤 필요한 권만 `sources/kanripo/<ID>/`에 복사하고, `classics_corpus.py` BOOKS·`data/classics.csv`(tier, 판본, source_report)에 추가한다.
+
+**배분 규칙**
+- 한 번 실행의 목표는 360개(부위 12×30). 진행 중(active) 부위 수로 똑같이 나눈다(내림).
+- 어떤 부위가 할당만큼 못 모으면(원문 대조 통과 + 기존과 글자·주장 모두 안 겹침), 찾은 만큼만 넣고 그 부위를 closed로 바꾼다. 모자란 몫은 남은 active 부위에 똑같이 다시 나눠 같은 실행 안에서 더 찾는다. 다시 모자라는 부위가 생기면 같은 방법을 되풀이한다.
+- 모든 부위가 closed면 마무리: CHANGELOG에 '도감 확충 완료' 기록 → 사용자 구글 캘린더에 완료 일정 등록 → 예약 작업 삭제.
+
+**한 번 실행 순서**
+1. 배치 번호: `data/reports.csv` 마지막 `RPT-A-NNN` + 1 → `reports/classics/RPT-A-NNN/`
+2. 후보: `scripts/classics_corpus.py search <字> --main --book <ID>`(정본), 부족하면 `scripts/find_candidates.py <PART> --books 神相全编,柳庄相法,冰鉴,神相铁关刀,公笃相法 --pending reports/classics/RPT-A-NNN`
+3. 기준: 원문 그대로 인용, 죽음·수명 예언·여성 전용·범죄 낙인 제외, 요약은 개운(바꿀 수 있는 것) 관점, 2차 인용(類書)은 원서 표기
+4. `ingest_classics.py ... --check` 오류 0개 → 적재 → `validate.py`(0 errors) → `build_dist.py` → `build_app.py` → `sync_notion.py --tables reports,classics,rules` → `--verify`(차이 0건)
+5. `progress.json`(closed 부위, 실행 기록)·CHANGELOG 갱신 → `main` 커밋·푸시 → Pages 배포 확인
 
 ## 노션 동기화
 
