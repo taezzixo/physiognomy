@@ -598,6 +598,12 @@ function renderDict(part, keepShown = false) {
 }
 
 function initDict() {
+  const counts = {};
+  for (const r of state.data.rules) counts[r.part_group] = (counts[r.part_group] || 0) + 1;
+  const nums = Object.values(counts);
+  const lo = Math.min(...nums), hi = Math.max(...nums);
+  $("#dict-total").textContent = state.data.rules.length.toLocaleString("ko-KR");
+  $("#dict-per").textContent = lo === hi ? String(lo) : `${lo}–${hi}`;
   const parts = ["ALL", ...Object.keys(PART).filter((k) => state.data.rules.some((r) => r.part_group === k))];
   $("#dict-parts").replaceChildren(...parts.map((k) => {
     const b = document.createElement("button");
