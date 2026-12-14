@@ -67,6 +67,19 @@ python3 scripts/ingest_classics.py reports/classics/RPT-A-002 --report-id RPT-A-
 - 지금 원문: 四庫全書 4종(月波洞中記·玉管照神局·太清神鑑·人倫大統賦, 권·쪽 위치), 四部叢刊本 3종(論衡 권3 骨相篇 등·潛夫論 권6 相列·太平御覽 권729–731 方術部 相, 권·쪽 위치)과 殆知閣 입력본 6종(神相全編·柳莊相法·冰鑑·神相鐵關刀·公篤相法·許負相法, 장·줄 위치). 麻衣相法은 아직 없다.
 - 중복 검사는 번체·간체·이체자를 맞춘 뒤 기존 인용문과 부분 겹침까지 본다(opencc 있으면 사용).
 
+## 도감 자동 확충 (5시간마다 30개)
+
+예약 작업이 5시간마다 새 세션에서 아래 순서로 규칙 30개를 더한다.
+
+1. 다음 배치 번호를 정한다: `data/reports.csv`의 마지막 `RPT-A-NNN` + 1 → `reports/classics/RPT-A-NNN/`
+2. 부위 고르기: `app/data/rules.json`에서 규칙 수가 적은 부위부터 30개를 나눈다(보통 6개 부위 ×3, 6개 부위 ×2). 부위 간 차이는 3개 이하로 유지.
+3. 후보 찾기: `python3 scripts/find_candidates.py <PART> --pending reports/classics/RPT-A-NNN` (입력본 6종), `python3 scripts/classics_corpus.py search <字> --main` (四庫·四部叢刊 원문)
+4. 고르는 기준: 원문 그대로 인용, 기존 규칙과 글자·주장 모두 겹치지 않을 것, 죽음·수명 예언·여성 전용·범죄 낙인 제외, 개운(바꿀 수 있는 것) 관점의 요약
+5. JSON 작성(형식은 `RPT-A-005/*.json` 참고) → `ingest_classics.py ... --check` 가 "오류 0개"일 때만 적재
+6. `validate.py`(0 errors) → `build_dist.py` → `build_app.py` → `sync_notion.py --tables reports,classics,rules` → `--verify`(차이 0건)
+7. CHANGELOG에 한 줄 기록, `main`에 커밋·푸시(Pages 자동 배포)
+8. 남은 후보가 부족하면 억지로 채우지 말고 개수를 줄인 뒤 CHANGELOG에 남긴다. 새 원전이 필요하면 Kanripo(四庫·四部叢刊)에서 해당 권을 `sources/kanripo/`에 받고 `classics_corpus.py`의 BOOKS와 `data/classics.csv`에 추가한다.
+
 ## 노션 동기화
 
 - 대상: 노션 페이지 "관상도감 표준 데이터 DB" 아래 데이터베이스 8개 (`notion/config.json`). 행 ID ↔ 노션 페이지 ID는 `notion/page_ids.json`.
