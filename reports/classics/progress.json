@@ -1,244 +1,348 @@
 {
- "rule": "실행마다 목표 360개(=부위 12×30). 진행 중 부위 수로 똑같이 나눠 할당(내림). 할당만큼 못 모은 부위는 찾은 만큼 넣고 closed로 바꾸며, 모자란 몫은 남은 진행 중 부위에 똑같이 다시 나눈다. 모든 부위가 closed면 작업 종료.",
- "source_policy": "Tier 1–2(四庫全書·四部叢刊·正史·經子·醫經 등 학술 정본)를 먼저 찾고, 부족할 때만 Tier 3 명청 상서(神相全編·柳莊·冰鑑·鐵關刀·公篤)로 채운다. Tier 4(許負相法)는 쓰지 않는다.",
- "parts": {
-  "FACE": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
+  "rule": "실행마다 목표 360개(=부위 12×30). 진행 중 부위 수로 똑같이 나눠 할당(내림). 할당만큼 못 모은 부위는 찾은 만큼 넣고 closed로 바꾸며, 모자란 몫은 남은 진행 중 부위에 똑같이 다시 나눈다. 모든 부위가 closed면 작업 종료.",
+  "source_policy": "Tier 1–2(四庫全書·四部叢刊·正史·經子·醫經 등 학술 정본)를 먼저 찾고, 부족할 때만 Tier 3 명청 상서(神相全編·柳莊·冰鑑·鐵關刀·公篤)로 채운다. Tier 4(許負相法)는 쓰지 않는다.",
+  "parts": {
+    "FACE": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "FORE": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "BROW": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "EYE": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "NOSE": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "CHEEK": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "MOUTH": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "CHIN": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "EAR": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "MOLE": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "QI": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    },
+    "BODY": {
+      "status": "active",
+      "closed_on": null,
+      "closed_batch": null,
+      "note": ""
+    }
   },
-  "FORE": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "BROW": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "EYE": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "NOSE": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "CHEEK": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "MOUTH": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "CHIN": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "EAR": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "MOLE": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "QI": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
-  },
-  "BODY": {
-   "status": "active",
-   "closed_on": null,
-   "closed_batch": null,
-   "note": ""
+  "runs": [
+    {
+      "batch": "RPT-A-006",
+      "date": "2026-12-14",
+      "target": 360,
+      "active_parts": 12,
+      "quota_per_part": 30,
+      "added": {
+        "FACE": 30,
+        "FORE": 30,
+        "BROW": 30,
+        "EYE": 30,
+        "NOSE": 30,
+        "CHEEK": 30,
+        "MOUTH": 30,
+        "CHIN": 30,
+        "EAR": 30,
+        "MOLE": 30,
+        "QI": 30,
+        "BODY": 30
+      },
+      "added_total": 360,
+      "closed": [],
+      "rules_total": 1572,
+      "tier12": 273,
+      "tier3": 87,
+      "new_sources": [
+        "CLS-20 人物志",
+        "CLS-21 世說新語",
+        "CLS-22 藝文類聚",
+        "CLS-23 靈樞經",
+        "CLS-24 荀子",
+        "CLS-19 太平御覽 人事部(권364–394) 확대"
+      ],
+      "note": "모든 부위 할당 30개 충족, 마감 부위 없음. MOLE·CHIN은 Tier 1–2 후보가 줄어 다음 실행에서 마감 가능성 있음"
+    },
+    {
+      "batch": "RPT-A-007",
+      "started_at": "2026-12-14T15:44:31Z",
+      "status": "done",
+      "date": "2026-12-14",
+      "target": 360,
+      "active_parts": 12,
+      "quota_per_part": 30,
+      "added": {
+        "FACE": 30,
+        "FORE": 30,
+        "BROW": 30,
+        "EYE": 30,
+        "NOSE": 30,
+        "CHEEK": 30,
+        "MOUTH": 30,
+        "CHIN": 30,
+        "EAR": 30,
+        "MOLE": 30,
+        "QI": 30,
+        "BODY": 30
+      },
+      "added_total": 360,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 1932,
+      "tier12": 172,
+      "tier3": 188,
+      "tier_by_part": {
+        "FACE": [
+          30,
+          0
+        ],
+        "QI": [
+          30,
+          0
+        ],
+        "BODY": [
+          30,
+          0
+        ],
+        "CHIN": [
+          18,
+          12
+        ],
+        "EAR": [
+          14,
+          16
+        ],
+        "FORE": [
+          13,
+          17
+        ],
+        "MOLE": [
+          13,
+          17
+        ],
+        "MOUTH": [
+          8,
+          22
+        ],
+        "EYE": [
+          5,
+          25
+        ],
+        "BROW": [
+          3,
+          27
+        ],
+        "CHEEK": [
+          4,
+          26
+        ],
+        "NOSE": [
+          4,
+          26
+        ]
+      },
+      "new_sources": [
+        "CLS-25 大戴禮記 권10 文王官人 (KR1d0076)",
+        "CLS-26 黃帝內經素問 권1–24 (KR3e0001)"
+      ],
+      "search_log": {
+        "FACE": "KR3k0012 권364–366·KR3j0011·KR1d0076 | 面·顔·色·容",
+        "QI": "KR3e0001·KR1d0076·KR3j0011·KR3l0002 | 氣·神·色·聲·精",
+        "BODY": "KR3k0012 권369–394·KR3e0001·KR3j0011 | 身·形·肩·腹·手·足·背",
+        "FORE": "KR3e0001·KR3g0043–46 → Tier 3 神相全編·柳莊·鐵關刀 | 額·庭·顙·印堂·天中·司空",
+        "BROW": "KR3k0012 권365·KR3g0043–46 → Tier 3 柳莊·神相全編·鐵關刀 | 眉·眉毛·眉頭·眉尾",
+        "EYE": "KR3e0001·KR3j0011·KR3g0043–46 → Tier 3 | 目·眼·睛·眸·瞳",
+        "NOSE": "KR3e0001·KR3k0012 권367 → Tier 3 | 鼻·準·準頭·山根·年壽",
+        "MOUTH": "KR3e0001·KR3j0011·KR3k0012 권367–368 → Tier 3 | 口·脣·唇·舌·齒·人中",
+        "EAR": "KR3e0001·KR3j0011·KR3g0043·KR3k0012 권366 → Tier 3 柳莊·鐵關刀·神相全編 | 耳·耳輪·命門·耳鳴",
+        "CHEEK": "KR3e0001·KR3e0002·KR3k0012 권367·KR3k0003 (대부분 기사용) → Tier 3 柳莊·鐵關刀·公篤·冰鑑 | 頰·顴·頄·腮·輔車",
+        "CHIN": "KR3e0001·KR3e0002·KR3k0012 권368·374 → Tier 3 鐵關刀·柳莊·公篤 | 頤·頷·頦·鬚·髯·髭·地閣·承漿",
+        "MOLE": "KR3g0045 권2·KR3g0046·KR3k0012 권730 (대부분 기사용) → Tier 3 鐵關刀·公篤·柳莊·神相全編 | 黑子·黒痣·痣·斑點·瘢·誌·靨"
+      },
+      "aux": "이번 실행은 부위 작업으로 여유가 없어 보조 표 작업 생략",
+      "note": "모든 부위 할당 30개 충족, 마감·미달 부위 없음. BROW·CHEEK·NOSE·EYE는 Tier 1–2 후보가 거의 소진돼 Tier 3 비중이 80% 이상. MOLE·CHEEK·CHIN의 Tier 1–2 후보도 많이 남지 않음",
+      "finished_at": "2026-12-14T16:23:34Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-008",
+      "started_at": "2026-12-14T20:44:23Z",
+      "status": "done",
+      "date": "2026-12-14",
+      "target": 360,
+      "active_parts": 12,
+      "quota_per_part": 30,
+      "added": {
+        "FACE": 30,
+        "FORE": 30,
+        "BROW": 30,
+        "EYE": 30,
+        "NOSE": 30,
+        "CHEEK": 30,
+        "MOUTH": 30,
+        "CHIN": 30,
+        "EAR": 30,
+        "MOLE": 30,
+        "QI": 30,
+        "BODY": 30
+      },
+      "added_total": 360,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 2292,
+      "tier12": 197,
+      "tier3": 163,
+      "tier_by_part": {
+        "BODY": [
+          13,
+          17
+        ],
+        "BROW": [
+          16,
+          14
+        ],
+        "CHEEK": [
+          6,
+          24
+        ],
+        "CHIN": [
+          16,
+          14
+        ],
+        "EAR": [
+          17,
+          13
+        ],
+        "EYE": [
+          22,
+          8
+        ],
+        "FACE": [
+          20,
+          10
+        ],
+        "FORE": [
+          14,
+          16
+        ],
+        "MOLE": [
+          28,
+          2
+        ],
+        "MOUTH": [
+          20,
+          10
+        ],
+        "NOSE": [
+          14,
+          16
+        ],
+        "QI": [
+          11,
+          19
+        ]
+      },
+      "new_sources": [
+        "CLS-27 巢氏諸病源候論 권15·27–31 (KR3e0012)",
+        "CLS-28 白虎通義 권1–11 (KR3j0023)",
+        "CLS-29 淮南鴻烈解 권1–21 (KR3j0010)",
+        "CLS-30 孔子家語 권1–10 (KR3a0001)"
+      ],
+      "search_log": {
+        "FACE": "KR3j0010·KR3j0023·KR3a0001·KR3e0012 권27 → Tier 3 神相全編 | 面·顔·容·貌·色",
+        "EYE": "KR3e0012 권28 目病諸候·KR3j0023·KR3j0010 → Tier 3 神相全編 目為監察官 | 目·眼·睛·瞳",
+        "NOSE": "KR3e0012 권29 鼻病諸候·KR3j0023·KR3j0010 → Tier 3 神相全編·柳莊 | 鼻·準·山根·蘭臺",
+        "MOUTH": "KR3e0012 권29–30 牙齒·脣口諸候·KR3j0010·KR3j0023·KR3a0001 → Tier 3 神相全編 | 口·脣·齒·舌",
+        "EAR": "KR3e0012 권29 耳病諸候·KR3j0023·KR3a0001·KR3j0010 → Tier 3 神相全編·柳莊·鐵關刀 | 耳·聽·聾",
+        "FORE": "KR3e0012 권27 毛髮諸候·KR3j0023 聖人 → Tier 3 神相全編·柳莊 | 額·顙·頭·髮·天庭·印堂",
+        "CHEEK": "KR3e0012 권27 面體諸候·KR3j0010 → Tier 3 柳莊·鐵關刀·公篤 (Tier 1–2 거의 소진) | 頰·顴·腮·法令·顔色",
+        "CHIN": "KR3j0010·KR3e0012 권27·KR3g0043–44·KR3k0012 권366·368 → Tier 3 神相全編·柳莊·冰鑑 | 頤·頦·鬚·髭·地閣·承漿",
+        "BODY": "KR3j0010·KR3j0023·KR3a0001·KR3e0012 권31 → Tier 3 神相全編 | 形·身·背·腹·手足·臭·眠",
+        "BROW": "KR3e0012 권27·KR3j0010·KR3g0043–45·KR3k0012 권365 → Tier 3 神相全編·柳莊·冰鑑 | 眉·眉毛·眉頭",
+        "MOLE": "KR3e0012 권27·31·KR3e0001·KR3g0043·45·KR3k0012 권387·KR3j0010 → Tier 3 거의 소진(神相全編·柳莊 2개) | 黒痣·黑子·疵·瘢·斑·疣·瘤·皮膚",
+        "QI": "KR3j0010·KR3e0012 권31·KR3l0002·KR3g0045 → Tier 3 神相全編 相神氣 | 氣·神·精·聲·忘"
+      },
+      "aux": "이번 실행은 새 원전 4종 등록과 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "모든 부위 할당 30개 충족, 마감·미달 부위 없음. 새 원전 4종(諸病源候論·白虎通義·淮南子·孔子家語)으로 Tier 1–2 비중 회복(197/360). MOLE의 Tier 3 후보는 사실상 소진(2개), CHEEK은 Tier 1–2 후보가 거의 없음",
+      "finished_at": "2026-12-14T21:09:25Z",
+      "notion_verify": "0 diffs"
+    }
+  ],
+  "finished_on": null,
+  "aux": {
+    "classics": {
+      "status": "active",
+      "zero_runs": 0,
+      "last_batch": null,
+      "added_total": 0
+    },
+    "remedies": {
+      "status": "active",
+      "zero_runs": 0,
+      "last_batch": null,
+      "added_total": 0
+    },
+    "kr_norms": {
+      "status": "active",
+      "zero_runs": 0,
+      "last_batch": null,
+      "added_total": 0
+    },
+    "archives": {
+      "status": "active",
+      "zero_runs": 0,
+      "last_batch": null,
+      "added_total": 0
+    }
   }
- },
- "runs": [
-  {
-   "batch": "RPT-A-006",
-   "date": "2026-12-14",
-   "target": 360,
-   "active_parts": 12,
-   "quota_per_part": 30,
-   "added": {
-    "FACE": 30,
-    "FORE": 30,
-    "BROW": 30,
-    "EYE": 30,
-    "NOSE": 30,
-    "CHEEK": 30,
-    "MOUTH": 30,
-    "CHIN": 30,
-    "EAR": 30,
-    "MOLE": 30,
-    "QI": 30,
-    "BODY": 30
-   },
-   "added_total": 360,
-   "closed": [],
-   "rules_total": 1572,
-   "tier12": 273,
-   "tier3": 87,
-   "new_sources": [
-    "CLS-20 人物志",
-    "CLS-21 世說新語",
-    "CLS-22 藝文類聚",
-    "CLS-23 靈樞經",
-    "CLS-24 荀子",
-    "CLS-19 太平御覽 人事部(권364–394) 확대"
-   ],
-   "note": "모든 부위 할당 30개 충족, 마감 부위 없음. MOLE·CHIN은 Tier 1–2 후보가 줄어 다음 실행에서 마감 가능성 있음"
-  },
-  {
-   "batch": "RPT-A-007",
-   "started_at": "2026-12-14T15:44:31Z",
-   "status": "done",
-   "date": "2026-12-14",
-   "target": 360,
-   "active_parts": 12,
-   "quota_per_part": 30,
-   "added": {
-    "FACE": 30,
-    "FORE": 30,
-    "BROW": 30,
-    "EYE": 30,
-    "NOSE": 30,
-    "CHEEK": 30,
-    "MOUTH": 30,
-    "CHIN": 30,
-    "EAR": 30,
-    "MOLE": 30,
-    "QI": 30,
-    "BODY": 30
-   },
-   "added_total": 360,
-   "closed": [],
-   "partial": [],
-   "redistribution_rounds": 0,
-   "rules_total": 1932,
-   "tier12": 172,
-   "tier3": 188,
-   "tier_by_part": {
-    "FACE": [
-     30,
-     0
-    ],
-    "QI": [
-     30,
-     0
-    ],
-    "BODY": [
-     30,
-     0
-    ],
-    "CHIN": [
-     18,
-     12
-    ],
-    "EAR": [
-     14,
-     16
-    ],
-    "FORE": [
-     13,
-     17
-    ],
-    "MOLE": [
-     13,
-     17
-    ],
-    "MOUTH": [
-     8,
-     22
-    ],
-    "EYE": [
-     5,
-     25
-    ],
-    "BROW": [
-     3,
-     27
-    ],
-    "CHEEK": [
-     4,
-     26
-    ],
-    "NOSE": [
-     4,
-     26
-    ]
-   },
-   "new_sources": [
-    "CLS-25 大戴禮記 권10 文王官人 (KR1d0076)",
-    "CLS-26 黃帝內經素問 권1–24 (KR3e0001)"
-   ],
-   "search_log": {
-    "FACE": "KR3k0012 권364–366·KR3j0011·KR1d0076 | 面·顔·色·容",
-    "QI": "KR3e0001·KR1d0076·KR3j0011·KR3l0002 | 氣·神·色·聲·精",
-    "BODY": "KR3k0012 권369–394·KR3e0001·KR3j0011 | 身·形·肩·腹·手·足·背",
-    "FORE": "KR3e0001·KR3g0043–46 → Tier 3 神相全編·柳莊·鐵關刀 | 額·庭·顙·印堂·天中·司空",
-    "BROW": "KR3k0012 권365·KR3g0043–46 → Tier 3 柳莊·神相全編·鐵關刀 | 眉·眉毛·眉頭·眉尾",
-    "EYE": "KR3e0001·KR3j0011·KR3g0043–46 → Tier 3 | 目·眼·睛·眸·瞳",
-    "NOSE": "KR3e0001·KR3k0012 권367 → Tier 3 | 鼻·準·準頭·山根·年壽",
-    "MOUTH": "KR3e0001·KR3j0011·KR3k0012 권367–368 → Tier 3 | 口·脣·唇·舌·齒·人中",
-    "EAR": "KR3e0001·KR3j0011·KR3g0043·KR3k0012 권366 → Tier 3 柳莊·鐵關刀·神相全編 | 耳·耳輪·命門·耳鳴",
-    "CHEEK": "KR3e0001·KR3e0002·KR3k0012 권367·KR3k0003 (대부분 기사용) → Tier 3 柳莊·鐵關刀·公篤·冰鑑 | 頰·顴·頄·腮·輔車",
-    "CHIN": "KR3e0001·KR3e0002·KR3k0012 권368·374 → Tier 3 鐵關刀·柳莊·公篤 | 頤·頷·頦·鬚·髯·髭·地閣·承漿",
-    "MOLE": "KR3g0045 권2·KR3g0046·KR3k0012 권730 (대부분 기사용) → Tier 3 鐵關刀·公篤·柳莊·神相全編 | 黑子·黒痣·痣·斑點·瘢·誌·靨"
-   },
-   "aux": "이번 실행은 부위 작업으로 여유가 없어 보조 표 작업 생략",
-   "note": "모든 부위 할당 30개 충족, 마감·미달 부위 없음. BROW·CHEEK·NOSE·EYE는 Tier 1–2 후보가 거의 소진돼 Tier 3 비중이 80% 이상. MOLE·CHEEK·CHIN의 Tier 1–2 후보도 많이 남지 않음",
-   "finished_at": "2026-12-14T16:23:34Z",
-   "notion_verify": "0 diffs"
-  }
- ],
- "finished_on": null,
- "aux": {
-  "classics": {
-   "status": "active",
-   "zero_runs": 0,
-   "last_batch": null,
-   "added_total": 0
-  },
-  "remedies": {
-   "status": "active",
-   "zero_runs": 0,
-   "last_batch": null,
-   "added_total": 0
-  },
-  "kr_norms": {
-   "status": "active",
-   "zero_runs": 0,
-   "last_batch": null,
-   "added_total": 0
-  },
-  "archives": {
-   "status": "active",
-   "zero_runs": 0,
-   "last_batch": null,
-   "added_total": 0
-  }
- }
 }
