@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-011 할당 72 중 13개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-012 할당 72 중 19개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-011 할당 72 중 11개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-012 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-011 할당 72 중 15개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-012 할당 72 중 16개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-011 할당 72 중 14개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-012 할당 72 중 16개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-011 할당 72 중 8개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-012 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -642,6 +642,95 @@
         "quota_per_part": 72
       },
       "finished_at": "2026-12-15T10:57:17Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-012",
+      "started_at": "2026-12-15T15:44:20Z",
+      "status": "done",
+      "date": "2026-12-15",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 19,
+        "EYE": 7,
+        "MOUTH": 16,
+        "QI": 16,
+        "BODY": 7
+      },
+      "added_total": 65,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 19,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 16,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 16,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2814,
+      "tier12": 65,
+      "tier3": 0,
+      "tier_by_part": {
+        "BODY": [
+          7,
+          0
+        ],
+        "EYE": [
+          7,
+          0
+        ],
+        "FACE": [
+          19,
+          0
+        ],
+        "MOUTH": [
+          16,
+          0
+        ],
+        "QI": [
+          16,
+          0
+        ]
+      },
+      "new_sources": [
+        "새 원전 없음. 기존 CLS-36 禮記(雜記·仲尼燕居), CLS-41 管子(권4), CLS-42 論語(公冶長·雍也·子罕·先進·子路·憲問·陽貨), CLS-43 孟子(公孫丑下·滕文公下·告子下), CLS-44 韓詩外傳(권3·5·9) 범위 확대"
+      ],
+      "search_log": {
+        "EYE": "KR1h0004 公冶長·里仁·爲政·KR1c0066 권3·5·KR3c0001 권4·KR1d0052 祭義 | 視·觀·見·目·聽",
+        "MOUTH": "KR1h0004 鄉黨·衛靈公·堯曰·子張·憲問·學而·KR1h0001 盡心上·KR1d0052 少儀·中庸·KR3c0001 弟子職·KR1c0066 권4·9 | 言·語·辭·食·飯·羹",
+        "FACE": "KR1h0004 鄉黨·公冶長·先進·KR1h0001 離婁上·滕文公下·公孫丑下·告子下·盡心下·KR1d0052 玉藻·樂記·雜記·祭義·中庸·KR3c0001 內業·KR1c0066 권1 | 色·容·貌·顏·面·笑",
+        "QI": "KR1h0004 述而·子罕·學而·雍也·陽貨·衛靈公·季氏·子路·KR1h0001 告子上·下·盡心下·KR3c0001 內業·KR1d0052 樂記·KR1c0066 권5 | 氣·心·欲·憂·怒·樂·寢",
+        "BODY": "KR1h0004 鄉黨·學而·KR1h0001 盡心下·KR1d0052 緇衣·仲尼燕居·KR1c0066 권2·4 | 體·身·足·趨·立·坐·四肢"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 65개 모두 Tier 1–2(論語 29·孟子 12·禮記 11·韓詩外傳 8·管子 5). 같은 주장(말보다 행동: 訥於言·恥其言而過其行·先行其言·其言也訒)과 太平御覽에 먼저 잡히는 구절(有德者必有言·不以言舉人)은 제외",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-15T15:55:57Z",
       "notion_verify": "0 diffs"
     }
   ],
