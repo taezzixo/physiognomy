@@ -12,13 +12,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": ""
+      "note": "RPT-A-009 할당 30 중 29개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BROW": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": ""
+      "status": "closed",
+      "closed_on": "2026-12-15",
+      "closed_batch": "RPT-A-009",
+      "note": "RPT-A-009 할당 30 중 9개. Tier 1–2 Kanripo 전 원전과 Tier 3 殆知閣 5종을 眉로 전수 검색. 남은 대목은 기존 규칙과 겹침 또는 같은 주장(重眉勇·斜卓·過眼·貫紫·稀眼·眉低·纖細技藝)"
     },
     "EYE": {
       "status": "active",
@@ -33,10 +33,10 @@
       "note": ""
     },
     "CHEEK": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": ""
+      "status": "closed",
+      "closed_on": "2026-12-15",
+      "closed_batch": "RPT-A-009",
+      "note": "RPT-A-009 할당 30 중 4개. Tier 1–2 Kanripo 15종 전권(四庫 상서 4종·荀子·大戴禮記·孔子家語·白虎通義·淮南子·論衡·潛夫論·人物志·世說新語·素問·靈樞·諸病源候論·藝文類聚·太平御覽·千金要方·說苑·劉子·呂氏春秋·顏氏家訓)과 Tier 3 殆知閣 5종(神相全編·柳莊·冰鑑·鐵關刀·公篤)을 顴|頰|頬|腮|顋|權骨|法令|命門으로 전수 검색. 남은 대목은 기존 규칙과 인용 겹침 또는 같은 주장(命門 색·顴赤 肺熱·强賓壓主)"
     },
     "MOUTH": {
       "status": "active",
@@ -45,10 +45,10 @@
       "note": ""
     },
     "CHIN": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": ""
+      "status": "closed",
+      "closed_on": "2026-12-15",
+      "closed_batch": "RPT-A-009",
+      "note": "RPT-A-009 할당 30 중 12개. Tier 1–2 Kanripo 전 원전과 Tier 3 殆知閣 5종을 頤|頥|頦|頷|地閣|鬚|髭|髯|承漿으로 전수 검색. 남은 대목은 기존 규칙과 겹침 또는 같은 주장(須困口·須属腎·奴仆·須黄·晚境)"
     },
     "EAR": {
       "status": "active",
@@ -57,10 +57,10 @@
       "note": ""
     },
     "MOLE": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": ""
+      "status": "closed",
+      "closed_on": "2026-12-15",
+      "closed_batch": "RPT-A-009",
+      "note": "RPT-A-009 할당 30 중 3개. Tier 1–2 Kanripo 전 원전과 Tier 3 殆知閣 5종을 痣|黶|黑子|瘢|靨으로 전수 검색. 남은 대목은 기존 규칙과 겹침 또는 같은 주장(血痣·滅瘢)"
     },
     "QI": {
       "status": "active",
@@ -315,6 +315,126 @@
       "aux": "이번 실행은 새 원전 4종 등록과 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
       "note": "모든 부위 할당 30개 충족, 마감·미달 부위 없음. 새 원전 4종(諸病源候論·白虎通義·淮南子·孔子家語)으로 Tier 1–2 비중 회복(197/360). MOLE의 Tier 3 후보는 사실상 소진(2개), CHEEK은 Tier 1–2 후보가 거의 없음",
       "finished_at": "2026-12-14T21:09:25Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-009",
+      "started_at": "2026-12-15T00:44:37Z",
+      "status": "done",
+      "date": "2026-12-15",
+      "target": 360,
+      "active_parts": 12,
+      "quota_per_part": 30,
+      "added": {
+        "FACE": 30,
+        "FORE": 29,
+        "BROW": 9,
+        "EYE": 30,
+        "NOSE": 30,
+        "CHEEK": 4,
+        "MOUTH": 30,
+        "CHIN": 12,
+        "EAR": 30,
+        "MOLE": 3,
+        "QI": 30,
+        "BODY": 30
+      },
+      "added_total": 267,
+      "closed": [
+        "CHEEK",
+        "CHIN",
+        "BROW",
+        "MOLE"
+      ],
+      "partial": [
+        {
+          "part": "FORE",
+          "added": 29,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2559,
+      "tier12": 154,
+      "tier3": 113,
+      "tier_by_part": {
+        "BODY": [
+          20,
+          10
+        ],
+        "BROW": [
+          6,
+          3
+        ],
+        "CHEEK": [
+          4,
+          0
+        ],
+        "CHIN": [
+          7,
+          5
+        ],
+        "EAR": [
+          16,
+          14
+        ],
+        "EYE": [
+          17,
+          13
+        ],
+        "FACE": [
+          19,
+          11
+        ],
+        "FORE": [
+          14,
+          15
+        ],
+        "MOLE": [
+          3,
+          0
+        ],
+        "MOUTH": [
+          19,
+          11
+        ],
+        "NOSE": [
+          12,
+          18
+        ],
+        "QI": [
+          17,
+          13
+        ]
+      },
+      "new_sources": [
+        "CLS-31 備急千金要方 권15–22·25·38·41–43·74·79–82·85·89 (KR3e0013)",
+        "CLS-32 說苑 권1·3·6–8·10·16–19 (KR3a0007)",
+        "CLS-33 劉子 권1·2·4–8·10 (KR3j0013)",
+        "CLS-34 呂氏春秋 권1–3·5·9·13·14·18·20·23·25 (KR3j0009)",
+        "CLS-35 顏氏家訓 전권 (KR3j0014)"
+      ],
+      "search_log": {
+        "FACE": "KR3e0013 권79–82 養性·KR3j0009·KR3j0013·KR3a0007·KR3j0014 → Tier 3 神相全編·柳莊 | 面·顔·容·貌·色",
+        "EYE": "KR3e0013 권6 七竅·KR3j0013·KR3j0009 → Tier 3 神相全編·柳莊·鐵關刀 | 目·眼·睛·瞳·視",
+        "NOSE": "KR3e0013·KR3j0009 권5 → Tier 3 神相全編·柳莊·公篤 | 鼻·準·山根·蘭臺·嗅",
+        "MOUTH": "KR3e0013·KR3j0009 권9·KR3a0007 → Tier 3 神相全編·柳莊 | 口·脣·齒·舌·言",
+        "EAR": "KR3e0013·KR3j0009 권14·KR3g 玉管·月波 → Tier 3 神相全編·柳莊·鐵關刀 | 耳·聽·聾",
+        "FORE": "KR3e0013·KR3j0013·KR3g 太清·玉管 → Tier 3 神相全編·柳莊·鐵關刀 | 額·顙·頭·髮·天庭·印堂",
+        "CHEEK": "Kanripo 전 원전 + 殆知閣 5종 전수 → 소진 | 顴·頰·頬·腮·顋·權骨·法令·命門",
+        "CHIN": "Kanripo 전 원전 + 殆知閣 5종 전수 → 소진 | 頤·頥·頦·頷·地閣·鬚·髭·髯·承漿",
+        "BODY": "KR3j0009·KR3e0013·KR3j0013·KR3a0007 → Tier 3 神相全編·柳莊 | 形·身·背·腹·手足·坐·行",
+        "BROW": "Kanripo 전 원전 + 殆知閣 5종 전수 → 소진 | 眉",
+        "MOLE": "Kanripo 전 원전 + 殆知閣 5종 전수 → 소진 | 痣·黶·黑子·瘢·靨",
+        "QI": "KR3j0009·KR3j0013·KR3e0013·KR3a0007·KR3j0014 → Tier 3 神相全編·冰鑑 | 氣·神·精·聲·心"
+      },
+      "aux": "이번 실행은 새 원전 5종 등록과 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "4개 부위(CHEEK 4·CHIN 12·BROW 9·MOLE 3) 전수 검색 후 소진으로 마감. FORE는 29개로 1개 미달(시간/사용량), 진행 중 유지. 재분배 없이 마감 확정만 했고, 다음 실행부터 진행 중 8개 부위 × 할당 45",
+      "next_quota": {
+        "active_parts": 8,
+        "quota_per_part": 45
+      },
+      "finished_at": "2026-12-15T01:25:30Z",
       "notion_verify": "0 diffs"
     }
   ],
