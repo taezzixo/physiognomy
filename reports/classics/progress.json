@@ -6,13 +6,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": ""
+      "note": "RPT-A-010 할당 45 중 18개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": "RPT-A-009 할당 30 중 29개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "status": "closed",
+      "closed_on": "2026-12-15",
+      "closed_batch": "RPT-A-010",
+      "note": "RPT-A-010 할당 45 중 18개(RPT-A-009 부분 29개 이후). Tier 1–2 Kanripo 전 원전 29종과 Tier 3 殆知閣 5종을 額|顙|頭|髮|天庭|印堂|中正|伏犀로 전수 검색. 남은 대목은 기존 규칙과 겹침 또는 印堂 纹相图说의 刑克·壽 예언"
     },
     "BROW": {
       "status": "closed",
@@ -24,13 +24,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": ""
+      "note": "RPT-A-010 할당 45 중 23개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": ""
+      "status": "closed",
+      "closed_on": "2026-12-15",
+      "closed_batch": "RPT-A-010",
+      "note": "RPT-A-010 할당 45 중 13개. Tier 1–2 Kanripo 전 원전 29종(신규 禮記·新書·中論·新序·遵生八牋 포함)과 Tier 3 殆知閣 5종을 鼻|準|准|山根|蘭臺|廷尉|年上|壽上|嗅|涕|嚏로 전수 검색. 남은 대목은 기존 규칙과 겹침(公篤 鼻相条解 NOSE-73~84 등) 또는 재물·자녀·수명 예언·낙인(賤·悭吝)"
     },
     "CHEEK": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": ""
+      "note": "RPT-A-010 할당 45 중 19개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -51,10 +51,10 @@
       "note": "RPT-A-009 할당 30 중 12개. Tier 1–2 Kanripo 전 원전과 Tier 3 殆知閣 5종을 頤|頥|頦|頷|地閣|鬚|髭|髯|承漿으로 전수 검색. 남은 대목은 기존 규칙과 겹침 또는 같은 주장(須困口·須属腎·奴仆·須黄·晚境)"
     },
     "EAR": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": ""
+      "status": "closed",
+      "closed_on": "2026-12-15",
+      "closed_batch": "RPT-A-010",
+      "note": "RPT-A-010 할당 45 중 11개. Tier 1–2 Kanripo 전 원전 29종과 Tier 3 殆知閣 5종을 耳|聽|聾|聞으로 전수 검색. 남은 대목은 기존 규칙과 겹침(公篤 耳相条解 EAR-72~86 등), 수명·자녀 예언, 어조사 耳 문맥"
     },
     "MOLE": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": ""
+      "note": "RPT-A-010 할당 45 중 12개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": ""
+      "note": "RPT-A-010 할당 45 중 15개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -435,6 +435,121 @@
         "quota_per_part": 45
       },
       "finished_at": "2026-12-15T01:25:30Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-010",
+      "started_at": "2026-12-15T05:44:31Z",
+      "status": "done",
+      "date": "2026-12-15",
+      "target": 360,
+      "active_parts": 8,
+      "quota_per_part": 45,
+      "added": {
+        "FACE": 18,
+        "FORE": 18,
+        "EYE": 23,
+        "NOSE": 13,
+        "MOUTH": 19,
+        "EAR": 11,
+        "QI": 12,
+        "BODY": 15
+      },
+      "added_total": 129,
+      "closed": [
+        "NOSE",
+        "EAR",
+        "FORE"
+      ],
+      "partial": [
+        {
+          "part": "EYE",
+          "added": 23,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 19,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "FACE",
+          "added": 18,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 12,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 15,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2688,
+      "tier12": 76,
+      "tier3": 53,
+      "tier_by_part": {
+        "BODY": [
+          12,
+          3
+        ],
+        "EAR": [
+          10,
+          1
+        ],
+        "EYE": [
+          9,
+          14
+        ],
+        "FACE": [
+          11,
+          7
+        ],
+        "FORE": [
+          4,
+          14
+        ],
+        "MOUTH": [
+          16,
+          3
+        ],
+        "NOSE": [
+          4,
+          9
+        ],
+        "QI": [
+          10,
+          2
+        ]
+      },
+      "new_sources": [
+        "CLS-36 禮記 曲禮·內則·玉藻·少儀·樂記·祭義·表記·緇衣·間傳·儒行·大學·冠義 (KR1d0052)",
+        "CLS-37 新書 권6 容經·권8 道德說·권10 (KR3a0005)",
+        "CLS-38 中論 권상 法象·脩本·虚道·貴言·藝紀·覈辯 (KR3a0012)",
+        "CLS-39 新序 권5 (KR3a0008)",
+        "CLS-40 遵生八牋 권1·2 清修妙論箋·권10 延年卻病箋 (KR3j0172)"
+      ],
+      "search_log": {
+        "NOSE": "Kanripo 전 원전 29종(신규 禮記·新書·中論·新序·遵生八牋 포함) + 殆知閣 5종 전수 → 소진 | 鼻·準·准·山根·蘭臺·廷尉·年上·壽上·嗅·涕·嚏",
+        "EAR": "Kanripo 전 원전 29종 + 殆知閣 5종 전수 → 소진 | 耳·聽·聾·聞",
+        "FORE": "Kanripo 전 원전 29종 + 殆知閣 5종 전수 → 소진 | 額·顙·頭·髮·天庭·印堂·中正·伏犀",
+        "EYE": "KR1d0052 曲禮·少儀·KR3a0005 容經·道德說·KR3a0012·KR3j0172 → Tier 3 神相全編·柳莊·鐵關刀·公篤 相神·目相条解 | 目·眼·睛·視·瞻·神",
+        "MOUTH": "KR1d0052 曲禮·內則·少儀·表記·緇衣·KR3a0005 容經·KR3a0012 貴言·覈辯·KR3j0172 → Tier 3 柳莊·鐵關刀 | 口·言·語·辭·食·舌",
+        "FACE": "KR1d0052 祭義·表記·冠義·間傳·曲禮·KR3a0005·KR3a0012 法象·虚道·藝紀·KR3j0172 → Tier 3 神相全編 相辨微芒·相德器·相貌宮 | 容·貌·色·顏·面",
+        "QI": "KR3a0005 容經·KR3a0012·KR1d0052 樂記·表記·大學·曲禮·KR3j0172 → Tier 3 神相全編 論神·相主神有七 | 氣·神·志·聲·心·誠",
+        "BODY": "KR3a0005 容經 經立·經坐·趨·KR1d0052 曲禮·玉藻·儒行·KR3j0172 → Tier 3 柳莊 論行富貴·神相全編 富貴口訣·相德器 | 立·坐·行·趨·步·身·肩"
+      },
+      "aux": "이번 실행은 새 원전 5종 등록과 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "3개 부위(NOSE 13·EAR 11·FORE 18) 전수 검색 후 소진으로 마감. EYE 23·MOUTH 19·FACE 18·QI 12·BODY 15는 할당 45 미달(시간/사용량)로 진행 중 유지. 재분배 없이 마감 확정만 했고, 다음 실행부터 진행 중 5개 부위 × 할당 72",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-15T06:14:39Z",
       "notion_verify": "0 diffs"
     }
   ],
