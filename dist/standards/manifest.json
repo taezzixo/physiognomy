@@ -14,12 +14,13 @@
   "RPT-A-010",
   "RPT-A-011",
   "RPT-A-012",
+  "RPT-A-013",
   "RPT-APP-001"
  ],
  "warning": "verification=미검증 행은 1차 자료 확인 전 데이터다. 사용자 화면에 내보내기 전 검수하라.",
  "files": {
   "rules.json": {
-   "rows": 2802,
+   "rows": 2837,
    "unverified": 52
   },
   "remedies.json": {
