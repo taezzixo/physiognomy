@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-010 할당 45 중 18개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-011 할당 72 중 13개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-010 할당 45 중 23개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-011 할당 72 중 11개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-010 할당 45 중 19개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-011 할당 72 중 15개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-010 할당 45 중 12개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-011 할당 72 중 14개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-010 할당 45 중 15개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-011 할당 72 중 8개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -550,6 +550,98 @@
         "quota_per_part": 72
       },
       "finished_at": "2026-12-15T06:14:39Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-011",
+      "started_at": "2026-12-15T10:44:29Z",
+      "status": "done",
+      "date": "2026-12-15",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 13,
+        "EYE": 11,
+        "MOUTH": 15,
+        "QI": 14,
+        "BODY": 8
+      },
+      "added_total": 61,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 13,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 11,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 15,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 14,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 8,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2749,
+      "tier12": 61,
+      "tier3": 0,
+      "tier_by_part": {
+        "BODY": [
+          8,
+          0
+        ],
+        "EYE": [
+          11,
+          0
+        ],
+        "FACE": [
+          13,
+          0
+        ],
+        "MOUTH": [
+          15,
+          0
+        ],
+        "QI": [
+          14,
+          0
+        ]
+      },
+      "new_sources": [
+        "CLS-41 管子 권13 心術下·白心·권16 內業·권19 弟子職 (KR3c0001, 四部叢刊)",
+        "CLS-42 論語 學而·爲政·里仁·述而·泰伯·鄉黨·顏淵·衛靈公·季氏·子張·堯曰 (KR1h0004, CHANT)",
+        "CLS-43 孟子 公孫丑上·離婁上·告子上·盡心上·盡心下 (KR1h0001)",
+        "CLS-44 韓詩外傳 권1·2·4 (KR1c0066, 四部叢刊)"
+      ],
+      "search_log": {
+        "EYE": "신규 KR1h0004 論語·KR1h0001 孟子·KR1c0066 韓詩外傳 전권 + KR1d0052 禮記 전권(복원)·KR3j0172 遵生八牋 전권(복원) | 目·眼·眸·視·瞻·睹",
+        "MOUTH": "KR1h0004 鄉黨·季氏·里仁·衛靈公·學而·KR1h0001 盡心·告子·KR3c0001 內業·KR1d0052 曲禮·玉藻·學記·KR3j0172 권4 | 口·言·語·食·飲·齒·唾",
+        "FACE": "KR1h0004 學而·述而·子張·泰伯·爲政·KR1h0001 盡心上·KR3c0001 內業·弟子職·KR1d0052 文王世子·中庸·聘義·KR1c0066 권2 | 容·貌·色·顏·面·形",
+        "QI": "KR1h0004 季氏·述而·顏淵·KR1h0001 盡心上·公孫丑上·KR3c0001 心術下·內業·KR1d0052 樂記·曲禮·KR3j0172 권1·2 | 氣·志·心·憂·怒·息",
+        "BODY": "KR1h0004 鄉黨·KR1h0001 告子上·KR3c0001 內業·心術下·KR1d0052 射義·曲禮 | 體·形·身·立·坐·寢·行·步"
+      },
+      "aux": "이번 실행은 새 원전 4종 등록과 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 이번 61개는 모두 Tier 1–2(論語 22·禮記 11·孟子 10·管子 8·遵生八牋 6·韓詩外傳 4). 論語 CHANT본 머리말에 권 번호가 여럿이라 권 표기를 파일 번호로 고침. 太平御覽·大戴禮記·新序와 글자가 같은 論語 구절(巧言令色·席不正)은 출처가 흐려져 제외",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-15T10:57:17Z",
       "notion_verify": "0 diffs"
     }
   ],

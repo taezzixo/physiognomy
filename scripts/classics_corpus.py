@@ -46,6 +46,10 @@ BOOKS = {
     "KR3a0012": ("中論", "CLS-38"),
     "KR3a0008": ("新序", "CLS-39"),
     "KR3j0172": ("遵生八牋", "CLS-40"),
+    "KR3c0001": ("管子", "CLS-41"),
+    "KR1h0004": ("論語", "CLS-42"),
+    "KR1h0001": ("孟子", "CLS-43"),
+    "KR1c0066": ("韓詩外傳", "CLS-44"),
 }
 EDITION = {"WYG": "四庫全書 文淵閣本", "SBCK": "四部叢刊本", "SKQS": "四庫全書"}
 # 殆知閣 입력본(간체, 쪽 번호 없음): 파일명 → (책 제목, 원전 ID)
@@ -91,6 +95,7 @@ def load(book: str) -> list[dict]:
     out = []
     for f in sorted((SRC / book).glob(f"{book}_*.txt")):
         juan = ""
+        juans = []
         base = "WYG"
         chars = []
         page = ""
@@ -100,6 +105,7 @@ def load(book: str) -> list[dict]:
                 m = re.match(r"#\+PROPERTY: JUAN (.+)", line)
                 if m:
                     juan = m.group(1).strip()
+                    juans.append(juan)
                 m = re.match(r"#\+PROPERTY: BASEEDITION (\S+)", line)
                 if m:
                     base = m.group(1).strip()
@@ -118,6 +124,9 @@ def load(book: str) -> list[dict]:
                 if PUNCT.match(ch):
                     continue
                 chars.append((ch, page, in_note > 0))
+        if len(set(juans)) > 1 and all(j.isdigit() for j in juans):
+            # 머리말에 권 번호가 여럿(예: 論語 CHANT본)이면 파일 번호를 권으로 쓴다
+            juan = str(int(f.stem.rsplit("_", 1)[1]))
         out.append({"file": f.name, "juan": juan, "base": base, "chars": chars,
                     "full": "".join(c[0] for c in chars),
                     "main": "".join(c[0] for c in chars if not c[2]),

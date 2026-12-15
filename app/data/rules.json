@@ -6067,6 +6067,120 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "BODY-237",
+  "part_group": "BODY",
+  "rule_title": "시체처럼 자지 않는다 (寢不尸)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "시체처럼 자지 않는다 (寢不尸)",
+  "original_quote": "「寢不尸居不客」",
+  "edition_location": "《論語》 권10 (CHANT KR1h0004_010-41a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "잠잘 때는 시체처럼 반듯이 뻗고 자지 않고, 집에 있을 때는 손님처럼 격식을 차리지 않았다(《논어·향당》).",
+  "modern_summary": "잘 때는 몸을 편히 옆으로 구부리고, 집에서는 긴장을 풀어 몸을 쉬게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(수면)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-238",
+  "part_group": "BODY",
+  "rule_title": "수레에서는 바로 선다 (升車必正立)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "수레에서는 바로 선다 (升車必正立)",
+  "original_quote": "「升車必正立執綏車中不內顧不疾言不親指」",
+  "edition_location": "《論語》 권10 (CHANT KR1h0004_010-46a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "수레에 오를 때는 반드시 바르게 서서 손잡이 끈을 잡고, 수레 안에서는 뒤를 돌아보지 않으며, 말을 빨리 하지 않고, 손가락질하지 않았다(《논어·향당》).",
+  "modern_summary": "탈것 안에서도 바르게 서고, 두리번거리거나 큰 소리로 말하거나 손가락질하지 않는 태도가 품위를 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-239",
+  "part_group": "BODY",
+  "rule_title": "궁궐 문에 들어서는 몸가짐 (入公門鞠躬如也)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "궁궐 문에 들어서는 몸가짐 (入公門鞠躬如也)",
+  "original_quote": "「入公門鞠躬如也如不容立不中門行不履閾過位色勃如也足躩如也其言似不足者攝齊升堂鞠躬如也屏氣似不息者出降一等逞顏色怡怡如也」",
+  "edition_location": "《論語》 권10 (CHANT KR1h0004_010-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "공문에 들어설 때는 몸을 굽혀 문이 좁아 들어가지 못하는 듯하였고, 문 한가운데 서지 않고 문지방을 밟지 않았다. 임금의 자리를 지날 때는 낯빛이 엄숙해지고 걸음이 조심스러워졌으며 말이 모자란 듯하였다. 옷자락을 걷고 당에 오를 때는 몸을 굽혀 숨을 죽인 듯하였고, 나와서 한 계단을 내려서면 낯빛을 펴서 기뻐하였다(《논어·향당》).",
+  "modern_summary": "격식 있는 자리에 들어설 때는 몸을 낮추고 숨을 고르며, 나와서는 표정을 편다. 장소에 따라 몸가짐을 조절하는 것이 성숙함이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "BODY-24",
   "part_group": "BODY",
   "rule_title": "신이 맑으면 소리가 온윤 (神清氣和則聲温潤)",
@@ -6105,6 +6219,196 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-240",
+  "part_group": "BODY",
+  "rule_title": "몸에는 귀하고 천한 부분이 있다 (體有貴賤)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "몸에는 귀하고 천한 부분이 있다 (體有貴賤)",
+  "original_quote": "「體有貴賤有小大無以小害大無以賤害貴養其小者為小人養其大者為大人」",
+  "edition_location": "《孟子》 권10 (tls KR1h0001_011-37a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "몸에는 귀하고 천한 부분, 크고 작은 부분이 있으니, 작은 것으로 큰 것을 해치지 말고 천한 것으로 귀한 것을 해치지 말라. 작은 것을 기르는 이는 소인이 되고 큰 것을 기르는 이는 대인이 된다(《맹자·고자상》).",
+  "modern_summary": "입과 배를 채우는 일보다 마음과 뜻을 기르는 일이 크다. 몸을 돌보되 마음 기르기를 앞세운다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-241",
+  "part_group": "BODY",
+  "rule_title": "마음이 온전하면 몸이 온전하다 (心全於中形全於外)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "마음이 온전하면 몸이 온전하다 (心全於中形全於外)",
+  "original_quote": "「心全於中形全於外不逢天菑不遇人害謂之聖人人能正靜皮膚𥙿寛耳目聦明荕信而骨強」",
+  "edition_location": "《管子》 권16 (四部叢刊本 KR3c0001_016-3b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "마음이 속에서 온전하고 형체가 밖에서 온전하여 하늘의 재앙과 사람의 해를 만나지 않는 이를 성인이라 한다. 사람이 바르고 고요할 수 있으면 피부가 넉넉하고 너그러우며, 귀와 눈이 밝고, 힘줄이 펴지고 뼈가 강해진다(《관자·내업》).",
+  "modern_summary": "바르고 고요한 생활이 피부·눈·귀·힘줄·뼈를 모두 튼튼하게 한다. 마음의 평정이 몸의 건강으로 이어진다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-242",
+  "part_group": "BODY",
+  "rule_title": "형체가 바르지 않으면 덕이 오지 않는다 (形不正者德不來)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "형체가 바르지 않으면 덕이 오지 않는다 (形不正者德不來)",
+  "original_quote": "「形不正者德不來中不精者心不治」",
+  "edition_location": "《管子》 권13 (四部叢刊本 KR3c0001_013-5a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "형체가 바르지 않으면 덕이 오지 않고, 속이 정밀하지 않으면 마음이 다스려지지 않는다(《관자·심술하》).",
+  "modern_summary": "바른 자세가 덕을 부른다. 몸을 곧게 세우는 일이 마음을 다스리는 출발점이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-243",
+  "part_group": "BODY",
+  "rule_title": "안으로 뜻이 바르고 밖으로 몸이 곧다 (內志正外體直)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "안으로 뜻이 바르고 밖으로 몸이 곧다 (內志正外體直)",
+  "original_quote": "「射者進退周還必中禮內志正外體直然後持弓矢審固持弓矢審固然後可以言中」",
+  "edition_location": "《禮記》 권46 (tls KR1d0052_047-2a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "활 쏘는 이는 나아가고 물러나며 돌 때 반드시 예에 맞아야 하고, 안으로 뜻이 바르고 밖으로 몸이 곧은 뒤에야 활과 화살을 굳게 잡을 수 있으며, 그렇게 한 뒤에야 맞힘을 말할 수 있다(《예기·사의》).",
+  "modern_summary": "곧은 몸은 바른 뜻에서 나온다. 무슨 일이든 시작 전에 자세를 바로 세우고 마음을 모은다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "정량",
+  "measurability_raw": "정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-244",
+  "part_group": "BODY",
+  "rule_title": "옷자락을 걷고 발을 헛디디지 않는다 (足毋蹶)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "옷자락을 걷고 발을 헛디디지 않는다 (足毋蹶)",
+  "original_quote": "「兩手摳衣去齊尺衣毋撥足毋蹶」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-19a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "두 손으로 옷자락을 걷어 땅에서 한 자쯤 떨어지게 하고, 옷을 펄럭이지 않으며 발을 헛디디지 않는다(《예기·곡례상》).",
+  "modern_summary": "옷을 단정히 여미고 발걸음을 조심스럽게 하는 것이 걸음의 품위다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(보행)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
   "verification": "검증중"
  },
  {
@@ -46920,6 +47224,196 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "EYE-245",
+  "part_group": "EYE",
+  "rule_title": "예가 아니면 보지 않는다 (非禮勿視)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "예가 아니면 보지 않는다 (非禮勿視)",
+  "original_quote": "「非禮勿視非禮勿聽非禮勿言非禮勿動」",
+  "edition_location": "《論語》 권12 (CHANT KR1h0004_012-2a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "예가 아니면 보지 말고, 예가 아니면 듣지 말며, 예가 아니면 말하지 말고, 예가 아니면 움직이지 말라(《논어·안연》).",
+  "modern_summary": "무엇을 보느냐가 눈빛을 만든다. 보지 않아야 할 것에서 눈을 거두는 절제가 맑은 눈의 출발이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(시선)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-246",
+  "part_group": "EYE",
+  "rule_title": "의관을 바로 하고 시선을 높인다 (尊其瞻視)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "의관을 바로 하고 시선을 높인다 (尊其瞻視)",
+  "original_quote": "「君子正其衣冠尊其瞻視儼然人望而畏之斯不亦威而不猛乎」",
+  "edition_location": "《論語》 권20 (CHANT KR1h0004_020-13a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "군자가 의관을 바르게 하고 시선을 높이 바로 두어 엄숙하면, 사람들이 바라보고 공경하니 이것이 위엄 있되 사납지 않은 것이 아니겠는가(《논어·요왈》).",
+  "modern_summary": "옷차림을 단정히 하고 시선을 낮추거나 흘리지 않으면 사납지 않아도 위엄이 선다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(시선)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-247",
+  "part_group": "EYE",
+  "rule_title": "하는 바, 말미암는 바, 편안해하는 바를 보라 (視其所以)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "하는 바, 말미암는 바, 편안해하는 바를 보라 (視其所以)",
+  "original_quote": "「視其所以觀其所由察其所安人焉廋哉」",
+  "edition_location": "《論語》 권2 (CHANT KR1h0004_002-11a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "그가 하는 일을 보고, 그 까닭을 살피며, 그가 편안히 여기는 바를 관찰하면 사람이 어찌 자신을 숨기겠는가(《논어·위정》).",
+  "modern_summary": "사람은 겉모습보다 행동의 이유와 머무는 자리에서 드러난다. 나 역시 남에게 그렇게 읽힌다는 것을 알고 행동을 가다듬는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(관찰)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-248",
+  "part_group": "EYE",
+  "rule_title": "눈동자는 악을 감추지 못한다 (莫良於眸子)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "눈동자는 악을 감추지 못한다 (莫良於眸子)",
+  "original_quote": "「存乎人者莫良於眸子眸子不能掩其惡胸中正則眸子瞭焉胸中不正則眸子眊焉聽其言也觀其眸子人焉廋哉」",
+  "edition_location": "《孟子》 권6 (tls KR1h0001_007-15a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "사람에게 있는 것 가운데 눈동자보다 좋은 것이 없으니, 눈동자는 그 악을 가리지 못한다. 가슴속이 바르면 눈동자가 밝고, 가슴속이 바르지 않으면 눈동자가 흐리다. 그 말을 듣고 그 눈동자를 보면 사람이 어찌 숨기겠는가(《맹자·이루상》).",
+  "modern_summary": "맑은 눈동자는 바른 마음에서 나온다. 마음을 바르게 하는 것이 눈빛을 밝히는 가장 근본적인 방법이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-249",
+  "part_group": "EYE",
+  "rule_title": "귀와 눈은 생각하지 않아 사물에 가린다 (耳目之官不思)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "귀와 눈은 생각하지 않아 사물에 가린다 (耳目之官不思)",
+  "original_quote": "「耳目之官不思而蔽於物物交物則引之而已矣心之官則思思則得之不思則不得也」",
+  "edition_location": "《孟子》 권10 (tls KR1h0001_011-41a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "귀와 눈이라는 기관은 생각하지 못해 사물에 가리니, 사물이 사물과 만나면 끌려갈 뿐이다. 마음이라는 기관은 생각하니, 생각하면 얻고 생각하지 않으면 얻지 못한다(《맹자·고자상》).",
+  "modern_summary": "눈은 보이는 대로 끌려간다. 무엇을 볼지 마음이 먼저 정하는 습관이 산만한 눈길을 바로잡는다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "EYE-25",
   "part_group": "EYE",
   "rule_title": "눈 속 세 점의 신 (三㸃神)",
@@ -46955,6 +47449,234 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-250",
+  "part_group": "EYE",
+  "rule_title": "눈은 마음의 부절 (目者心之符)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-44"
+  ],
+  "classics_summary": "《韓詩外傳》",
+  "classics_unmapped": [],
+  "feature_condition": "눈은 마음의 부절 (目者心之符)",
+  "original_quote": "「東郭先生曰目者心之符也言者行之指也夫知者之於人也未嘗求知而後能知也觀容貌察氣志定取舎而人情畢矣」",
+  "edition_location": "《韓詩外傳》 권4 (四部叢刊本 KR1c0066_004-3a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《韓詩外傳》",
+  "literal_translation": "동곽 선생이 말하기를, 눈은 마음의 부절이고 말은 행실의 가리킴이다. 지혜로운 이는 사람에 대해 애써 알려 하지 않아도 알 수 있으니, 용모를 보고 기운과 뜻을 살피며 취하고 버림을 정하면 사람의 마음이 다 드러난다(《한시외전》 권4).",
+  "modern_summary": "눈은 마음과 짝을 이루는 표식이다. 마음이 맑아야 눈이 맑고, 말이 행동과 맞아야 신뢰가 생긴다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-251",
+  "part_group": "EYE",
+  "rule_title": "윗사람이 하품하면 물러난다 (君子欠伸)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "윗사람이 하품하면 물러난다 (君子欠伸)",
+  "original_quote": "「侍坐於君子君子欠伸撰杖屨視日蚤莫侍坐者請出矣」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-20a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "군자를 모시고 앉았을 때 군자가 하품하고 기지개를 켜거나, 지팡이와 신을 매만지거나, 해가 이른지 늦은지를 살피면 모시고 앉은 이는 물러가기를 청한다(《예기·곡례상》).",
+  "modern_summary": "상대의 몸짓과 시선을 읽고 물러날 때를 아는 것이 눈치 있는 사람이다. 상대를 살피는 눈이 관계를 부드럽게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(관찰)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-252",
+  "part_group": "EYE",
+  "rule_title": "의복과 용모는 눈을 기쁘게 한다 (容貌者所以說目)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-44"
+  ],
+  "classics_summary": "《韓詩外傳》",
+  "classics_unmapped": [],
+  "feature_condition": "의복과 용모는 눈을 기쁘게 한다 (容貌者所以說目)",
+  "original_quote": "「衣服容貌者所以說目也應對言語者所以說耳也好惡去就者所以說心也」",
+  "edition_location": "《韓詩外傳》 권1 (四部叢刊本 KR1c0066_001-11a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《韓詩外傳》",
+  "literal_translation": "의복과 용모는 눈을 기쁘게 하는 것이고, 응대와 말은 귀를 기쁘게 하는 것이며, 좋아하고 싫어하며 나아가고 물러나는 것은 마음을 기쁘게 하는 것이다(《한시외전》 권1).",
+  "modern_summary": "남의 눈에 보이는 옷차림과 용모, 귀에 들리는 말씨, 마음에 닿는 처신이 함께 갖춰질 때 호감이 생긴다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-253",
+  "part_group": "EYE",
+  "rule_title": "함부로 보지 않으면 신이 마음으로 돌아온다 (目不亂視)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "함부로 보지 않으면 신이 마음으로 돌아온다 (目不亂視)",
+  "original_quote": "「目不亂視神返于心神返于心乃静之本」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-46a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "눈이 어지럽게 보지 않으면 신이 마음으로 돌아오니, 신이 마음으로 돌아오는 것이 고요함의 근본이다(《준생팔전》 인용 《금사록》).",
+  "modern_summary": "시선을 이리저리 흩뜨리지 않으면 마음이 고요해진다. 하루 몇 번이라도 눈을 감거나 한곳에 두고 쉬게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-254",
+  "part_group": "EYE",
+  "rule_title": "남의 잘못을 보지 않는 눈 (戒眼莫視他非)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "남의 잘못을 보지 않는 눈 (戒眼莫視他非)",
+  "original_quote": "「戒眼莫視他非戒口莫談他短戒念莫入貪淫戒身莫隨惡伴無益之言莫妄說」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-54b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "눈을 단속하여 남의 잘못을 보지 말고, 입을 단속하여 남의 단점을 말하지 말며, 생각을 단속하여 탐욕에 들지 말고, 몸을 단속하여 나쁜 벗을 따르지 말며, 이익 없는 말을 함부로 하지 말라(《준생팔전》).",
+  "modern_summary": "남의 허물을 찾는 눈은 날카롭고 어두워진다. 좋은 점을 찾아보는 시선이 눈빛을 부드럽게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(시선)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-04"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-255",
+  "part_group": "EYE",
+  "rule_title": "손바닥을 데워 눈을 찜질한다 (摩熱手心熨兩眼)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "손바닥을 데워 눈을 찜질한다 (摩熱手心熨兩眼)",
+  "original_quote": "「摩熱手心熨兩眼仍更揩擦額與靣中指時將摩鼻頻左右耳眼摩數遍」",
+  "edition_location": "《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-53a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "손바닥을 비벼 뜨겁게 하여 두 눈을 찜질하고, 이어서 이마와 얼굴을 문지르며, 가운뎃손가락으로 코를 자주 문지르고, 좌우의 귀와 눈을 여러 번 문지른다(《준생팔전》 인용 〈위생가〉).",
+  "modern_summary": "손바닥 열로 눈을 찜질하고 얼굴을 문지르는 간단한 마사지가 눈의 피로를 풀고 얼굴에 혈색을 돌게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(도인)",
+  "service_fit": "사용 가능",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크(보조CV)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
   "verification": "검증중"
  },
  {
@@ -56013,6 +56735,386 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "FACE-240",
+  "part_group": "FACE",
+  "rule_title": "온화하되 엄격하고, 위엄 있되 사납지 않다 (溫而厲)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "온화하되 엄격하고, 위엄 있되 사납지 않다 (溫而厲)",
+  "original_quote": "「子溫而厲威而不猛恭而安」",
+  "edition_location": "《論語》 권7 (CHANT KR1h0004_007-45a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "공자는 온화하면서도 엄격하고, 위엄이 있으면서도 사납지 않으며, 공손하면서도 편안하였다(《논어·술이》).",
+  "modern_summary": "온화함과 엄격함, 위엄과 부드러움이 함께 있는 얼굴이 이상적이다. 한쪽으로 치우친 표정 습관을 살펴 균형을 찾는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(표정)",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-241",
+  "part_group": "FACE",
+  "rule_title": "세 번 달라지는 군자의 모습 (君子有三變)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "세 번 달라지는 군자의 모습 (君子有三變)",
+  "original_quote": "「君子有三變望之儼然即之也溫聽其言也厲」",
+  "edition_location": "《論語》 권19 (CHANT KR1h0004_019-11a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "군자는 세 번 달라 보이니, 멀리서 바라보면 엄숙하고, 가까이 가면 온화하며, 그 말을 들으면 엄정하다(《논어·자장》).",
+  "modern_summary": "멀리서는 단정하게, 가까이서는 따뜻하게, 말은 분명하게. 거리마다 다른 인상을 의식하고 가꾼다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-242",
+  "part_group": "FACE",
+  "rule_title": "용모를 움직이고 낯빛을 바로 한다 (動容貌·正顏色)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "용모를 움직이고 낯빛을 바로 한다 (動容貌·正顏色)",
+  "original_quote": "「動容貌斯遠暴慢矣正顏色斯近信矣出辭氣斯遠鄙倍矣」",
+  "edition_location": "《論語》 권8 (CHANT KR1h0004_008-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "용모를 움직일 때는 사나움과 거만함을 멀리하고, 낯빛을 바로 할 때는 믿음에 가깝게 하며, 말과 어조를 낼 때는 비루함과 어긋남을 멀리한다(《논어·태백》).",
+  "modern_summary": "몸짓·낯빛·말투 세 가지를 다듬으면 거칠고 거만한 인상이 사라지고 믿음직한 얼굴이 된다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-243",
+  "part_group": "FACE",
+  "rule_title": "어려운 것은 낯빛 (色難)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "어려운 것은 낯빛 (色難)",
+  "original_quote": "「色難有事弟子服其勞有酒食先生饌曾是以為孝乎」",
+  "edition_location": "《論語》 권2 (CHANT KR1h0004_002-9a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "어려운 것은 낯빛이다. 일이 있으면 아랫사람이 수고를 대신하고 술과 밥이 있으면 어른께 드리는 것을 효라 하겠는가(《논어·위정》).",
+  "modern_summary": "일을 해 드리는 것보다 어려운 것이 온화한 낯빛이다. 가까운 사람에게 짜증 섞인 얼굴을 보이지 않는 것이 진짜 효다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(표정)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-244",
+  "part_group": "FACE",
+  "rule_title": "덕이 얼굴에 맑게 드러난다 (睟然見於面)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "덕이 얼굴에 맑게 드러난다 (睟然見於面)",
+  "original_quote": "「君子所性仁義禮智根於心其生色也睟然見於面盎於背施於四體四體不言而喻」",
+  "edition_location": "《孟子》 권12 (tls KR1h0001_013-23a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "군자의 본성인 인·의·예·지는 마음에 뿌리를 두니, 그것이 빛으로 드러나면 얼굴에 맑게 나타나고 등에 넘치며 팔다리에 베풀어져, 팔다리가 말하지 않아도 깨우친다(《맹자·진심상》).",
+  "modern_summary": "마음에 뿌리내린 덕은 얼굴빛과 자세로 저절로 드러난다. 덕을 기르는 것이 가장 오래가는 얼굴 가꾸기다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-245",
+  "part_group": "FACE",
+  "rule_title": "형체와 낯빛은 타고난 본성 (形色天性)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "형체와 낯빛은 타고난 본성 (形色天性)",
+  "original_quote": "「形色天性也惟聖人然後可以踐形」",
+  "edition_location": "《孟子》 권12 (tls KR1h0001_013-51a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "형체와 낯빛은 하늘이 준 본성이니, 오직 성인이 된 뒤에야 그 형체를 온전히 실현할 수 있다(《맹자·진심상》).",
+  "modern_summary": "타고난 얼굴과 몸은 완성품이 아니라 가꾸어 실현해야 할 바탕이다. 수양으로 타고난 형체를 온전히 채운다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-246",
+  "part_group": "FACE",
+  "rule_title": "마음이 온전하면 낯빛에 보인다 (見於膚色)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "마음이 온전하면 낯빛에 보인다 (見於膚色)",
+  "original_quote": "「全心在中不可蔽匿和於形容見於膚色」",
+  "edition_location": "《管子》 권16 (四部叢刊本 KR3c0001_016-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "온전한 마음이 속에 있으면 가리거나 숨길 수 없어서, 몸가짐에 조화롭게 나타나고 피부빛에 드러난다(《관자·내업》).",
+  "modern_summary": "마음이 온전하면 피부빛까지 달라진다. 마음을 다스리는 것이 피부를 가꾸는 근본이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-247",
+  "part_group": "FACE",
+  "rule_title": "얼굴빛을 가지런히 하는 제자의 법도 (顔色整齊)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "얼굴빛을 가지런히 하는 제자의 법도 (顔色整齊)",
+  "original_quote": "「見善從之聞義則服温柔孝悌母驕恃力志母虚邪行必正直游居有常必就有德顔色整齊中心必式」「出入恭敬如見賔客危坐郷師顔色母怍」",
+  "edition_location": "《管子》 권19 (四部叢刊本 KR3c0001_019-5b); 《管子》 권19 (四部叢刊本 KR3c0001_019-6a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "좋은 것을 보면 따르고 의로운 것을 들으면 행하며, 온유하고 효성스러우며 힘을 믿고 교만하지 않고, 뜻에 거짓과 삿됨이 없으며 행실은 반드시 바르고 곧게 하고, 머물고 노님에 일정함이 있으며 반드시 덕 있는 이에게 나아가니, 얼굴빛을 가지런히 하고 속마음은 반드시 법도에 맞춘다. 드나들 때는 손님을 대하듯 공경하고, 바르게 앉아 스승을 향하며 얼굴빛을 부끄럽게 하지 않는다(《관자·제자직》).",
+  "modern_summary": "배우는 사람의 얼굴은 가지런하고 떳떳해야 한다. 바른 행실과 공손한 태도가 얼굴빛을 정돈한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-248",
+  "part_group": "FACE",
+  "rule_title": "근심이 얼굴과 걸음에 드러난다 (文王色憂)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "근심이 얼굴과 걸음에 드러난다 (文王色憂)",
+  "original_quote": "「其有不安節則內豎以告文王文王色憂行不能正履」",
+  "edition_location": "《禮記》 권7 (tls KR1d0052_008-1a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "아버지께 편치 않은 일이 있으면 내시가 문왕에게 알렸고, 문왕은 낯빛에 근심이 서려 걸음을 바로 걷지 못하였다(《예기·문왕세자》).",
+  "modern_summary": "사랑하는 사람을 걱정하는 마음은 그대로 얼굴과 걸음에 나타난다. 얼굴빛은 마음의 거울이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-249",
+  "part_group": "FACE",
+  "rule_title": "드러나지 않게 날로 빛난다 (闇然而日章)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "드러나지 않게 날로 빛난다 (闇然而日章)",
+  "original_quote": "「君子之道闇然而日章小人之道的然而日亡」",
+  "edition_location": "《禮記》 권31 (tls KR1d0052_032-30a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "군자의 도는 은은하여 드러나지 않으나 날로 빛나고, 소인의 도는 뚜렷이 드러나나 날로 사라진다(《예기·중용》).",
+  "modern_summary": "화려하게 꾸민 인상은 곧 바래지만, 은은하게 쌓은 품성은 날로 빛난다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "FACE-25",
   "part_group": "FACE",
   "rule_title": "오악은 모두 높고 솟아야 (五嶽俱要豐隆)",
@@ -56048,6 +57150,120 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-250",
+  "part_group": "FACE",
+  "rule_title": "옥처럼 따뜻하고 윤택하게 (溫潤而澤)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "옥처럼 따뜻하고 윤택하게 (溫潤而澤)",
+  "original_quote": "「夫昔者君子比德於玉焉溫潤而澤仁也縝密以栗知也廉而不劌義也」",
+  "edition_location": "《禮記》 권48 (tls KR1d0052_049-11a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "옛날에 군자는 덕을 옥에 견주었으니, 따뜻하고 윤택한 것은 인이고, 치밀하고 단단한 것은 지혜이며, 모가 나되 남을 다치게 하지 않는 것은 의이다(《예기·빙의》).",
+  "modern_summary": "따뜻하고 윤기 있는 얼굴, 단단하되 남을 찌르지 않는 태도가 옥 같은 인상을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-251",
+  "part_group": "FACE",
+  "rule_title": "멀리서는 용모, 가까이서는 낯빛 (望而宜者容也)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-44"
+  ],
+  "classics_summary": "《韓詩外傳》",
+  "classics_unmapped": [],
+  "feature_condition": "멀리서는 용모, 가까이서는 낯빛 (望而宜者容也)",
+  "original_quote": "「上之人所遇色爲先聲音次之事行爲後故望而宜爲人君者容也近而可信者色也發而安中者言也乆而可觀者行也」",
+  "edition_location": "《韓詩外傳》 권2 (四部叢刊本 KR1c0066_002-17a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《韓詩外傳》",
+  "literal_translation": "윗사람이 사람을 만날 때는 낯빛이 먼저이고 목소리가 다음이며 일과 행실이 뒤이다. 그러므로 멀리서 바라보아 남의 윗사람답게 보이는 것은 용모이고, 가까이에서 믿을 만한 것은 낯빛이며, 말을 하여 속에 맞는 것은 말이고, 오래 두고 볼 만한 것은 행실이다(《한시외전》 권2).",
+  "modern_summary": "첫인상은 낯빛과 목소리에서 시작되고 오랜 인상은 행실이 결정한다. 용모·낯빛·말·행실을 순서대로 가꾼다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-252",
+  "part_group": "FACE",
+  "rule_title": "남을 이기려는 낯빛이 없다 (無勝人之色)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-44"
+  ],
+  "classics_summary": "《韓詩外傳》",
+  "classics_unmapped": [],
+  "feature_condition": "남을 이기려는 낯빛이 없다 (無勝人之色)",
+  "original_quote": "「君子有主善之心而無勝人之色德足以君天下而無驕肆之容」",
+  "edition_location": "《韓詩外傳》 권2 (四部叢刊本 KR1c0066_002-10b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《韓詩外傳》",
+  "literal_translation": "군자는 선을 주로 하는 마음이 있되 남을 이기려는 낯빛이 없고, 덕이 천하의 임금이 될 만하되 교만하고 방자한 용모가 없다(《한시외전》 권2).",
+  "modern_summary": "이기려 드는 표정과 거만한 태도는 사람을 밀어낸다. 잘해도 드러내지 않는 겸손한 낯빛을 기른다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(표정)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
   "verification": "검증중"
  },
  {
@@ -81534,6 +82750,348 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "MOUTH-241",
+  "part_group": "MOUTH",
+  "rule_title": "먹을 때와 잘 때는 말하지 않는다 (食不語寢不言)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "먹을 때와 잘 때는 말하지 않는다 (食不語寢不言)",
+  "original_quote": "「食不語寢不言」",
+  "edition_location": "《論語》 권10 (CHANT KR1h0004_010-27a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "먹을 때는 대화하지 않고, 잠자리에서는 말하지 않는다(《논어·향당》).",
+  "modern_summary": "식사 중에 떠들지 않고 잠자리에서 말을 줄이는 습관이 입과 기운을 고요하게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(식사)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-242",
+  "part_group": "MOUTH",
+  "rule_title": "먹지 않는 것들 (不時不食)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "먹지 않는 것들 (不時不食)",
+  "original_quote": "「食不厭精膾不厭細食饐而餲魚餒而肉敗不食色惡不食臭惡不食失飪不食不時不食割不正不食不得其醬不食不食肉雖多不使勝食氣唯酒無量不及亂沽酒市脯不食不撤薑食不多食」",
+  "edition_location": "《論語》 권10 (CHANT KR1h0004_010-25a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "밥은 곱게 찧은 것을 싫어하지 않고 회는 가늘게 썬 것을 싫어하지 않았다. 쉰 밥과 상한 생선·고기, 빛깔이 나쁜 것, 냄새가 나쁜 것, 잘못 익힌 것, 제철이 아닌 것은 먹지 않았고, 바르게 자르지 않은 것과 맞는 장이 없는 것도 먹지 않았다. 고기가 많아도 밥 기운을 넘지 않게 하고, 술은 정한 양이 없으나 어지러운 데 이르지 않았으며, 생강은 거두지 않되 많이 먹지 않았다(《논어·향당》).",
+  "modern_summary": "신선하고 제철인 음식을 적당히 먹는 것이 입과 몸을 지키는 식사법이다. 고기와 술은 절도를 넘지 않게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(식사)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-243",
+  "part_group": "MOUTH",
+  "rule_title": "말의 세 가지 허물 (三愆)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "말의 세 가지 허물 (三愆)",
+  "original_quote": "「侍於君子有三愆言未及之而言謂之躁言及之而不言謂之隱未見顏色而言謂之瞽」",
+  "edition_location": "《論語》 권16 (CHANT KR1h0004_016-11a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "군자를 모실 때 세 가지 허물이 있다. 말할 때가 되지 않았는데 말하는 것을 조급하다 하고, 말할 때가 되었는데 말하지 않는 것을 숨긴다 하며, 상대의 낯빛을 보지 않고 말하는 것을 눈멀었다 한다(《논어·계씨》).",
+  "modern_summary": "말은 때와 상대의 표정을 살펴서 한다. 조급하게 끼어들지도, 할 말을 삼키지도 않는 균형이 입의 덕이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-244",
+  "part_group": "MOUTH",
+  "rule_title": "말은 어눌하게, 행동은 민첩하게 (訥於言)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "말은 어눌하게, 행동은 민첩하게 (訥於言)",
+  "original_quote": "「子曰君子欲訥於言而敏於行」",
+  "edition_location": "《論語》 권4 (CHANT KR1h0004_004-25a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "군자는 말에는 어눌하고 행동에는 민첩하고자 한다(《논어·이인》).",
+  "modern_summary": "말을 앞세우기보다 행동을 빠르게 하는 사람이 믿음을 얻는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-245",
+  "part_group": "MOUTH",
+  "rule_title": "몸이 따르지 못할까 말을 아낀다 (恥躬之不逮)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "몸이 따르지 못할까 말을 아낀다 (恥躬之不逮)",
+  "original_quote": "「古者言之不出恥躬之不逮也」",
+  "edition_location": "《論語》 권4 (CHANT KR1h0004_004-23a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "옛사람이 말을 함부로 내지 않은 것은 몸이 따라가지 못할까 부끄러워해서였다(《논어·이인》).",
+  "modern_summary": "지키지 못할 말은 처음부터 하지 않는다. 말과 실천의 간격을 줄이는 것이 입의 신용이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-04"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-246",
+  "part_group": "MOUTH",
+  "rule_title": "교묘한 말은 덕을 어지럽힌다 (巧言亂德)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "교묘한 말은 덕을 어지럽힌다 (巧言亂德)",
+  "original_quote": "「巧言亂德小不忍則亂大謀」",
+  "edition_location": "《論語》 권15 (CHANT KR1h0004_015-27a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "교묘한 말은 덕을 어지럽히고, 작은 것을 참지 못하면 큰 계획을 어지럽힌다(《논어·위령공》).",
+  "modern_summary": "꾸민 말보다 진실한 말을, 순간의 감정보다 참을성을 기른다. 입을 단속하는 것이 큰일을 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-247",
+  "part_group": "MOUTH",
+  "rule_title": "배부름을 구하지 않고 말을 삼간다 (食無求飽)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "배부름을 구하지 않고 말을 삼간다 (食無求飽)",
+  "original_quote": "「君子食無求飽居無求安敏於事而慎於言就有道而正焉可謂好學也已」",
+  "edition_location": "《論語》 권1 (CHANT KR1h0004_001-14a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "군자는 먹는 데 배부름을 구하지 않고 사는 데 편안함을 구하지 않으며, 일에 민첩하고 말에 신중하며, 도 있는 이에게 나아가 바로잡으니 배우기를 좋아한다고 할 만하다(《논어·학이》).",
+  "modern_summary": "배부르게 먹지 않고 말을 삼가는 두 가지가 입의 수양이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(절제)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-248",
+  "part_group": "MOUTH",
+  "rule_title": "말을 쉽게 하는 것 (易其言)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "말을 쉽게 하는 것 (易其言)",
+  "original_quote": "「人之易其言也無責耳矣」",
+  "edition_location": "《孟子》 권6 (tls KR1h0001_007-28a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "사람이 말을 쉽게 하는 것은 책임을 지지 않기 때문이다(《맹자·이루상》).",
+  "modern_summary": "말에 책임을 지는 사람은 말을 가볍게 하지 않는다. 한 마디 한 마디를 약속처럼 여긴다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-249",
+  "part_group": "MOUTH",
+  "rule_title": "가까운 말에 먼 뜻 (言近而指遠)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "가까운 말에 먼 뜻 (言近而指遠)",
+  "original_quote": "「言近而指遠者善言也」",
+  "edition_location": "《孟子》 권13 (tls KR1h0001_014-46a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "말은 가까우면서 뜻이 먼 것이 좋은 말이다(《맹자·진심하》).",
+  "modern_summary": "쉬운 말로 깊은 뜻을 전하는 것이 좋은 말솜씨다. 어려운 말보다 쉬운 말을 고른다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "MOUTH-25",
   "part_group": "MOUTH",
   "rule_title": "다물면 반듯, 열면 둥글게 (合要方開要圓)",
@@ -81571,6 +83129,234 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-250",
+  "part_group": "MOUTH",
+  "rule_title": "먹고 마시는 데만 힘쓰면 (飲食之人)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "먹고 마시는 데만 힘쓰면 (飲食之人)",
+  "original_quote": "「飲食之人則人賤之矣」",
+  "edition_location": "《孟子》 권10 (tls KR1h0001_011-37a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "먹고 마시는 데만 힘쓰는 사람은 남이 업신여긴다(《맹자·고자상》).",
+  "modern_summary": "먹는 일에 지나치게 매달리는 모습은 품위를 떨어뜨린다. 식욕을 다스리는 절제가 사람의 격을 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(식사)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-251",
+  "part_group": "MOUTH",
+  "rule_title": "지나치게 배부르면 몸이 상한다 (大充傷而形不臧)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "지나치게 배부르면 몸이 상한다 (大充傷而形不臧)",
+  "original_quote": "「凡食之道大充傷而形不臧」",
+  "edition_location": "《管子》 권16 (四部叢刊本 KR3c0001_016-5a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "무릇 먹는 도는 지나치게 배를 채우면 몸이 상하여 좋지 않다(《관자·내업》).",
+  "modern_summary": "배가 꽉 차도록 먹으면 몸이 상한다. 조금 모자란 듯 먹는 습관이 얼굴과 몸을 가볍게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(식사)",
+  "service_fit": "사용 가능",
+  "measurability": "반정량",
+  "measurability_raw": "반정량",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-252",
+  "part_group": "MOUTH",
+  "rule_title": "귀한 손님 앞에서는 (讓食不唾)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "귀한 손님 앞에서는 (讓食不唾)",
+  "original_quote": "「尊客之前不叱狗讓食不唾」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-19a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "귀한 손님 앞에서는 개를 꾸짖지 않고, 음식을 사양할 때 침을 뱉지 않는다(《예기·곡례상》).",
+  "modern_summary": "손님 앞에서 큰 소리를 내거나 침을 뱉는 행동은 삼간다. 입가의 작은 예절이 인상을 바꾼다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(식사)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-253",
+  "part_group": "MOUTH",
+  "rule_title": "술은 석 잔에서 물러난다 (三爵而油油以退)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "술은 석 잔에서 물러난다 (三爵而油油以退)",
+  "original_quote": "「君子之飲酒也受一爵而色洒如也二爵而言言斯禮已三爵而油油以退」",
+  "edition_location": "《禮記》 권12 (tls KR1d0052_013-9a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "군자가 술을 마실 때는 한 잔을 받으면 낯빛이 엄숙하고, 두 잔이면 말이 온화하고 공손하며, 석 잔이면 기꺼이 물러난다(《예기·옥조》).",
+  "modern_summary": "술자리에서도 낯빛과 말씨를 잃지 않고 적당한 때 물러나는 절도가 입의 품격이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(절제)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-254",
+  "part_group": "MOUTH",
+  "rule_title": "종을 치듯 묻는 대로 답한다 (善待問者如撞鐘)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "종을 치듯 묻는 대로 답한다 (善待問者如撞鐘)",
+  "original_quote": "「善待問者如撞鐘叩之以小者則小鳴叩之以大者則大鳴待其從容然後盡其聲」",
+  "edition_location": "《禮記》 권17 (tls KR1d0052_018-9a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "질문에 잘 응하는 이는 종을 치는 것과 같아서, 작게 치면 작게 울리고 크게 치면 크게 울리며, 여유를 기다린 뒤에 그 소리를 다한다(《예기·학기》).",
+  "modern_summary": "묻는 만큼 알맞게 답하고 상대가 받아들일 여유를 기다린다. 과하지도 모자라지도 않은 대답이 신뢰를 준다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-255",
+  "part_group": "MOUTH",
+  "rule_title": "소금으로 이를 닦고 눈을 씻는다 (鹽擦牙)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "소금으로 이를 닦고 눈을 씻는다 (鹽擦牙)",
+  "original_quote": "「以此鹽擦牙畢以水吐手心内洗眼雖老猶能燈下讀書」",
+  "edition_location": "《遵生八牋》 권四 (四庫全書 文淵閣本 KR3j0172_004-41a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "이 소금으로 이를 닦은 뒤 물을 손바닥에 뱉어 그 물로 눈을 씻으면 늙어서도 등불 아래서 글을 읽을 수 있다(《준생팔전·사시조섭전》).",
+  "modern_summary": "아침 양치와 세안을 정성껏 하는 습관이 입과 눈을 함께 지킨다. 구강 위생은 오래 이어 가는 개운법이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(단장)",
+  "service_fit": "사용 가능",
+  "measurability": "비랜드마크(보조CV)",
+  "measurability_raw": "비랜드마크(보조CV)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
   "verification": "검증중"
  },
  {
@@ -99257,6 +101043,234 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "QI-234",
+  "part_group": "QI",
+  "rule_title": "아홉 가지 생각 (君子有九思)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "아홉 가지 생각 (君子有九思)",
+  "original_quote": "「君子有九思視思明聽思聰色思溫貌思恭言思忠事思敬疑思問忿思難見得思義」",
+  "edition_location": "《論語》 권16 (CHANT KR1h0004_016-15a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "군자에게는 아홉 가지 생각이 있다. 볼 때는 밝게 볼 것을, 들을 때는 똑똑히 들을 것을, 낯빛은 온화할 것을, 용모는 공손할 것을, 말은 진실할 것을, 일은 신중할 것을, 의심나면 물을 것을, 화가 나면 뒤탈을, 이득을 보면 의로움을 생각한다(《논어·계씨》).",
+  "modern_summary": "눈·귀·낯빛·용모·말 하나하나에 의식을 두는 아홉 가지 점검이 기운을 바로 세운다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-235",
+  "part_group": "QI",
+  "rule_title": "나이에 따른 세 가지 경계 (君子有三戒)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "나이에 따른 세 가지 경계 (君子有三戒)",
+  "original_quote": "「君子有三戒少之時血氣未定戒之在色及其壯也血氣方剛戒之在鬭及其老也血氣既衰戒之在得」",
+  "edition_location": "《論語》 권16 (CHANT KR1h0004_016-12a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "군자에게는 세 가지 경계가 있다. 젊을 때는 혈기가 안정되지 않았으니 색을 경계하고, 장성해서는 혈기가 한창 굳세니 다툼을 경계하며, 늙어서는 혈기가 쇠하니 탐욕을 경계한다(《논어·계씨》).",
+  "modern_summary": "나이마다 혈기가 다르니 경계할 것도 다르다. 지금 내 나이의 경계를 알고 기운을 다스린다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-236",
+  "part_group": "QI",
+  "rule_title": "너그러운 군자, 근심하는 소인 (坦蕩蕩)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "너그러운 군자, 근심하는 소인 (坦蕩蕩)",
+  "original_quote": "「君子坦蕩蕩小人長戚戚」",
+  "edition_location": "《論語》 권7 (CHANT KR1h0004_007-44a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "군자는 마음이 평탄하고 넓으며, 소인은 늘 근심에 싸여 있다(《논어·술이》).",
+  "modern_summary": "늘 근심에 잠긴 마음은 얼굴에 그늘을 드리운다. 마음을 넓고 평탄하게 갖는 것이 기색을 밝힌다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-237",
+  "part_group": "QI",
+  "rule_title": "돌아보아 부끄러움이 없으면 (內省不疚)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "돌아보아 부끄러움이 없으면 (內省不疚)",
+  "original_quote": "「內省不疚夫何憂何懼」",
+  "edition_location": "《論語》 권12 (CHANT KR1h0004_012-9a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "스스로 돌아보아 부끄러움이 없다면 무엇을 근심하고 무엇을 두려워하겠는가(《논어·안연》).",
+  "modern_summary": "떳떳한 마음에는 근심과 두려움이 깃들지 않는다. 날마다 돌아보는 습관이 편안한 기색을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-238",
+  "part_group": "QI",
+  "rule_title": "한가할 때의 편안한 모습 (申申夭夭)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "한가할 때의 편안한 모습 (申申夭夭)",
+  "original_quote": "「子之燕居申申如也夭夭如也」",
+  "edition_location": "《論語》 권7 (CHANT KR1h0004_007-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "공자가 한가히 계실 때는 느긋하고 편안하였으며 얼굴빛이 온화하였다(《논어·술이》).",
+  "modern_summary": "쉴 때는 몸과 표정을 충분히 풀어 준다. 긴장과 이완을 오가는 리듬이 기운을 건강하게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(휴식)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-239",
+  "part_group": "QI",
+  "rule_title": "거처가 기운을 바꾼다 (居移氣養移體)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "거처가 기운을 바꾼다 (居移氣養移體)",
+  "original_quote": "「居移氣養移體大哉居乎」",
+  "edition_location": "《孟子》 권12 (tls KR1h0001_013-48a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "거처는 기운을 바꾸고 봉양은 몸을 바꾸니 거처란 참으로 중요하구나(《맹자·진심상》).",
+  "modern_summary": "사는 공간과 먹고 지내는 방식이 기운과 몸을 바꾼다. 정돈된 환경을 가꾸는 것도 개운이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "QI-24",
   "part_group": "QI",
   "rule_title": "기의 세 가지 (自然·所養·所襲)",
@@ -99292,6 +101306,310 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-240",
+  "part_group": "QI",
+  "rule_title": "뜻은 기운의 장수 (志氣之帥)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-43"
+  ],
+  "classics_summary": "《孟子》",
+  "classics_unmapped": [],
+  "feature_condition": "뜻은 기운의 장수 (志氣之帥)",
+  "original_quote": "「夫志氣之帥也氣體之充也夫志至焉氣次焉故曰持其志無暴其氣」",
+  "edition_location": "《孟子》 권2 (tls KR1h0001_003-14a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《孟子》",
+  "literal_translation": "뜻은 기운을 이끄는 장수이고 기운은 몸을 채우는 것이다. 뜻이 이르면 기운이 그 뒤를 따르므로, 뜻을 굳게 지키고 기운을 함부로 하지 말라고 한다(《맹자·공손추상》).",
+  "modern_summary": "뜻을 바로 세우면 기운이 따라온다. 목표를 분명히 하고 감정을 함부로 터뜨리지 않는다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-241",
+  "part_group": "QI",
+  "rule_title": "좋은 기운으로 사람을 맞는다 (善氣迎人)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "좋은 기운으로 사람을 맞는다 (善氣迎人)",
+  "original_quote": "「善氣迎人親如弟兄惡氣迎人害於戈兵」",
+  "edition_location": "《管子》 권13 (四部叢刊本 KR3c0001_013-6b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "좋은 기운으로 사람을 맞으면 형제처럼 친해지고, 나쁜 기운으로 사람을 맞으면 창과 칼보다 해롭다(《관자·심술하》).",
+  "modern_summary": "사람을 맞는 첫 기운이 관계를 결정한다. 밝은 얼굴과 따뜻한 말로 사람을 맞는다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-242",
+  "part_group": "QI",
+  "rule_title": "생각과 게으름 (思索生知慢易生憂)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "생각과 게으름 (思索生知慢易生憂)",
+  "original_quote": "「思索生知慢易生憂」",
+  "edition_location": "《管子》 권16 (四部叢刊本 KR3c0001_016-4b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "깊이 생각하면 앎이 생기고, 게으르고 소홀하면 근심이 생긴다(《관자·내업》).",
+  "modern_summary": "게으름은 근심을 낳고 근심은 얼굴을 어둡게 한다. 할 일을 미루지 않는 습관이 기색을 밝힌다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-243",
+  "part_group": "QI",
+  "rule_title": "삶은 평정으로 지킨다 (必以平正)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "삶은 평정으로 지킨다 (必以平正)",
+  "original_quote": "「凡人之生也必以平正所以失之必以喜怒憂患」",
+  "edition_location": "《管子》 권16 (四部叢刊本 KR3c0001_016-5a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "무릇 사람의 삶은 반드시 평정으로 지켜지고, 그것을 잃는 것은 반드시 기쁨·노여움·근심·걱정 때문이다(《관자·내업》).",
+  "modern_summary": "감정의 기복이 기운을 흔든다. 기쁨과 노여움을 지나치지 않게 다스려 평정을 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-244",
+  "part_group": "QI",
+  "rule_title": "굳센 기운도 성내지 않는다 (剛氣不怒)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "굳센 기운도 성내지 않는다 (剛氣不怒)",
+  "original_quote": "「使之陽而不散陰而不密剛氣不怒柔氣不懾四暢交於中而發作於外皆安其位而不相奪也」",
+  "edition_location": "《禮記》 권18 (tls KR1d0052_019-12a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "양의 기운은 흩어지지 않고 음의 기운은 막히지 않으며, 굳센 기운은 성내지 않고 부드러운 기운은 두려워하지 않아, 네 가지가 속에서 두루 통하여 밖으로 드러나니 모두 제자리에 편안하여 서로 빼앗지 않는다(《예기·악기》).",
+  "modern_summary": "굳셈과 부드러움이 서로 넘치지 않게 조화를 이룰 때 기운이 밖으로 고르게 드러난다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-245",
+  "part_group": "QI",
+  "rule_title": "부모가 아프면 머리도 빗지 않는다 (行不翔言不惰)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "부모가 아프면 머리도 빗지 않는다 (行不翔言不惰)",
+  "original_quote": "「父母有疾冠者不櫛行不翔言不惰」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-29a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "부모가 병이 들면 관을 쓴 자식은 머리를 빗지 않고, 걸음을 활개 치지 않으며, 말을 함부로 하지 않는다(《예기·곡례상》).",
+  "modern_summary": "걱정이 있을 때는 몸가짐과 말이 저절로 조심스러워진다. 마음 상태에 맞게 기운을 거두는 것이 예다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "별도모달(음성/영상)",
+  "measurability_raw": "별도모달(음성/영상)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-246",
+  "part_group": "QI",
+  "rule_title": "잠이 많으면 눈이 어둡다 (多睡令人目盲)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "잠이 많으면 눈이 어둡다 (多睡令人目盲)",
+  "original_quote": "「大樂氣飛揚大愁氣不通用精令人氣力乏多睡令人目盲多唾令人心煩貪美食令人洩痢俗人但知貪於五味不知有元氣可飲」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-32b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "크게 즐거워하면 기운이 날아 흩어지고, 크게 근심하면 기운이 통하지 않으며, 정기를 쓰면 기력이 떨어지고, 잠이 많으면 눈이 어두워지며, 침을 많이 뱉으면 마음이 번거롭고, 맛있는 음식을 탐하면 설사를 한다. 세상 사람은 오미를 탐할 줄만 알고 마실 만한 원기가 있는 줄은 모른다(《준생팔전》).",
+  "modern_summary": "지나친 기쁨·근심·잠·식욕이 모두 기운을 상하게 한다. 무엇이든 알맞게 하는 것이 기색을 맑게 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-247",
+  "part_group": "QI",
+  "rule_title": "식후에 고요히 앉아 숨을 고른다 (禁口端坐)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "식후에 고요히 앉아 숨을 고른다 (禁口端坐)",
+  "original_quote": "「飲食餐完禁口端坐莫起邪念世事俱忘存神定意眼不視物耳不聽聲息心内守調息綿綿呼吸自在似有如無」",
+  "edition_location": "《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-16a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "밥을 다 먹으면 입을 닫고 단정히 앉아 삿된 생각을 일으키지 말고 세상일을 다 잊으며, 신을 보존하고 뜻을 안정시켜 눈은 사물을 보지 않고 귀는 소리를 듣지 않으며, 마음을 쉬어 안을 지키고 숨을 가늘게 이어 호흡이 자연스러워 있는 듯 없는 듯하게 한다(《준생팔전》 인용 《태상일용경》).",
+  "modern_summary": "식후 몇 분간 조용히 앉아 숨을 고르는 습관이 소화를 돕고 기운을 가라앉힌다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(조식)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-011",
   "verification": "검증중"
  },
  {
