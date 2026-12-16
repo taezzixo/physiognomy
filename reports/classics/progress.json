@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-016 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-017 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-016 할당 72 중 5개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-017 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-016 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-017 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-016 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-017 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-016 할당 72 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-017 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -1089,6 +1089,96 @@
         "quota_per_part": 72
       },
       "finished_at": "2026-12-16T10:51:48Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-017",
+      "started_at": "2026-12-16T15:44:30Z",
+      "status": "done",
+      "date": "2026-12-16",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 7,
+        "EYE": 7,
+        "MOUTH": 7,
+        "QI": 7,
+        "BODY": 4
+      },
+      "added_total": 32,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 4,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2962,
+      "tier12": 32,
+      "tier3": 0,
+      "tier_by_part": {
+        "BODY": [
+          4,
+          0
+        ],
+        "EYE": [
+          7,
+          0
+        ],
+        "FACE": [
+          7,
+          0
+        ],
+        "MOUTH": [
+          7,
+          0
+        ],
+        "QI": [
+          7,
+          0
+        ]
+      },
+      "new_sources": [
+        "CLS-48 莊子 (Kanripo KR5c0126 CHANT 교감본, 편2·4–6·12·13·15·19·21–24·26·27·31, Tier 2)",
+        "CLS-49 鬼谷子 (Kanripo KR3j0008 四庫全書 文淵閣本 전권, Tier 2)"
+      ],
+      "search_log": {
+        "FACE": "KR5c0126 전편·KR3j0008 | 色·容·貌·顏·面",
+        "EYE": "KR5c0126 전편·KR3j0008 | 目·視·睨·眸",
+        "MOUTH": "KR5c0126 전편·KR3j0008 | 言·辭·口·諂·諛",
+        "QI": "KR5c0126 전편·KR3j0008 | 氣·息·神·心·喜·怒",
+        "BODY": "KR5c0126 전편·KR3j0008 | 形·體·形骸·躬"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 32개 모두 Tier 2 새 원전(莊子 27·鬼谷子 5). 鹽鐵論(KR3a0006)은 저장소 본 머리말이 四部叢刊인데 본문은 四庫本이라 판본 표기가 틀리게 나와 보류. 같은 주장으로 제외: 莊子 人者厚貌深情(QI-199), 鬼谷子 口者心之門户(MOUTH-200), 莊子 言者風波也(같은 단락의 溢美之言만 채택), 鹽鐵論 不在於飾貌(FACE-135)",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-16T15:49:49Z",
       "notion_verify": "0 diffs"
     }
   ],
