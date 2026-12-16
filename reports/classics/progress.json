@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-015 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-016 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-015 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-016 할당 72 중 5개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-015 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-016 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-015 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-016 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-015 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-016 할당 72 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -998,6 +998,97 @@
         "quota_per_part": 72
       },
       "finished_at": "2026-12-16T05:49:49Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-016",
+      "started_at": "2026-12-16T10:44:30Z",
+      "status": "done",
+      "date": "2026-12-16",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 6,
+        "EYE": 5,
+        "MOUTH": 7,
+        "QI": 6,
+        "BODY": 3
+      },
+      "added_total": 27,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 6,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 5,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 6,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 3,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2930,
+      "tier12": 27,
+      "tier3": 0,
+      "tier_by_part": {
+        "BODY": [
+          3,
+          0
+        ],
+        "EYE": [
+          5,
+          0
+        ],
+        "FACE": [
+          6,
+          0
+        ],
+        "MOUTH": [
+          7,
+          0
+        ],
+        "QI": [
+          6,
+          0
+        ]
+      },
+      "new_sources": [
+        "CLS-45 孔叢子 (Kanripo KR3a0003 권1–5·7, 四部叢刊本, Tier 2)",
+        "CLS-46 申鑒 (Kanripo KR3a0011 권3–5, 四部叢刊本, Tier 2)",
+        "CLS-47 新語 (Kanripo KR3a0004 권1–2, 四部叢刊本, Tier 2)"
+      ],
+      "search_log": {
+        "FACE": "KR3a0003·KR3a0011·KR3a0004 전권 | 色·容·貌·顔·面",
+        "EYE": "KR3a0003·KR3a0011·KR3a0004 전권 | 目·視·觀·眉睫",
+        "MOUTH": "KR3a0003·KR3a0011·KR3a0004 전권 | 言·辭·語·口",
+        "QI": "KR3a0003·KR3a0011·KR3a0004 전권 | 氣·心·怒·喜·養·息",
+        "BODY": "KR3a0003·KR3a0011·KR3a0004 전권 | 體·坐·立·容止·禮"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 27개 모두 Tier 2 새 원전(孔叢子 9·申鑒 9·新語 9). 揚子法言(KR3a0009)은 저장소 본이 주석이 본문에 섞인 文淵閣本이라 보류. 기존 규칙과 같은 주장으로 제외: 孔叢子 晏子·趙文子 체구(BODY-125·263)·新語 好色非脂粉(CHEEK-166)·孔叢子 明者不可眩以邪色(新語 目不滛炫燿之色과 같은 주장이라 하나만)·口順而心不懌(FACE-138 面從과 비슷). 千金要方 추가 검색은 처방·수명 예언 위주라 쓰지 않음",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-16T10:51:48Z",
       "notion_verify": "0 diffs"
     }
   ],
