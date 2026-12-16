@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-013 할당 72 중 10개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-014 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-013 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-014 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-013 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-014 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-013 할당 72 중 8개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-014 할당 72 중 5개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-013 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-014 할당 72 중 5개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -820,6 +820,95 @@
         "quota_per_part": 72
       },
       "finished_at": "2026-12-15T20:52:46Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-014",
+      "started_at": "2026-12-16T00:44:21Z",
+      "status": "done",
+      "date": "2026-12-16",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 7,
+        "EYE": 4,
+        "MOUTH": 7,
+        "QI": 5,
+        "BODY": 5
+      },
+      "added_total": 28,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 4,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 5,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 5,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2877,
+      "tier12": 28,
+      "tier3": 0,
+      "tier_by_part": {
+        "BODY": [
+          5,
+          0
+        ],
+        "EYE": [
+          4,
+          0
+        ],
+        "FACE": [
+          7,
+          0
+        ],
+        "MOUTH": [
+          7,
+          0
+        ],
+        "QI": [
+          5,
+          0
+        ]
+      },
+      "new_sources": [
+        "새 원전 없음. 기존 CLS-24 荀子(儒效·臣道·宥坐·子道·堯問, 권4·9·20), CLS-32 說苑(臣術·反質, 권2·20) 범위 확대. CLS-30 孔子家語는 기존 등록 권(1·6·7) 안에서 인용"
+      ],
+      "search_log": {
+        "EYE": "KR3a0002 권4–20(大略)·KR3a0007 전권·KR3a0001 전권·KR1d0076 권4·10 | 目·視·觀",
+        "MOUTH": "KR3a0002 권1·4–20(儒效·性惡·大略) | 言·辭·口",
+        "FACE": "KR3a0002 권1–20·KR3a0007 권2·4·5·9·11–13·15·20·KR3a0001 전권 | 色·容貌·顔·目·視",
+        "QI": "KR3a0002 권4–20(臣道·樂論·宥坐·子道) | 氣·怒·憂·恐·懼·安·靜",
+        "BODY": "KR3a0002·KR3a0007·KR3a0001 | 體·坐·立·趨·步·俯·仰·衣冠"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 28개 모두 Tier 1–2(荀子 17·說苑 8·孔子家語 3). 같은 주장·기존 인용으로 제외: 荀子 不觀氣色而言謂之瞽(MOUTH-243 三愆)·顔色充盈(FACE-171·208)·心不使焉則目不見(EAR-226)·哀公 色不伐(無伐德之色)·說苑 李克 視其所舉(EYE-259)·以色事人者華落(盆成子)·賢子之事親(BODY-211). 荀子 KR3a0002 권5–8·10–13·18은 관련 구절이 거의 없음",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-16T00:50:57Z",
       "notion_verify": "0 diffs"
     }
   ],
