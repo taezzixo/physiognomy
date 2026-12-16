@@ -7558,6 +7558,82 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "BODY-272",
+  "part_group": "BODY",
+  "rule_title": "멀어도 소홀하지 않고 가까워도 함부로 하지 않는다 (逺而不踈近而不狎)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-50"
+  ],
+  "classics_summary": "《中說》",
+  "classics_unmapped": [],
+  "feature_condition": "멀어도 소홀하지 않고 가까워도 함부로 하지 않는다 (逺而不踈近而不狎)",
+  "original_quote": "「子謂薛收善接小人逺而不踈近而不狎頽如也」",
+  "edition_location": "《中說》 권6 (四部叢刊本 KR3a0014_006-5b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《中說》",
+  "literal_translation": "문중자가 설수를 두고 말하였다. 소인을 잘 대하니, 멀리해도 소홀히 하지 않고 가까이해도 함부로 대하지 않으며, 몸가짐이 순하고 공손하다(《중설》 권6).",
+  "modern_summary": "대하기 어려운 사람에게도 거리는 두되 무례하지 않게, 가까워도 허물없이 굴지 않게 한다. 공손한 몸가짐이 관계의 거리를 지켜 준다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-273",
+  "part_group": "BODY",
+  "rule_title": "성품은 몸가짐에 드러난다 (性靈者存乎容止)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-51"
+  ],
+  "classics_summary": "《長短經》",
+  "classics_unmapped": [],
+  "feature_condition": "성품은 몸가짐에 드러난다 (性靈者存乎容止)",
+  "original_quote": "「言性靈者存乎容止斯其大體」",
+  "edition_location": "《長短經》 권一 (四庫全書 文淵閣本 KR3j0015_001-25b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《長短經》",
+  "literal_translation": "(상경에 이르기를) 성품과 영성을 말하는 것은 몸가짐과 거동에 있으니, 이것이 그 큰 줄기이다(《장단경》 권1 〈찰상〉).",
+  "modern_summary": "성품은 생김새보다 몸가짐과 행동거지에 드러난다. 앉고 서고 걷는 태도를 다듬는 것이 성품을 다듬는 일이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "BODY-28",
   "part_group": "BODY",
   "rule_title": "장대 같은 손가락, 붉은 손바닥 (勢若排竿)",
@@ -50078,6 +50154,44 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "EYE-289",
+  "part_group": "EYE",
+  "rule_title": "빛나되 깜박이지 않는 맑은 눈 (目燦如也澈而不瞬)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-50"
+  ],
+  "classics_summary": "《中說》",
+  "classics_unmapped": [],
+  "feature_condition": "빛나되 깜박이지 않는 맑은 눈 (目燦如也澈而不瞬)",
+  "original_quote": "「吾視其顙頽如也重而不亢目燦如也澈而不瞬口敦如也闞而不張鳯頸龜背鬚垂至腰參如也與之行俯然而色卑與之言泛然而後應浪驚拖旋而不懼」",
+  "edition_location": "《中說》 권8 (四部叢刊本 KR3a0014_008-6a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《中說》",
+  "literal_translation": "(관문 관리 구장이 문중자를 보고 말하였다) 내가 보니 이마는 순하게 낮아 무게가 있되 치솟지 않고, 눈은 빛나며 맑아 깜박이지 않고, 입은 도타워 벌어지지 않으며, 봉황 같은 목에 거북 같은 등, 수염은 허리까지 드리워 가지런하다. 함께 걸으면 몸을 숙여 낯빛이 겸손하고, 함께 말하면 넉넉히 기다린 뒤에 답하며, 물결이 놀라 배가 휘돌아도 두려워하지 않는다(《중설》 권8).",
+  "modern_summary": "맑고 흔들림 없는 눈빛, 다문 입, 숙인 몸과 겸손한 낯빛, 기다렸다 답하는 말씨가 함께 갖춰질 때 사람됨이 드러난다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(시선)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "EYE-29",
   "part_group": "EYE",
   "rule_title": "눈의 누런빛과 푸른빛 (眼多黄色·眼多青色)",
@@ -50114,6 +50228,44 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-290",
+  "part_group": "EYE",
+  "rule_title": "겉모습과 속마음이 다른 사람들 (外貌而不與中情相應)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-51"
+  ],
+  "classics_summary": "《長短經》",
+  "classics_unmapped": [],
+  "feature_condition": "겉모습과 속마음이 다른 사람들 (外貌而不與中情相應)",
+  "original_quote": "「太公曰士有嚴而不肖者有溫良而為盗者有外貎恭敬中心欺慢者有精精而無情者有威威而無成者有如敢斷而不能斷者有恍恍惚惚而反有忠實者」「此士之外貎而不與中情相應者也」",
+  "edition_location": "《長短經》 권一 (四庫全書 文淵閣本 KR3j0015_001-13a); 《長短經》 권一 (四庫全書 文淵閣本 KR3j0015_001-13a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《長短經》",
+  "literal_translation": "태공이 말하였다. 선비 가운데는 엄숙해 보이나 어질지 못한 이가 있고, 온화하고 착해 보이나 도둑질하는 이가 있으며, 겉으로는 공손하나 속으로는 업신여기는 이가 있고, 똑똑해 보이나 정이 없는 이가 있으며, 위엄 있어 보이나 이루는 것이 없는 이가 있고, 과감히 결단할 듯하나 결단하지 못하는 이가 있으며, 흐리멍덩해 보이나 오히려 충실한 이가 있다. … 이것이 선비의 겉모습이 속마음과 맞지 않는 경우이다(《장단경》 권1 〈지인〉).",
+  "modern_summary": "겉으로 보이는 엄숙함·온화함·공손함만으로 사람을 판단하지 않는다. 말과 행동을 오래 지켜본 뒤에 믿는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(관찰)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
   "verification": "검증중"
  },
  {
@@ -61824,6 +61976,44 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-017",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-308",
+  "part_group": "FACE",
+  "rule_title": "온화함을 겉에, 지극한 마음을 안에 (太和爲之表)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-50"
+  ],
+  "classics_summary": "《中說》",
+  "classics_unmapped": [],
+  "feature_condition": "온화함을 겉에, 지극한 마음을 안에 (太和爲之表)",
+  "original_quote": "「清而無介直而無執曰何以加乎子曰太和爲之表至心爲之内行之以恭守之以道」",
+  "edition_location": "《中說》 권3 (四部叢刊本 KR3a0014_003-7b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《中說》",
+  "literal_translation": "(문중자가 어사로 떠나는 이에게 말하였다) 맑되 모나지 말고, 곧되 고집하지 마라. '무엇을 더하면 됩니까' 하고 묻자 말하였다. 크게 온화함을 겉모습으로 삼고, 지극한 마음을 속으로 삼으며, 공손함으로 행하고 도로써 지켜라(《중설》 권3).",
+  "modern_summary": "맑고 곧되 날 서지 않게 한다. 겉은 온화하게, 속은 지극한 마음으로 채우는 것이 공직자의 얼굴이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(표정)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
   "verification": "검증중"
  },
  {
@@ -89820,6 +90010,120 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "MOUTH-306",
+  "part_group": "MOUTH",
+  "rule_title": "가볍게 칭찬하고 함부로 헐뜯지 않는다 (輕譽苟毀小人哉)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-50"
+  ],
+  "classics_summary": "《中說》",
+  "classics_unmapped": [],
+  "feature_condition": "가볍게 칭찬하고 함부로 헐뜯지 않는다 (輕譽苟毀小人哉)",
+  "original_quote": "「子曰君子可招而不可誘可棄而不可慢輕譽苟毀好憎尚怒小人哉」",
+  "edition_location": "《中說》 권6 (四部叢刊本 KR3a0014_006-5a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《中說》",
+  "literal_translation": "군자는 부를 수는 있어도 꾀어낼 수는 없고, 버릴 수는 있어도 업신여길 수는 없다. 가볍게 칭찬하고 함부로 헐뜯으며, 좋고 싫음을 드러내고 성내기를 숭상하는 이는 소인이다(《중설》 권6).",
+  "modern_summary": "칭찬도 비난도 가볍게 입에 올리지 않는다. 말의 무게를 지키는 사람이 업신여김을 받지 않는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-307",
+  "part_group": "MOUTH",
+  "rule_title": "남의 사람됨을 함부로 평하지 않는다 (未甞臧否人物)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-50"
+  ],
+  "classics_summary": "《中說》",
+  "classics_unmapped": [],
+  "feature_condition": "남의 사람됨을 함부로 평하지 않는다 (未甞臧否人物)",
+  "original_quote": "「阮嗣宗與人談則及玄逺未甞臧否人物何如子曰慎矣」",
+  "edition_location": "《中說》 권1 (四部叢刊本 KR3a0014_001-6b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《中說》",
+  "literal_translation": "(누가 물었다) 완사종(완적)은 사람들과 이야기할 때 그윽하고 먼 이치에만 미치고 남의 사람됨을 좋다 나쁘다 평한 적이 없는데 어떻습니까. 문중자가 말하였다. 신중하구나(《중설》 권1).",
+  "modern_summary": "대화에서 남의 됨됨이를 평가하는 말을 삼간다. 남을 품평하지 않는 입이 신중한 사람의 표지다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-308",
+  "part_group": "MOUTH",
+  "rule_title": "말하지 않는 변론 (不言之辯)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-50"
+  ],
+  "classics_summary": "《中說》",
+  "classics_unmapped": [],
+  "feature_condition": "말하지 않는 변론 (不言之辯)",
+  "original_quote": "「魏徴問君子之辯子曰君子奚辯而有時乎爲辯不得已也其猶兵乎董常聞之曰君子有不言之辯不殺之兵亦時乎」",
+  "edition_location": "《中說》 권8 (四部叢刊本 KR3a0014_008-3b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《中說》",
+  "literal_translation": "위징이 군자의 변론에 대해 묻자 문중자가 말하였다. 군자가 어찌 변론을 하겠는가. 때로 변론하는 것은 어쩔 수 없어서이니, 군대를 쓰는 것과 같다. 동상이 듣고 말하였다. 군자에게는 말하지 않는 변론과 죽이지 않는 군대가 있으니, 이 또한 때에 맞추는 것입니까(《중설》 권8).",
+  "modern_summary": "말다툼은 어쩔 수 없을 때만 한다. 행실로 보여 주는 '말하지 않는 변론'이 가장 설득력 있는 말이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "MOUTH-31",
   "part_group": "MOUTH",
   "rule_title": "넉 사(四)자 입과 붉은 입술, 천창을 향한 입꼬리 (口如四字)",
@@ -109899,6 +110203,82 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-017",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-296",
+  "part_group": "QI",
+  "rule_title": "비방에 성내고 칭찬에 기뻐하면 (聞謗而怒 見譽而喜)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-50"
+  ],
+  "classics_summary": "《中說》",
+  "classics_unmapped": [],
+  "feature_condition": "비방에 성내고 칭찬에 기뻐하면 (聞謗而怒 見譽而喜)",
+  "original_quote": "「文中子曰聞謗而怒者䜛之由也見譽而喜者佞之媒也絶由去媒䜛佞逺矣」",
+  "edition_location": "《中說》 권8 (四部叢刊本 KR3a0014_008-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《中說》",
+  "literal_translation": "문중자가 말하였다. 비방을 듣고 성내는 것은 참소가 생기는 까닭이고, 칭찬을 보고 기뻐하는 것은 아첨이 생기는 매개이다. 까닭을 끊고 매개를 없애면 참소와 아첨이 멀어진다(《중설》 권8).",
+  "modern_summary": "비방에 화내지 않고 칭찬에 들뜨지 않으면 주변에 아첨과 참소가 줄어든다. 감정의 흔들림을 줄이는 것이 사람을 가려 사귀는 길이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-297",
+  "part_group": "QI",
+  "rule_title": "가난해도 기가 꺾이지 않는다 (處貧賤而不懾)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-50"
+  ],
+  "classics_summary": "《中說》",
+  "classics_unmapped": [],
+  "feature_condition": "가난해도 기가 꺾이지 않는다 (處貧賤而不懾)",
+  "original_quote": "「子曰處貧賤而不懾可以冨貴矣僮僕稱其恩可以從政矣交遊稱其信可以立功矣」",
+  "edition_location": "《中說》 권5 (四部叢刊本 KR3a0014_005-4b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《中說》",
+  "literal_translation": "가난하고 천한 처지에 있으면서도 기가 꺾이지 않으면 부귀해질 수 있고, 아랫사람이 그 은혜를 칭송하면 정치를 맡을 수 있으며, 벗들이 그 믿음을 칭송하면 공을 세울 수 있다(《중설》 권5).",
+  "modern_summary": "어려운 처지에서도 기운을 잃지 않는 것이 앞날을 여는 바탕이다. 곁의 사람들이 칭송하는 은혜와 믿음이 운을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-018",
   "verification": "검증중"
  },
  {

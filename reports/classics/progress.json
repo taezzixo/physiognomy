@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-017 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-018 할당 72 중 1개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-017 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-018 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-017 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-018 할당 72 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-017 할당 72 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-018 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-017 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-018 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -1179,6 +1179,96 @@
         "quota_per_part": 72
       },
       "finished_at": "2026-12-16T15:49:49Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-018",
+      "started_at": "2026-12-16T20:44:18Z",
+      "status": "done",
+      "date": "2026-12-16",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 1,
+        "EYE": 2,
+        "MOUTH": 3,
+        "QI": 2,
+        "BODY": 2
+      },
+      "added_total": 10,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 1,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 3,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2972,
+      "tier12": 10,
+      "tier3": 0,
+      "tier_by_part": {
+        "BODY": [
+          2,
+          0
+        ],
+        "EYE": [
+          2,
+          0
+        ],
+        "FACE": [
+          1,
+          0
+        ],
+        "MOUTH": [
+          3,
+          0
+        ],
+        "QI": [
+          2,
+          0
+        ]
+      },
+      "new_sources": [
+        "CLS-50 中說 (Kanripo KR3a0014 四部叢刊本 권1·3·5·6·8, Tier 2)",
+        "CLS-51 長短經 (Kanripo KR3j0015 四庫全書 文淵閣本 권1, Tier 2)"
+      ],
+      "search_log": {
+        "FACE": "KR3a0014 전권·KR3j0015 권1 知人·察相 | 色·容·貌·太和",
+        "EYE": "KR3a0014 전권·KR3j0015 권1 知人·察相 | 目·視·外貌·中情",
+        "MOUTH": "KR3a0014 전권 | 言·辭·辯·譽·毀·臧否",
+        "QI": "KR3a0014 전권 | 氣·怒·喜·懾",
+        "BODY": "KR3a0014 전권·KR3j0015 권1 | 容止·狎·踈"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 10개 모두 Tier 2 새 원전(中說 8·長短經 2). 長短經 〈察相〉은 본문 대부분이 주석·운명 예언이고 〈知人〉은 人物志·大戴禮記·莊子 인용이라 쓸 대목이 적음. 같은 주장으로 제외: 長短經 五岳四瀆(FACE-02·09·25), 色有先見(QI-75), 六賤(천함 낙인), 狙者類智(太公 대목과 같은 단락), 中說 禍莫大於多言(MOUTH-23·110). 지난 실행(RPT-A-017)의 노션 현황 페이지 갱신이 승인 대기 중 중단되어 이번에 함께 반영",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-16T20:47:29Z",
       "notion_verify": "0 diffs"
     }
   ],
