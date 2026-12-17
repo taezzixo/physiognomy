@@ -7938,6 +7938,158 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "BODY-281",
+  "part_group": "BODY",
+  "rule_title": "밤에 목욕할 때도 용모를 바꾸지 않는다 (夜浴不改容)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-58"
+  ],
+  "classics_summary": "《素履子》",
+  "classics_unmapped": [],
+  "feature_condition": "밤에 목욕할 때도 용모를 바꾸지 않는다 (夜浴不改容)",
+  "original_quote": "「是以賢者昏行不變節夜浴不改容唯禮唯敬履之則安失之則危」",
+  "edition_location": "《素履子》 권중 (四庫全書 文淵閣本 KR3a0019_002-5b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《素履子》",
+  "literal_translation": "그러므로 어진 이는 어두운 밤길에도 절개를 바꾸지 않고, 밤에 목욕할 때도 용모를 흐트러뜨리지 않는다. 오직 예와 공경을 밟으면 편안하고, 잃으면 위태롭다(《소리자》 권중 〈이례〉).",
+  "modern_summary": "보는 사람이 없을 때도 몸가짐을 흐트러뜨리지 않는다. 혼자 있을 때의 태도가 남 앞의 태도를 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-021",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-282",
+  "part_group": "BODY",
+  "rule_title": "땅을 보지 않고 걸으면 넘어진다 (走不視地者顚)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-58"
+  ],
+  "classics_summary": "《素履子》",
+  "classics_unmapped": [],
+  "feature_condition": "땅을 보지 않고 걸으면 넘어진다 (走不視地者顚)",
+  "original_quote": "「子房素書曰衣不舉領者倒走不視地者顚士若耽逸遊好財色嗜酒多私則平地生坑坎安處有危亡」",
+  "edition_location": "《素履子》 권하 (四庫全書 文淵閣本 KR3a0019_003-5a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《素履子》",
+  "literal_translation": "장자방의 《소서》에 이르기를, 옷깃을 들지 않고 옷을 입으면 거꾸로 입고, 땅을 보지 않고 달리면 넘어진다 하였다. 선비가 놀이에 빠지고 재물과 여색을 좋아하며 술을 즐기고 사사로움이 많으면, 평평한 땅에서도 구덩이가 생기고 편안한 곳에서도 위태로움이 있다(《소리자》 권하 〈이평〉).",
+  "modern_summary": "걸을 때 발밑을 살피듯, 평탄할 때일수록 생활을 살핀다. 걸음의 신중함과 생활의 절제가 함께 넘어짐을 막는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(보행)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-021",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-283",
+  "part_group": "BODY",
+  "rule_title": "사치도 인색도 아닌 차림 (不飾其服)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-58"
+  ],
+  "classics_summary": "《素履子》",
+  "classics_unmapped": [],
+  "feature_condition": "사치도 인색도 아닌 차림 (不飾其服)",
+  "original_quote": "「不濫其居不飾其服遇凶年不儉遇豐嵗不奢」",
+  "edition_location": "《素履子》 권하 (四庫全書 文淵閣本 KR3a0019_003-3a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《素履子》",
+  "literal_translation": "(덕으로 얻은 부귀는) 거처를 넘치게 꾸미지 않고 옷을 꾸미지 않으며, 흉년을 만나도 지나치게 인색하지 않고 풍년을 만나도 사치하지 않는다(《소리자》 권하 〈이부귀〉).",
+  "modern_summary": "형편이 좋을 때도 차림과 거처를 과하게 꾸미지 않고, 어려울 때도 궁색하게 움츠러들지 않는다. 한결같은 차림이 사람을 믿음직하게 보이게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-021",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-284",
+  "part_group": "BODY",
+  "rule_title": "해진 차림에도 노랫소리는 금석 같다 (纓斷 踵决 聲若金石)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-58"
+  ],
+  "classics_summary": "《素履子》",
+  "classics_unmapped": [],
+  "feature_condition": "해진 차림에도 노랫소리는 금석 같다 (纓斷 踵决 聲若金石)",
+  "original_quote": "「曾子正冠而纓斷納履而踵决整襟而肘見曳屣而歌商頌聲滿天地若出金石」",
+  "edition_location": "《素履子》 권하 (四庫全書 文淵閣本 KR3a0019_003-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《素履子》",
+  "literal_translation": "증자는 관을 바로 쓰면 갓끈이 끊어지고, 신을 신으면 발뒤꿈치가 드러나며, 옷깃을 여미면 팔꿈치가 드러났다. 그래도 신을 끌며 〈상송〉을 노래하니 소리가 천지에 가득하여 마치 쇠와 돌에서 나는 듯하였다(《소리자》 권하 〈이빈천〉).",
+  "modern_summary": "차림이 초라해도 기상과 목소리가 맑으면 사람의 격이 드러난다. 가진 것이 적을 때일수록 자세와 목소리를 바르게 세운다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-021",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "BODY-29",
   "part_group": "BODY",
   "rule_title": "귀인의 걸음은 물처럼 (貴人之行如水)",
@@ -91305,6 +91457,44 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "MOUTH-320",
+  "part_group": "MOUTH",
+  "rule_title": "쓴 말은 약, 단 말은 독 (藥石之苦喉 鴆毒之甘口)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-57"
+  ],
+  "classics_summary": "《帝範》",
+  "classics_unmapped": [],
+  "feature_condition": "쓴 말은 약, 단 말은 독 (藥石之苦喉 鴆毒之甘口)",
+  "original_quote": "「良由逆耳之辭難受順心之說易從彼難受者藥石之苦喉也此易從者鴆毒之甘口也」",
+  "edition_location": "《帝範》 권二 (四庫全書 文淵閣本 KR3a0016_002-14a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《帝範》",
+  "literal_translation": "(사람들이 남의 바른말을 찾지 않는 것은) 귀에 거슬리는 말은 받아들이기 어렵고 마음에 맞는 말은 따르기 쉽기 때문이다. 받아들이기 어려운 말은 목에 쓴 약이고, 따르기 쉬운 말은 입에 단 독이다(《제범》 권2 〈거참〉).",
+  "modern_summary": "듣기 거북한 조언일수록 나를 살리는 약이고, 듣기 좋은 말만 좇으면 서서히 해가 된다. 쓴 말을 해 주는 사람을 곁에 둔다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-021",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "MOUTH-33",
   "part_group": "MOUTH",
   "rule_title": "활처럼 굽은 입 (形如角弓)",
@@ -111804,6 +111994,82 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "QI-308",
+  "part_group": "QI",
+  "rule_title": "검소함으로 성품을, 고요함으로 몸을 기른다 (儉以養性 静以修身)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-57"
+  ],
+  "classics_summary": "《帝範》",
+  "classics_unmapped": [],
+  "feature_condition": "검소함으로 성품을, 고요함으로 몸을 기른다 (儉以養性 静以修身)",
+  "original_quote": "「夫君者儉以養性静以修身儉則人不勞靜則下不擾」",
+  "edition_location": "《帝範》 권三 (四庫全書 文淵閣本 KR3a0016_003-1b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《帝範》",
+  "literal_translation": "임금은 검소함으로 성품을 기르고 고요함으로 몸을 닦는다. 검소하면 사람들이 수고롭지 않고, 고요하면 아랫사람이 어지럽지 않다(《제범》 권3 〈계영〉).",
+  "modern_summary": "씀씀이를 줄이고 마음을 고요히 하면 나도 편하고 주변도 편해진다. 검소함과 고요함이 기운을 안정시키는 바탕이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-021",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-309",
+  "part_group": "QI",
+  "rule_title": "높아도 교만하지 않고, 덕이 두터워도 뽐내지 않는다 (不以身尊而驕人)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-57"
+  ],
+  "classics_summary": "《帝範》",
+  "classics_unmapped": [],
+  "feature_condition": "높아도 교만하지 않고, 덕이 두터워도 뽐내지 않는다 (不以身尊而驕人)",
+  "original_quote": "「富貴廣大守之以約睿智聰明守之以愚不以身尊而驕人不以徳厚而矜物」",
+  "edition_location": "《帝範》 권三 (四庫全書 文淵閣本 KR3a0016_003-5a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《帝範》",
+  "literal_translation": "부귀가 크고 넓어도 검약으로 지키고, 지혜가 밝아도 어리숙함으로 지킨다. 몸이 높다고 남에게 교만하지 않고, 덕이 두텁다고 남에게 뽐내지 않는다(《제범》 권3 〈숭검〉).",
+  "modern_summary": "잘될수록 씀씀이를 줄이고, 똑똑할수록 드러내지 않는다. 높은 자리와 두터운 덕을 남 앞에서 내세우지 않는 것이 그것을 지키는 길이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-021",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "QI-31",
   "part_group": "QI",
   "rule_title": "바른 흰빛 (白色·温潤如玉)",
@@ -111841,6 +112107,44 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-310",
+  "part_group": "QI",
+  "rule_title": "교만은 뜻에서, 욕심은 마음에서 생긴다 (驕出於志 慾生於心)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-57"
+  ],
+  "classics_summary": "《帝範》",
+  "classics_unmapped": [],
+  "feature_condition": "교만은 뜻에서, 욕심은 마음에서 생긴다 (驕出於志 慾生於心)",
+  "original_quote": "「以是知驕出於志不節則志傾慾生於心不遏則身䘮」",
+  "edition_location": "《帝範》 권三 (四庫全書 文淵閣本 KR3a0016_003-7a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《帝範》",
+  "literal_translation": "이로써 알 수 있다. 교만은 뜻에서 나오니 절제하지 않으면 뜻이 기울고, 욕심은 마음에서 생기니 막지 않으면 몸을 잃는다(《제범》 권3).",
+  "modern_summary": "교만과 욕심은 처음에는 마음속 작은 움직임으로 시작한다. 싹이 보일 때 절제하는 습관이 몸과 운을 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-021",
   "verification": "검증중"
  },
  {
