@@ -7748,6 +7748,120 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "BODY-277",
+  "part_group": "BODY",
+  "rule_title": "마음과 몸이 따로 놀면 (心與體離)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-55"
+  ],
+  "classics_summary": "《傅子》",
+  "classics_unmapped": [],
+  "feature_condition": "마음과 몸이 따로 놀면 (心與體離)",
+  "original_quote": "「若乃身坐廊廟之内意馳雲夢之野情繫曲房之娱臨朝宰事心與體離情與志乖形神且不相保孰左右之正乎忠正仁理存乎心則萬品不失其倫矣禮度儀法存乎體則逺邇内外咸知所則象矣」",
+  "edition_location": "《傅子》 전권 (四庫全書 文淵閣本 KR3a0013_001-1b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《傅子》",
+  "literal_translation": "몸은 조정에 앉아 있으면서 뜻은 운몽의 들판을 내달리고, 마음은 깊은 방의 즐거움에 매인 채 조회에 나와 일을 맡으면, 마음과 몸이 떨어지고 정과 뜻이 어긋나 형체와 정신조차 서로 지키지 못하니 누가 그 바름을 도우랴. 충성·바름·어짊·이치가 마음에 있으면 만물이 제 질서를 잃지 않고, 예법과 몸가짐의 법도가 몸에 있으면 멀고 가까운 이, 안과 밖이 모두 본받을 바를 안다(《부자》 〈정심〉).",
+  "modern_summary": "몸은 자리에 있는데 마음이 딴 데 가 있으면 자세와 표정이 흐트러진다. 지금 있는 자리에 마음을 두고, 바른 몸가짐을 몸에 익히면 주변이 저절로 본받는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-278",
+  "part_group": "BODY",
+  "rule_title": "마음엔 사랑, 몸엔 공손, 입엔 순함 (動於身者無以竭恭)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-54"
+  ],
+  "classics_summary": "《墨子》",
+  "classics_unmapped": [],
+  "feature_condition": "마음엔 사랑, 몸엔 공손, 입엔 순함 (動於身者無以竭恭)",
+  "original_quote": "「蔵于心者無以竭愛動於身者無以竭恭出於口者無以竭馴暢之四支接之肌膚華髮隳巔而猶弗舎者其唯聖人乎」",
+  "edition_location": "《墨子》 권一 (四庫全書 文淵閣本 KR3j0002_001-3b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《墨子》",
+  "literal_translation": "마음에 간직한 것은 사랑을 다함이 없고, 몸에 드러나는 것은 공손함을 다함이 없으며, 입에서 나오는 것은 순함을 다함이 없다. 이것이 팔다리에 퍼지고 살갗에 닿아 머리가 희고 정수리가 벗어지도록 놓지 않는 이는 오직 성인뿐이다(《묵자》 권1 〈수신〉).",
+  "modern_summary": "마음의 사랑, 몸의 공손함, 말의 부드러움을 평생 놓지 않는다. 이 셋이 몸에 배면 늙어서도 품위 있는 몸가짐이 남는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-279",
+  "part_group": "BODY",
+  "rule_title": "행실은 옷차림에 있지 않다 (行不在服)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-54"
+  ],
+  "classics_summary": "《墨子》",
+  "classics_unmapped": [],
+  "feature_condition": "행실은 옷차림에 있지 않다 (行不在服)",
+  "original_quote": "「子墨子曰行不在服公孟子曰何以知其然也子墨子曰昔者齊桓公髙冠博帶金劒木盾以治其國其國治昔者晉文公大布之衣䍧羊之裘韋以帶劒以治其國其國治昔者楚荘王鮮冠組纓絳衣博袍以治其國其國治昔者越王句踐剪髪文身以治其國其國治此四君者其服不同其行猶一也」",
+  "edition_location": "《墨子》 권十二 (四庫全書 文淵閣本 KR3j0002_012-7b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《墨子》",
+  "literal_translation": "묵자가 말하였다. 행실은 옷에 있지 않다. 공맹자가 어떻게 아느냐고 묻자 말하였다. 옛날 제 환공은 높은 관에 넓은 띠, 금 칼에 나무 방패 차림으로 나라를 다스려 잘 다스렸고, 진 문공은 거친 베옷에 암양 갖옷, 가죽 띠에 칼을 차고 다스려 잘 다스렸으며, 초 장왕은 고운 관에 끈을 매고 붉은 옷에 넓은 도포 차림으로, 월왕 구천은 머리를 자르고 몸에 문신한 차림으로 다스려 모두 잘 다스렸다. 이 네 임금은 옷은 달랐으나 행실은 하나였다(《묵자》 권12 〈공맹〉).",
+  "modern_summary": "옷차림은 저마다 달라도 된다. 차림을 갖추는 것보다 차림과 상관없이 한결같은 행실이 사람을 드러낸다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "BODY-28",
   "part_group": "BODY",
   "rule_title": "장대 같은 손가락, 붉은 손바닥 (勢若排竿)",
@@ -7783,6 +7897,44 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-280",
+  "part_group": "BODY",
+  "rule_title": "윗사람의 취향이 아랫사람의 모습을 바꾼다 (楚荘愛細腰 一國皆有飢色)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-56"
+  ],
+  "classics_summary": "《尹文子》",
+  "classics_unmapped": [],
+  "feature_condition": "윗사람의 취향이 아랫사람의 모습을 바꾼다 (楚荘愛細腰 一國皆有飢色)",
+  "original_quote": "「昔齊桓好衣紫闔境不鬻異采楚荘愛細腰一國皆有飢色上之所以率下乃治亂之所由也」「昔晉國苦奢文公以儉矯之乃衣不重帛食不兼肉無㡬時人皆大布之衣脱粟之飯」",
+  "edition_location": "《尹文子》 전권 (四庫全書 文淵閣本 KR3j0004_001-7a); 《尹文子》 전권 (四庫全書 文淵閣本 KR3j0004_001-7b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《尹文子》",
+  "literal_translation": "옛날 제 환공이 자줏빛 옷을 좋아하자 온 나라에 다른 빛깔의 천을 팔지 않게 되었고, 초 장왕이 가는 허리를 사랑하자 온 나라 사람에게 굶주린 낯빛이 돌았다. 윗사람이 아랫사람을 이끄는 바가 다스림과 어지러움이 말미암는 곳이다. … 옛날 진나라가 사치로 괴로워하자 문공이 검소함으로 바로잡아 옷은 비단을 겹쳐 입지 않고 밥상에는 고기를 두 가지 올리지 않으니, 얼마 지나지 않아 사람들이 모두 거친 베옷에 겉곡식 밥을 먹게 되었다(《윤문자》).",
+  "modern_summary": "유행하는 체형과 차림을 무리하게 좇으면 몸과 낯빛이 상한다. 남의 취향보다 건강한 몸과 검소한 차림을 기준으로 삼는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(용모)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
   "verification": "검증중"
  },
  {
@@ -50611,6 +50763,44 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "EYE-297",
+  "part_group": "EYE",
+  "rule_title": "아첨하는 이는 눈썹 사이에서 뜻을 읽는다 (得之於眉睫之間)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-56"
+  ],
+  "classics_summary": "《尹文子》",
+  "classics_unmapped": [],
+  "feature_condition": "아첨하는 이는 눈썹 사이에서 뜻을 읽는다 (得之於眉睫之間)",
+  "original_quote": "「夫佞辯者雖不能熒惑鬼神熒惑人明矣探人之心度人之欲順人之嗜好而不敢逆納人於邪惡而求其利人喜聞己之美也善能揚之惡聞己之過也善能飾之得之於眉睫之間承之於言行之先」",
+  "edition_location": "《尹文子》 전권 (四庫全書 文淵閣本 KR3j0004_001-13b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《尹文子》",
+  "literal_translation": "말재주로 아첨하는 이는 귀신은 홀리지 못해도 사람은 분명히 홀린다. 남의 마음을 엿보고 욕심을 헤아려 그 좋아하는 바를 따르며 거스르지 않고, 사람을 그릇된 데로 이끌어 제 이익을 구한다. 사람이 제 장점 듣기를 좋아하면 잘 추어올리고, 제 허물 듣기를 싫어하면 잘 꾸며 감춘다. 눈썹과 속눈썹 사이에서 뜻을 알아채고, 말과 행동이 나오기 전에 받들어 맞춘다(《윤문자》).",
+  "modern_summary": "내 얼굴에 드러난 기호를 읽고 먼저 맞춰 주는 사람을 경계한다. 듣기 좋은 말만 반기지 말고, 허물을 말해 주는 사람을 곁에 둔다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(관찰)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "EYE-30",
   "part_group": "EYE",
   "rule_title": "늘 아래로 처진 시선 (眼目低垂)",
@@ -90962,6 +91152,120 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "MOUTH-317",
+  "part_group": "MOUTH",
+  "rule_title": "말은 꾸미기 쉽고 덕은 이루기 어렵다 (言者易撰而易悦)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-55"
+  ],
+  "classics_summary": "《傅子》",
+  "classics_unmapped": [],
+  "feature_condition": "말은 꾸미기 쉽고 덕은 이루기 어렵다 (言者易撰而易悦)",
+  "original_quote": "「上好徳則下修行上好言則下飾辯大偽起焉此必然之徴也徳者難成而難見者也言者易撰而易悦者也」",
+  "edition_location": "《傅子》 전권 (四庫全書 文淵閣本 KR3a0013_001-18b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《傅子》",
+  "literal_translation": "윗사람이 덕을 좋아하면 아랫사람이 행실을 닦고, 윗사람이 말을 좋아하면 아랫사람이 말을 꾸며 큰 거짓이 일어나니 이는 반드시 그렇게 되는 징험이다. 덕은 이루기 어렵고 드러나기도 어려우며, 말은 짓기 쉽고 남을 기쁘게 하기도 쉽다(《부자》 〈계언〉).",
+  "modern_summary": "번지르르한 말에 끌리면 주변이 말만 꾸미게 된다. 말솜씨보다 행실을 보고 사람을 대하고, 나 역시 말보다 행실로 신뢰를 쌓는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-318",
+  "part_group": "MOUTH",
+  "rule_title": "헐뜯는 말은 듣지도 내지도 않는다 (譖慝之言無入之耳)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-54"
+  ],
+  "classics_summary": "《墨子》",
+  "classics_unmapped": [],
+  "feature_condition": "헐뜯는 말은 듣지도 내지도 않는다 (譖慝之言無入之耳)",
+  "original_quote": "「譖慝之言無入之耳批扞之聲無出之口殺傷人之孩無存之心」",
+  "edition_location": "《墨子》 권一 (四庫全書 文淵閣本 KR3j0002_001-3b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《墨子》",
+  "literal_translation": "헐뜯고 간사한 말은 귀에 들이지 않고, 남을 치고 막는 소리는 입 밖에 내지 않으며, 남을 해치려는 싹은 마음에 두지 않는다. 그러면 남을 들추고 헐뜯는 사람이 있어도 기댈 데가 없다(《묵자》 권1 〈수신〉).",
+  "modern_summary": "험담은 듣지도 옮기지도 않는다. 귀와 입과 마음에서 헐뜯는 말을 막으면 험담하는 사람이 내 곁에 머물 자리가 없다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-319",
+  "part_group": "MOUTH",
+  "rule_title": "행실로 옮기지 못할 말은 되풀이하지 않는다 (是蕩口也)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-54"
+  ],
+  "classics_summary": "《墨子》",
+  "classics_unmapped": [],
+  "feature_condition": "행실로 옮기지 못할 말은 되풀이하지 않는다 (是蕩口也)",
+  "original_quote": "「言足以遷行者常之不足以遷行者勿常以遷行而常之是蕩口也」",
+  "edition_location": "《墨子》 권十二 (四庫全書 文淵閣本 KR3j0002_012-2b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《墨子》",
+  "literal_translation": "말이 행실을 바꿀 만하면 늘 입에 올리고, 행실을 바꾸지 못할 말이면 늘 입에 올리지 마라. 행실을 바꾸지 못하는데도 늘 말하는 것은 입만 놀리는 것이다(《묵자》 권12 〈귀의〉).",
+  "modern_summary": "실천으로 이어지는 말만 거듭한다. 행동이 따르지 않는 다짐과 훈계를 되풀이하면 말의 무게만 가벼워진다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "MOUTH-32",
   "part_group": "MOUTH",
   "rule_title": "주먹이 들어갈 만큼 넓은 입, 긴 혀 (口濶藏拳舌又長)",
@@ -111345,6 +111649,158 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-019",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-304",
+  "part_group": "QI",
+  "rule_title": "덕은 위와, 욕심은 아래와 견준다 (徳比于上 欲比于下)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-55"
+  ],
+  "classics_summary": "《傅子》",
+  "classics_unmapped": [],
+  "feature_condition": "덕은 위와, 욕심은 아래와 견준다 (徳比于上 欲比于下)",
+  "original_quote": "「徳比于上欲比于下徳比于上故知恥欲比于下故知足」「君子内省其身怒不亂徳善不亂義也」",
+  "edition_location": "《傅子》 전권 (四庫全書 文淵閣本 KR3a0013_001-3b); 《傅子》 전권 (四庫全書 文淵閣本 KR3a0013_001-3b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《傅子》",
+  "literal_translation": "덕은 위를 보고 견주고, 욕심은 아래를 보고 견준다. 덕을 위와 견주므로 부끄러움을 알고, 욕심을 아래와 견주므로 만족을 안다. … 군자는 안으로 제 몸을 살펴 노여움이 덕을 어지럽히지 않고 선함이 의로움을 어지럽히지 않게 한다(《부자》 〈인론〉).",
+  "modern_summary": "덕은 나보다 나은 이와, 가진 것은 나보다 덜 가진 이와 견주면 부끄러움과 만족을 함께 안다. 스스로 돌아보아 화가 덕을 흐리지 않게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-305",
+  "part_group": "QI",
+  "rule_title": "물드는 데 따라 빛깔이 바뀐다 (染不可不慎)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-54"
+  ],
+  "classics_summary": "《墨子》",
+  "classics_unmapped": [],
+  "feature_condition": "물드는 데 따라 빛깔이 바뀐다 (染不可不慎)",
+  "original_quote": "「子墨子言見染絲者而歎曰染於蒼則蒼染於黄則黄所入者變其色亦變五入而已為五色矣故染不可不慎也」「非獨國有染也士亦有染其友皆好仁義淳謹畏令則家日益身日安名日榮處官得其理矣」",
+  "edition_location": "《墨子》 권一 (四庫全書 文淵閣本 KR3j0002_001-4b); 《墨子》 권一 (四庫全書 文淵閣本 KR3j0002_001-5b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《墨子》",
+  "literal_translation": "묵자가 실 물들이는 것을 보고 탄식하였다. 쪽빛에 물들이면 쪽빛이 되고 누런 물에 물들이면 누렇게 되니, 들어가는 것이 바뀌면 빛깔도 바뀐다. 다섯 번 넣으면 다섯 빛깔이 되니 물들이는 일은 삼가지 않을 수 없다. … 나라만 물드는 것이 아니라 선비도 물든다. 그 벗이 모두 인의를 좋아하고 순박하고 삼가며 법을 두려워하면 집은 날로 넉넉해지고 몸은 날로 편안하며 이름은 날로 빛나고, 벼슬살이도 제 도리를 얻는다(《묵자》 권1 〈소염〉).",
+  "modern_summary": "곁에 두는 사람에 따라 내 기운과 인상이 물든다. 어진 벗을 가까이하는 것이 집안과 몸과 이름을 함께 펴는 길이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-306",
+  "part_group": "QI",
+  "rule_title": "여섯 가지 치우침을 버린다 (必去六辟)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-54"
+  ],
+  "classics_summary": "《墨子》",
+  "classics_unmapped": [],
+  "feature_condition": "여섯 가지 치우침을 버린다 (必去六辟)",
+  "original_quote": "「必去六辟嘿則思言則誨動則事使者三代御必為聖人必去喜去怒去樂去悲去愛而用仁義手足口鼻耳從事於義必為聖人」",
+  "edition_location": "《墨子》 권十二 (四庫全書 文淵閣本 KR3j0002_012-2b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《墨子》",
+  "literal_translation": "묵자가 말하였다. 반드시 여섯 가지 치우침을 버려야 한다. 잠잠할 때는 생각하고, 말할 때는 가르치며, 움직일 때는 일을 하라. 이 셋을 번갈아 쓰면 반드시 성인이 된다. 기쁨을 버리고 노여움을 버리고 즐거움을 버리고 슬픔을 버리고 애착을 버리고 인의를 써서, 손발과 입·코·귀가 의로움을 좇게 하면 반드시 성인이 된다(《묵자》 권12 〈귀의〉).",
+  "modern_summary": "감정에 휩쓸리지 않도록 잠잠할 때는 생각하고 말할 때는 이로운 말을 하며 움직일 때는 일에 몰두한다. 감정의 치우침을 덜어 내면 몸가짐 전체가 바로 선다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-307",
+  "part_group": "QI",
+  "rule_title": "교묘한 속임은 서툰 정성만 못하다 (巧詐不如拙誠)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-55"
+  ],
+  "classics_summary": "《傅子》",
+  "classics_unmapped": [],
+  "feature_condition": "교묘한 속임은 서툰 정성만 못하다 (巧詐不如拙誠)",
+  "original_quote": "「有惡劉曄于魏明帝謂曄不盡忠善伺上意所趣而合之帝如言以驗之果得情從此疎焉」「諺曰巧詐不如拙誠信矣」",
+  "edition_location": "《傅子》 전권 (四庫全書 文淵閣本 KR3a0013_001-27b); 《傅子》 전권 (四庫全書 文淵閣本 KR3a0013_001-27b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《傅子》",
+  "literal_translation": "어떤 이가 위 명제에게 유엽을 헐뜯어, 유엽은 충성을 다하지 않고 임금의 뜻이 쏠리는 곳을 잘 엿보아 거기에 맞춘다고 하였다. 명제가 그 말대로 시험해 보니 과연 그러하였고, 이때부터 그를 멀리하였다. … 속담에 교묘한 속임은 서툰 정성만 못하다 하였으니 참으로 그렇다(《부자》).",
+  "modern_summary": "윗사람의 기색만 살펴 비위를 맞추는 처세는 결국 드러나 신뢰를 잃는다. 서툴더라도 진심으로 대하는 것이 오래 가는 운이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-020",
   "verification": "검증중"
  },
  {
