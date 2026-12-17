@@ -63083,6 +63083,160 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "FACE-314",
+  "part_group": "FACE",
+  "rule_title": "성냄을 낯빛에 드러내지 않는다 (忿怒不形於顔色)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-19"
+  ],
+  "classics_summary": "《太平御覽》",
+  "classics_unmapped": [],
+  "feature_condition": "성냄을 낯빛에 드러내지 않는다 (忿怒不形於顔色)",
+  "original_quote": "「馬忠爲人寛濟有度量伹談啁大笑忿怒不形於顔色」",
+  "edition_location": "《太平御覽》 권391 (四部叢刊本 KR3k0012_391-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太平御覽》",
+  "literal_translation": "마충은 사람됨이 너그럽고 도량이 있었다. 농담하며 크게 웃기도 했지만, 분노는 낯빛에 드러내지 않았다(《태평어람》 권391 인사부 소, 《촉지》 인용).",
+  "modern_summary": "웃음은 편하게 드러내되 화는 얼굴에 바로 싣지 않는다. 성냄을 낯빛으로 옮기지 않는 절제가 너그러운 인상과 도량을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(표정)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-023",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-315",
+  "part_group": "FACE",
+  "rule_title": "위급할수록 얼굴은 더 너그럽게 (寛容愈表於貌)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-21"
+  ],
+  "classics_summary": "《世說新語》",
+  "classics_unmapped": [],
+  "feature_condition": "위급할수록 얼굴은 더 너그럽게 (寛容愈表於貌)",
+  "original_quote": "「王甚遽問謝曰當作何計謝神意不變謂文度曰晉阼存亡在此一行相與俱前王之恐狀轉見於色謝之寛容愈表於貌」",
+  "edition_location": "《世說新語》 권2 (四部叢刊本 KR3l0002_002-32b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《世說新語》",
+  "literal_translation": "왕탄지가 몹시 다급하여 사안에게 '어떻게 해야 합니까' 하고 묻자, 사안은 정신과 뜻이 변하지 않은 채 문도(왕탄지)에게 '진나라의 존망이 이번 걸음에 달렸다'고 하고 함께 나아갔다. 왕탄지의 두려운 모습은 점점 낯빛에 드러났고, 사안의 너그러운 모습은 더욱 용모에 드러났다(《세설신어》 권2 〈아량〉).",
+  "modern_summary": "위태로운 순간에 두려움이 얼굴에 번지기 쉽지만, 마음을 다잡으면 오히려 여유 있는 얼굴을 보일 수 있다. 다급할수록 숨을 고르고 표정을 느긋하게 하면 주변도 안정된다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-023",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-316",
+  "part_group": "FACE",
+  "rule_title": "고운 얼굴이 고운 그림자를 만든다 (容色姝麗則影必美)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-35"
+  ],
+  "classics_summary": "《顏氏家訓》",
+  "classics_unmapped": [],
+  "feature_condition": "고운 얼굴이 고운 그림자를 만든다 (容色姝麗則影必美)",
+  "original_quote": "「名之與實猶形之與影也德藝周厚則名必善焉容色姝麗則影必美焉今不脩身而求令名於世者猶貌甚惡而責妍影於鏡也」",
+  "edition_location": "《顏氏家訓》 권0 (四部叢刊本 KR3j0014_000-44a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《顏氏家訓》",
+  "literal_translation": "이름과 실제의 관계는 형체와 그림자의 관계와 같다. 덕과 재주가 두루 두터우면 이름도 반드시 좋고, 얼굴빛이 고우면 그림자도 반드시 곱다. 지금 몸을 닦지 않고 세상에 좋은 이름을 구하는 것은, 생김이 몹시 흉한데 거울에 고운 그림자를 바라는 것과 같다(《안씨가훈》 〈명실〉).",
+  "modern_summary": "평판은 실제 모습의 그림자다. 남에게 좋게 보이려 애쓰기보다 자기 몸과 덕을 먼저 닦으면 인상과 평판이 따라온다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-023",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "FACE-317",
+  "part_group": "FACE",
+  "rule_title": "자리에 맞는 낯빛을 쓴다 (温色怡聲 攘袂瞋目)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-33"
+  ],
+  "classics_summary": "《劉子》",
+  "classics_unmapped": [],
+  "feature_condition": "자리에 맞는 낯빛을 쓴다 (温色怡聲 攘袂瞋目)",
+  "original_quote": "「卞莊子之昇殷庭也鳴佩趨蹌温色怡聲及其搏虎必攘袂鼓肘瞋目震嘑非不知温顔下氣之美然而不能及者方格猛獸不如攘袂之冝也」",
+  "edition_location": "《劉子》 권五 (四庫全書 文淵閣本 KR3j0013_005-10a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《劉子》",
+  "literal_translation": "변장자가 은나라 조정에 오를 때는 패옥을 울리며 종종걸음하고 낯빛을 온화하게, 목소리를 부드럽게 했다. 그러나 호랑이와 싸울 때는 반드시 소매를 걷고 팔꿈치를 치켜들며 눈을 부릅뜨고 크게 소리쳤다. 온화한 얼굴과 낮춘 기운이 아름다운 줄 몰라서가 아니라, 맹수를 상대할 때는 소매를 걷는 것이 알맞기 때문이다(《유자》 권5).",
+  "modern_summary": "늘 같은 표정이 좋은 것이 아니라, 예를 갖출 자리에서는 온화하게, 단호해야 할 때는 굳세게 낯빛을 쓴다. 상황에 맞게 표정을 고르는 것이 몸가짐의 지혜다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(표정)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-023",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "FACE-32",
   "part_group": "FACE",
   "rule_title": "금형 (金形者小而堅)",
@@ -91723,6 +91877,161 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-022",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-322",
+  "part_group": "MOUTH",
+  "rule_title": "묻지 않아도 꼭 해야 할 말은 한다 (雖不扣必鳴)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-54"
+  ],
+  "classics_summary": "《墨子》",
+  "classics_unmapped": [],
+  "feature_condition": "묻지 않아도 꼭 해야 할 말은 한다 (雖不扣必鳴)",
+  "original_quote": "「君子共己以待問焉則言不問焉則止譬若鍾然扣則鳴不扣則不鳴子墨子曰是言有三物焉子乃今知其一身也又未知其所謂也若大人行淫暴於國家進而諫則謂之不遜因左右而獻諌則謂之言議此君子之所疑惑也若大人為政将因於國家之難譬若機之将發也然君子之必以諌然而大人之利若此者雖不扣必鳴者也」",
+  "edition_location": "《墨子》 권十二 (四庫全書 文淵閣本 KR3j0002_012-6a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《墨子》",
+  "literal_translation": "공맹자가 '군자는 몸을 공손히 하고 물음을 기다려, 물으면 말하고 묻지 않으면 그친다. 종과 같아서 치면 울리고 치지 않으면 울리지 않는다'고 하자, 묵자가 말했다. '그 말에는 세 가지가 있는데 그대는 겨우 하나만 알고 그 뜻도 모른다. 윗사람이 나라에서 방자하게 굴 때 나아가 간하면 불손하다 하고, 측근을 통해 간하면 말을 만든다 하니, 이것이 군자가 망설이는 바이다. 그러나 윗사람이 정치를 하다가 나라의 환난이 쇠뇌가 막 당겨지듯 닥치면 군자는 반드시 간해야 하니, 윗사람에게 이로운 이런 일은 치지 않아도 반드시 울려야 한다'(《묵자》 권12 〈공맹〉).",
+  "modern_summary": "평소에는 묻기 전에 나서지 않는 것이 겸손이지만, 큰 위험이 닥쳤을 때는 묻지 않아도 꼭 필요한 말을 해야 한다. 침묵과 발언의 때를 가리는 것이 말의 덕이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-023",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-323",
+  "part_group": "MOUTH",
+  "rule_title": "마음이 고요하면 말이 적다 (神静則辭寡)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-04"
+  ],
+  "classics_summary": "《月波洞中記》",
+  "classics_unmapped": [],
+  "feature_condition": "마음이 고요하면 말이 적다 (神静則辭寡)",
+  "original_quote": "「言者心之聲也靈氣漏露發而成響神静則辭寡神躁則辭多是以既察之于目又驗之于口」",
+  "edition_location": "《月波洞中記》 권상 (四庫全書 文淵閣本 KR3g0043_001-6b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《月波洞中記》",
+  "literal_translation": "말은 마음의 소리이다. 신령한 기운이 새어 나와 소리를 이룬다. 정신이 고요하면 말이 적고, 정신이 조급하면 말이 많다. 그러므로 먼저 눈으로 살핀 뒤 다시 입으로 확인한다(《월파동중기》 권상).",
+  "modern_summary": "말수는 마음 상태를 드러낸다. 말이 많아질 때는 마음이 들떠 있다는 신호로 보고, 먼저 마음을 가라앉히면 말도 저절로 간결해진다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(관찰)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-023",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-324",
+  "part_group": "MOUTH",
+  "rule_title": "기쁠 때일수록 말을 아낀다 (不可乘喜而多言)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "기쁠 때일수록 말을 아낀다 (不可乘喜而多言)",
+  "original_quote": "「纔言語便思簡黙不可乘喜而多言不可乘快而多事須有包含則有餘味發露太盡恐亦難繼故慎言語養徳之大節」",
+  "edition_location": "《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-8a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "말을 하다가도 곧 간결하고 과묵할 것을 생각하라. 기쁨에 들떠 말을 많이 하지 말고, 신이 난다고 일을 많이 벌이지 말라. 머금은 것이 있어야 여운이 있으니, 다 드러내 버리면 이어 가기 어렵다. 그러므로 말을 삼가는 것은 덕을 기르는 큰 절도이다(《준생팔전》 권1).",
+  "modern_summary": "기분이 좋을 때 말이 가장 헤퍼지기 쉽다. 할 말의 일부를 남겨 두는 습관이 말에 무게와 여운을 준다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-023",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-325",
+  "part_group": "MOUTH",
+  "rule_title": "걸으면서 말하지 않는다 (行不得語)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-31"
+  ],
+  "classics_summary": "《備急千金要方》",
+  "classics_unmapped": [],
+  "feature_condition": "걸으면서 말하지 않는다 (行不得語)",
+  "original_quote": "「行不得語若欲語須住脚乃語行語則令人失氣」",
+  "edition_location": "《備急千金要方》 권八十一 (四庫全書 文淵閣本 KR3e0013_081-13a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《備急千金要方》",
+  "literal_translation": "걸어가면서 말하지 말라. 말하고 싶으면 걸음을 멈추고 말하라. 걸으며 말하면 사람의 기운을 잃게 한다(《비급천금요방》 권81).",
+  "modern_summary": "걸으면서 말하면 숨과 기운이 흩어진다. 할 말이 있으면 잠시 멈춰 서서 말하는 습관이 기운을 아끼고 말도 차분하게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-01",
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-023",
   "verification": "검증중"
  },
  {
