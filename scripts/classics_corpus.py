@@ -57,6 +57,8 @@ BOOKS = {
     "KR3j0008": ("鬼谷子", "CLS-49"),
     "KR3a0014": ("中說", "CLS-50"),
     "KR3j0015": ("長短經", "CLS-51"),
+    "KR5c0124": ("列子", "CLS-52"),
+    "KR3j0012": ("金樓子", "CLS-53"),
 }
 EDITION = {"WYG": "四庫全書 文淵閣本", "SBCK": "四部叢刊本", "SKQS": "四庫全書"}
 # 殆知閣 입력본(간체, 쪽 번호 없음): 파일명 → (책 제목, 원전 ID)
@@ -96,6 +98,10 @@ def simp(s: str) -> str:
     return _t2s()(norm(s).translate(VARIANTS)).translate(VARIANTS)
 
 
+# tls본 중 권 번호가 0부터 매겨진 책: 파일 번호를 권으로 쓴다
+FILE_NO_JUAN = {"KR5c0124"}
+
+
 @lru_cache(maxsize=None)
 def load(book: str) -> list[dict]:
     """권별로 [{juan, file, text(본문+주석), chars:[(문자, 쪽, 주석여부)]}]"""
@@ -131,7 +137,7 @@ def load(book: str) -> list[dict]:
                 if PUNCT.match(ch):
                     continue
                 chars.append((ch, page, in_note > 0))
-        if len(set(juans)) > 1 and all(j.isdigit() for j in juans):
+        if (len(set(juans)) > 1 and all(j.isdigit() for j in juans)) or book in FILE_NO_JUAN:
             # 머리말에 권 번호가 여럿(예: 論語 CHANT본)이면 파일 번호를 권으로 쓴다
             juan = str(int(f.stem.rsplit("_", 1)[1]))
         out.append({"file": f.name, "juan": juan, "base": base, "chars": chars,

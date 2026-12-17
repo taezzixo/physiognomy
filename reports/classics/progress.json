@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-018 할당 72 중 1개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-019 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-018 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-019 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-018 할당 72 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-019 할당 72 중 8개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-018 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-019 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-018 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-019 할당 72 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -1269,6 +1269,96 @@
         "quota_per_part": 72
       },
       "finished_at": "2026-12-16T20:47:29Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-019",
+      "started_at": "2026-12-17T00:44:29Z",
+      "status": "done",
+      "date": "2026-12-17",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 4,
+        "EYE": 6,
+        "MOUTH": 8,
+        "QI": 6,
+        "BODY": 3
+      },
+      "added_total": 27,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 4,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 6,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 8,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 6,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 3,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 2999,
+      "tier12": 27,
+      "tier3": 0,
+      "tier_by_part": {
+        "BODY": [
+          3,
+          0
+        ],
+        "EYE": [
+          6,
+          0
+        ],
+        "FACE": [
+          4,
+          0
+        ],
+        "MOUTH": [
+          8,
+          0
+        ],
+        "QI": [
+          6,
+          0
+        ]
+      },
+      "new_sources": [
+        "CLS-52 列子 (Kanripo KR5c0124 정리본 권2·4·5·6·8, Tier 2)",
+        "CLS-53 金樓子 (Kanripo KR3j0012 四庫全書 文淵閣本 권2·4·5·6, Tier 2)"
+      ],
+      "search_log": {
+        "FACE": "KR5c0124 전권·KR3j0012 전권 | 色·容·貌·顏·愧·美",
+        "EYE": "KR5c0124 전권·KR3j0012 전권 | 目·視·察·觀·見",
+        "MOUTH": "KR5c0124 전권·KR3j0012 전권(戒子·立言·捷對) | 言·口·辭·毁·酒·飲",
+        "QI": "KR5c0124 전권·KR3j0012 전권(戒子·立言·自序) | 氣·心氣·喜怒·憂·志",
+        "BODY": "KR5c0124 전권 | 形·行·步·足"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 27개 모두 Tier 2 새 원전(列子 15·金樓子 12). 列子 tls본은 머리말 권 번호가 0부터라 파일 번호를 권으로 쓰도록 classics_corpus.py에 FILE_NO_JUAN 추가(기존 禮記·孟子 tls본 인용의 권 번호가 하나씩 작게 찍힌 문제는 기존 규칙을 바꾸지 않으려고 손대지 않음). 이미 쓴 대목으로 제외: 而睢睢而盱盱(莊子), 亡鈇(呂氏春秋). 같은 주장으로 제외: 言美則響美(MOUTH-117), 形枉則影曲(FACE-299), 色盛者驕(FACE-171), 蛇身人面 七尺之骸(NOSE-121·FACE-189), 與人善言煖於布帛(MOUTH-272), 貌重則有威(BODY-246), 狎甚則相簡(BODY-272), 三端 舌端(MOUTH-229·286), 聞人之過失(MOLE-131), 不鑒於鏡而鑒於人(FACE-290). 첫 위치가 다른 원전: 水至清則無魚(孔子家語). 운명 예언·형벌로 제외: 庾道敏 相手板, 許負之術 대목, 大辟之時 不忍之色",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-17T01:30:00Z",
       "notion_verify": "0 diffs"
     }
   ],
