@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-021 할당 72 중 0개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-022 할당 72 중 1개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-021 할당 72 중 0개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-022 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-021 할당 72 중 1개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-022 할당 72 중 1개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-021 할당 72 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-022 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-021 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-022 할당 72 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -1541,6 +1541,97 @@
       },
       "finished_at": "2026-12-17T10:47:37Z",
       "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-022",
+      "started_at": "2026-12-17T15:44:23Z",
+      "status": "done",
+      "date": "2026-12-17",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 1,
+        "EYE": 2,
+        "MOUTH": 1,
+        "QI": 2,
+        "BODY": 2
+      },
+      "added_total": 8,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 1,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 1,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 3027,
+      "tier12": 8,
+      "tier3": 0,
+      "tier_by_part": {
+        "FACE": [
+          1,
+          0
+        ],
+        "EYE": [
+          2,
+          0
+        ],
+        "MOUTH": [
+          1,
+          0
+        ],
+        "QI": [
+          2,
+          0
+        ],
+        "BODY": [
+          2,
+          0
+        ]
+      },
+      "new_sources": [
+        "CLS-59 伸蒙子 (Kanripo KR3a0018 四庫全書 文淵閣本 권중·하, Tier 2)",
+        "CLS-60 帝學 (Kanripo KR3a0021 四庫全書 文淵閣本 권4·7, Tier 2)",
+        "CLS-61 儒志編 (Kanripo KR3a0022 四庫全書 文淵閣本 전권, Tier 2)"
+      ],
+      "search_log": {
+        "FACE": "KR3a0018·KR3a0021·KR3a0022·KR3j0001·KR3j0005 전권 | 色·容·貌·顏·面",
+        "EYE": "KR3a0018·KR3a0021·KR3a0022 | 目·視·眸·觀·凝目",
+        "MOUTH": "KR3a0018·KR3a0021 | 言·語·辭·聲·默",
+        "QI": "KR3a0018·KR3a0021·KR3a0022 | 氣·怒·喜·愠·養心",
+        "BODY": "KR3a0018·KR3a0021 | 進退·衣冠·拱·坐·禮"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 8개 모두 Tier 2 새 원전(伸蒙子 3·帝學 3·儒志編 2). 鬻子(KR3j0001)는 본문과 逢行珪 주가 섞여 있어, 慎子(KR3j0005 四部叢刊本)는 明 慎懋賞이 덧붙인 대목이 섞여 있어 쓰지 않고 원전 목록에도 넣지 않음. 같은 주장으로 제외: 帝學 飲食起居之間衆人所忽(QI-160 食飲有節起居有常), 伸蒙子 嗔語鳴人之過為誡(MOUTH-320 逆耳之辭). 다음 후보: 子華子(KR3j0003, 위작 논란)·公孫龍子(KR3j0007)·墨子 미사용 권",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-17T15:49:54Z"
     }
   ],
   "finished_on": null,
