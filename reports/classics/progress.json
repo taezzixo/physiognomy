@@ -6,7 +6,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-019 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-020 할당 72 중 0개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "FORE": {
       "status": "closed",
@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-019 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-020 할당 72 중 1개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-019 할당 72 중 8개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-020 할당 72 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-019 할당 72 중 6개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-020 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-019 할당 72 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-020 할당 72 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -1359,6 +1359,97 @@
         "quota_per_part": 72
       },
       "finished_at": "2026-12-17T01:30:00Z",
+      "notion_verify": "0 diffs"
+    },
+    {
+      "batch": "RPT-A-020",
+      "started_at": "2026-12-17T05:44:29Z",
+      "status": "done",
+      "date": "2026-12-17",
+      "target": 360,
+      "active_parts": 5,
+      "quota_per_part": 72,
+      "added": {
+        "FACE": 0,
+        "EYE": 1,
+        "MOUTH": 3,
+        "QI": 4,
+        "BODY": 4
+      },
+      "added_total": 12,
+      "closed": [],
+      "partial": [
+        {
+          "part": "FACE",
+          "added": 0,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "EYE",
+          "added": 1,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 3,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 4,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 4,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 3011,
+      "tier12": 12,
+      "tier3": 0,
+      "tier_by_part": {
+        "BODY": [
+          4,
+          0
+        ],
+        "EYE": [
+          1,
+          0
+        ],
+        "FACE": [
+          0,
+          0
+        ],
+        "MOUTH": [
+          3,
+          0
+        ],
+        "QI": [
+          4,
+          0
+        ]
+      },
+      "new_sources": [
+        "CLS-54 墨子 (Kanripo KR3j0002 四庫全書 文淵閣本 권1·12, Tier 2)",
+        "CLS-55 傅子 (Kanripo KR3a0013 四庫全書 文淵閣本 전권, Tier 2)",
+        "CLS-56 尹文子 (Kanripo KR3j0004 四庫全書 文淵閣本 전권, Tier 2)"
+      ],
+      "search_log": {
+        "FACE": "KR3j0002 전권·KR3a0013·KR3j0004·KR3j0006 | 容·顏色·面目·色·笑 (墨子에 쓸 대목 없음)",
+        "EYE": "KR3a0013·KR3j0004·KR3j0006 道端 | 目·視·觀·眉睫",
+        "MOUTH": "KR3j0002 권1·12·KR3a0013 | 言·口·辯·譖",
+        "QI": "KR3j0002 권1·12·KR3a0013 | 氣·喜·怒·心·染",
+        "BODY": "KR3j0002 권1·12·KR3a0013 正心·KR3j0004 | 身·體·服·形"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "진행 중 5개 부위 모두 할당 72 미달(시간/사용량)로 부분 처리, 진행 중 유지. 12개 모두 Tier 2 새 원전(墨子 6·傅子 4·尹文子 2). 鶡冠子(KR3j0006)는 道端의 사람 보는 법이 EYE-259(夫觀士也)와 같은 주장이라 쓰지 않고 등록하지 않음. 같은 주장으로 제외: 傅子 聽言不如觀事(EYE-256), 人之性如水(QI-270), 鶡冠子 富者觀其所予(EYE-259), 墨子 言無務為多(RPT-A-019 金樓子 言行在於美). 이미 쓴 대목: 傅子 口銘(MOUTH-110). FACE는 새 원전에서 얼굴·표정 대목을 찾지 못해 0개",
+      "next_quota": {
+        "active_parts": 5,
+        "quota_per_part": 72
+      },
+      "finished_at": "2026-12-17T05:48:59Z",
       "notion_verify": "0 diffs"
     }
   ],
