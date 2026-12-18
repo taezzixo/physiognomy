@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-027 할당 90(+재분배 29) 중 0개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-028 할당 120 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-027 할당 90(+재분배 29) 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-028 할당 120 중 0개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-027 할당 90(+재분배 29) 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-028 할당 120 중 10개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -2032,6 +2032,72 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-18T15:48:15Z"
+    },
+    {
+      "batch": "RPT-A-028",
+      "started_at": "2026-12-18T20:44:56Z",
+      "status": "done",
+      "date": "2026-12-18",
+      "target": 360,
+      "active_parts": 3,
+      "quota_per_part": 120,
+      "added": {
+        "MOUTH": 2,
+        "QI": 0,
+        "BODY": 10
+      },
+      "added_total": 12,
+      "closed": [],
+      "partial": [
+        {
+          "part": "BODY",
+          "added": 10,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 0,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 3069,
+      "tier12": 12,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "tier_by_part": {
+        "MOUTH": [
+          2,
+          0
+        ],
+        "QI": [
+          0,
+          0
+        ],
+        "BODY": [
+          10,
+          0
+        ]
+      },
+      "new_sources": [],
+      "search_log": {
+        "BODY": "f25_BODY를 7자 겹침 걸러 b28(2,014곳)로 다시 만든 뒤 禮記·大戴禮記·論語·孟子·中論 전수, 荀子·孔子家語·說苑·新序·新書·韓詩外傳·孔叢子 일부 열람 → 禮記 曲禮·少儀·祭義·玉藻·儒行 9개 + 新序(論語 鄕黨) 1개. 나머지 3j·3k·3l·3e·3g 계열(약 1,300곳)은 미열람",
+        "MOUTH": "BODY 창 열람 중 만난 禮記 曲禮 聲必揚·少儀 諫而無訕 2개",
+        "QI": "禮記 祭義 和氣(FACE-223)·樂記 致樂以治心(FACE-266과 같은 대목) 확인했으나 겹쳐 제외. 새 규칙 0"
+      },
+      "aux": "부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "BODY 10(禮記 坐如尸·坐不中席·正立拱手·拾級聚足·執虛如執盈·立而不詘·鳴佩玉·坐起恭敬·坐必安, 新序 席不正不坐), MOUTH 2(禮記 聲必揚·諫而無訕). 새 원전 없음. 제외: 堂上接武(BODY-229), 儒有衣冠中(BODY-231), 見齊衰者(FACE-258), 荀子 聽律習容(鳴佩玉과 같은 주장), 毋身質言語(MOUTH-234와 주장 겹침), 脩身踐言(MOUTH-233과 같은 단락), 致樂以治心(FACE-266과 같은 단락). 다음 실행: 3개 부위 × 120, BODY 넓은 창 나머지와 QI·MOUTH 넓은 창 열람",
+      "next_quota": {
+        "active_parts": 3,
+        "quota_per_part": 120
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-18T20:49:55Z"
     }
   ],
   "finished_on": null,

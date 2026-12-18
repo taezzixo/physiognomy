@@ -8478,6 +8478,238 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "BODY-294",
+  "part_group": "BODY",
+  "rule_title": "앉음은 시동처럼, 섬은 재계하듯 (坐如尸立如齊)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "앉음은 시동처럼, 섬은 재계하듯 (坐如尸立如齊)",
+  "original_quote": "「若夫坐如尸立如齊禮從宜使從俗」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "앉을 때는 제사의 시동(尸)처럼 단정히 하고, 설 때는 재계하는 사람처럼 공손히 한다. 예는 마땅함을 따르고, 사신으로 가서는 그곳 풍속을 따른다(《예기》 〈곡례 상〉).",
+  "modern_summary": "앉고 서는 기본자세에 흐트러짐이 없으면 사람 전체가 믿음직해 보인다. 앉을 때는 허리를 세워 움직임을 줄이고, 설 때는 두 발을 모아 몸을 곧게 하는 습관을 들인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-295",
+  "part_group": "BODY",
+  "rule_title": "윗자리 한가운데를 차지하지 않는다 (坐不中席)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "윗자리 한가운데를 차지하지 않는다 (坐不中席)",
+  "original_quote": "「為人子者居不主奧坐不中席行不中道立不中門」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-13a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "자식 된 사람은 방의 윗자리(아랫목)를 차지하지 않고, 자리 한가운데 앉지 않으며, 길 한가운데로 다니지 않고, 문 한가운데 서지 않는다(《예기》 〈곡례 상〉).",
+  "modern_summary": "어른이나 손님이 있는 자리에서 가장 좋은 자리와 한가운데를 비워 두는 몸가짐이 겸손을 드러낸다. 자리에 앉거나 길을 걸을 때 한발 비켜서는 습관이 사람을 편안하게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-296",
+  "part_group": "BODY",
+  "rule_title": "길에서 스승을 만나면 바로 서서 손을 모은다 (正立拱手)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "길에서 스승을 만나면 바로 서서 손을 모은다 (正立拱手)",
+  "original_quote": "「遭先生於道趨而進正立拱手先生與之言則對不與之言則趨而退」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-16a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "길에서 스승을 만나면 종종걸음으로 나아가 바로 서서 손을 모은다. 스승이 말을 걸면 대답하고, 말을 걸지 않으면 종종걸음으로 물러난다(《예기》 〈곡례 상〉).",
+  "modern_summary": "윗사람을 만났을 때 다가가 바로 서서 손을 모으는 짧은 동작이 공경을 전한다. 상대가 말을 걸 때만 대답하고 아니면 조용히 물러나는 절제가 단정한 인상을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-297",
+  "part_group": "BODY",
+  "rule_title": "계단은 한 칸씩 발을 모아 오른다 (拾級聚足)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "계단은 한 칸씩 발을 모아 오른다 (拾級聚足)",
+  "original_quote": "「主人與客讓登主人先登客從之拾級聚足連步以上」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-17a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "주인과 손님이 서로 먼저 오르기를 사양하다가, 주인이 먼저 오르고 손님이 뒤따른다. 계단 하나마다 두 발을 모으며 걸음을 이어 오른다(《예기》 〈곡례 상〉).",
+  "modern_summary": "계단을 오를 때 서두르지 않고 한 칸씩 발을 모아 오르면 몸이 흔들리지 않고 정중해 보인다. 함께 오를 때는 앞서려 다투지 않고 순서를 양보한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-298",
+  "part_group": "BODY",
+  "rule_title": "빈 그릇도 가득 찬 듯 든다 (執虛如執盈)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "빈 그릇도 가득 찬 듯 든다 (執虛如執盈)",
+  "original_quote": "「執虛如執盈入虛如有人」",
+  "edition_location": "《禮記》 권16 (tls KR1d0052_017-18a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "빈 그릇을 들 때도 가득 찬 그릇을 들 듯이 하고, 빈 방에 들어갈 때도 사람이 있는 듯이 한다(《예기》 〈소의〉).",
+  "modern_summary": "보는 사람이 없거나 사소한 일에도 정성을 들이는 몸가짐이 한결같은 품위를 만든다. 물건을 다루고 방에 드나드는 작은 동작부터 조심스럽게 하는 습관을 들인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-299",
+  "part_group": "BODY",
+  "rule_title": "서고 나아가고 물러나는 자세에 마음이 드러난다 (立而不詘固也)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "서고 나아가고 물러나는 자세에 마음이 드러난다 (立而不詘固也)",
+  "original_quote": "「孝子之祭也立而不詘固也進而不愉疏也薦而不欲不愛也退立而不如受命敖也已徹而退無敬齊之色而忘本也」",
+  "edition_location": "《禮記》 권24 (tls KR1d0052_025-13a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "제사를 지내며 서 있을 때 몸을 굽히지 않으면 뻣뻣한 것이고, 나아갈 때 즐거운 기색이 없으면 소원한 것이며, 올릴 때 바라는 마음이 없으면 사랑하지 않는 것이다. 물러나 서서 명을 받들 듯하지 않으면 오만한 것이고, 상을 물리고 물러날 때 공경하는 빛이 없으면 근본을 잊은 것이다(《예기》 〈제의〉).",
+  "modern_summary": "서는 모습, 다가가는 걸음, 물러나는 태도 하나하나에 속마음이 그대로 드러난다. 공경하는 자리에서는 몸을 살짝 낮추고 끝까지 정중함을 놓지 않는 것이 진심을 전하는 몸가짐이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "BODY-30",
   "part_group": "BODY",
   "rule_title": "걸음은 절도를 지켜야 (周旋不失其節)",
@@ -8515,6 +8747,161 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-300",
+  "part_group": "BODY",
+  "rule_title": "걸을 때 패옥 소리로 마음을 지킨다 (行則鳴佩玉)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "걸을 때 패옥 소리로 마음을 지킨다 (行則鳴佩玉)",
+  "original_quote": "「故君子在車則聞鸞和之聲行則鳴佩玉是以非辟之心無自入也」",
+  "edition_location": "《禮記》 권12 (tls KR1d0052_013-17a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "그러므로 군자는 수레에 있으면 방울 소리를 듣고, 걸으면 허리에 찬 옥이 울리게 한다. 그래서 그릇된 마음이 들어올 틈이 없다(《예기》 〈옥조〉).",
+  "modern_summary": "걸음에 일정한 박자가 있으면 마음도 함께 가지런해진다. 서두르거나 끌지 않고 고른 박자로 걷는 습관이 흐트러진 생각을 막고 몸가짐을 단정하게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-02",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-301",
+  "part_group": "BODY",
+  "rule_title": "앉고 일어섬이 공손하다 (坐起恭敬)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "앉고 일어섬이 공손하다 (坐起恭敬)",
+  "original_quote": "「儒有居處齊難其坐起恭敬言必先信行必中正」",
+  "edition_location": "《禮記》 권41 (tls KR1d0052_042-1a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "선비는 평소 거처할 때 엄숙하고 조심스러우며, 앉고 일어섬이 공손하고, 말은 반드시 미더움을 앞세우고, 행동은 반드시 바름에 맞는다(《예기》 〈유행〉).",
+  "modern_summary": "혼자 있을 때의 몸가짐과 앉고 일어서는 동작이 공손하면 말과 행동의 믿음도 따라온다. 일상의 기거동작부터 서두르지 않고 공손히 하는 습관을 들인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-302",
+  "part_group": "BODY",
+  "rule_title": "자리가 바르지 않으면 앉지 않는다 (席不正不坐)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-39"
+  ],
+  "classics_summary": "《新序》",
+  "classics_unmapped": [],
+  "feature_condition": "자리가 바르지 않으면 앉지 않는다 (席不正不坐)",
+  "original_quote": "「席不正不坐」",
+  "edition_location": "《新序》 권7 (四部叢刊本 KR3a0008_007-14b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《新序》",
+  "literal_translation": "공자는 자리가 바르지 않으면 앉지 않았다(《신서》 권7 〈절사〉가 인용한 공자의 행실. 《논어》 〈향당〉에도 보인다).",
+  "modern_summary": "앉기 전에 자리를 반듯하게 정돈하는 작은 습관이 몸가짐 전체를 바르게 한다. 의자와 방석을 바로 놓고 앉으면 자세도 저절로 곧아진다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-303",
+  "part_group": "BODY",
+  "rule_title": "앉을 때는 편안히, 얼굴빛은 지킨다 (坐必安執爾顏)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "앉을 때는 편안히, 얼굴빛은 지킨다 (坐必安執爾顏)",
+  "original_quote": "「虛坐盡後食坐盡前坐必安執爾顏」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-19a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "그냥 앉을 때는 자리 뒤쪽으로 물러나 앉고, 음식을 먹을 때는 앞쪽으로 당겨 앉는다. 앉으면 반드시 편안히 하고 얼굴빛을 단정히 지킨다(《예기》 〈곡례 상〉).",
+  "modern_summary": "상황에 맞게 앉는 위치를 고르고, 앉은 뒤에는 몸을 편안히 안정시키며 표정을 흐트러뜨리지 않는다. 자주 들썩이거나 표정이 쉽게 변하지 않게 하는 것이 침착한 인상을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
   "verification": "검증중"
  },
  {
@@ -92694,6 +93081,84 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-025",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-332",
+  "part_group": "MOUTH",
+  "rule_title": "들어가기 전에 소리를 높여 알린다 (將上堂聲必揚)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "들어가기 전에 소리를 높여 알린다 (將上堂聲必揚)",
+  "original_quote": "「將上堂聲必揚戶外有二屨言聞則入言不聞則不入」",
+  "edition_location": "《禮記》 권0 (tls KR1d0052_001-16a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "마루에 오르려 할 때는 반드시 소리를 높여 기척을 낸다. 문밖에 신이 두 켤레 있을 때, 안에서 말소리가 들리면 들어가고 말소리가 들리지 않으면 들어가지 않는다(《예기》 〈곡례 상〉).",
+  "modern_summary": "남의 공간에 들어가기 전에 목소리로 먼저 알리는 것은 상대를 놀라게 하지 않으려는 배려다. 대화가 오가는지 살펴 들어갈 때를 가리는 신중함이 예의 바른 인상을 준다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-333",
+  "part_group": "MOUTH",
+  "rule_title": "간하되 헐뜯지 않고, 칭찬하되 아첨하지 않는다 (諫而無訕)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-36"
+  ],
+  "classics_summary": "《禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "간하되 헐뜯지 않고, 칭찬하되 아첨하지 않는다 (諫而無訕)",
+  "original_quote": "「為人臣下者有諫而無訕有亡而無疾頌而無讇諫而無驕」",
+  "edition_location": "《禮記》 권16 (tls KR1d0052_017-14a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《禮記》",
+  "literal_translation": "남의 신하나 아랫사람 된 이는 간언은 하되 헐뜯지 않고, 떠날 수는 있어도 미워하지 않으며, 칭송하되 아첨하지 않고, 간하되 교만하지 않는다(《예기》 〈소의〉).",
+  "modern_summary": "윗사람에게 바른말을 하더라도 뒤에서 헐뜯지 않고, 칭찬할 때도 아첨으로 흐르지 않는 균형이 말의 신뢰를 만든다. 쓴소리를 할 때일수록 겸손한 어조를 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-028",
   "verification": "검증중"
  },
  {
