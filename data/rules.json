@@ -8167,6 +8167,84 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "BODY-287",
+  "part_group": "BODY",
+  "rule_title": "맹수의 포효에도 꼼짝하지 않은 아이 (湛然不動)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-21"
+  ],
+  "classics_summary": "《世說新語》",
+  "classics_unmapped": [],
+  "feature_condition": "맹수의 포효에도 꼼짝하지 않은 아이 (湛然不動)",
+  "original_quote": "「魏明帝於宣武埸上斷虎爪牙縱百姓觀之王戎七歲亦往看虎承間攀欄而吼其聲震地觀者無不辟易顛仆戎湛然不動了無恐色」",
+  "edition_location": "《世說新語》 권2 (四部叢刊本 KR3l0002_002-26a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《世說新語》",
+  "literal_translation": "위 명제가 선무장에서 범의 발톱과 이빨을 자르고 백성에게 구경하게 했다. 일곱 살 왕융도 범을 보러 갔는데, 범이 틈을 타 우리 난간에 매달려 포효하니 그 소리가 땅을 울려 구경꾼들이 모두 물러서다 엎어지고 넘어졌지만, 왕융은 담담히 움직이지 않고 두려운 기색이 전혀 없었다(《세설신어》 권2 〈아량〉).",
+  "modern_summary": "놀라운 일 앞에서 몸이 먼저 흔들리지 않는 침착함은 사람의 그릇을 보여 준다. 평소 자세를 바로 하고 호흡을 고르는 연습이 위기 때 흔들리지 않는 몸가짐을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-288",
+  "part_group": "BODY",
+  "rule_title": "본받을 만한 몸가짐 (容止可法)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-20"
+  ],
+  "classics_summary": "《人物志》",
+  "classics_unmapped": [],
+  "feature_condition": "본받을 만한 몸가짐 (容止可法)",
+  "original_quote": "「若夫徳行高妙容止可法是謂清節之家」",
+  "edition_location": "《人物志》 권1 (四部叢刊本 KR3j0011_001-11b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人物志》",
+  "literal_translation": "덕행이 높고 훌륭하며 용모와 거동이 본받을 만하면, 이를 청절가라 한다(《인물지》 권1 〈유업〉).",
+  "modern_summary": "사람됨의 첫째 갈래로 꼽힌 것은 재주가 아니라 덕행과 몸가짐이다. 앉고 서고 걷는 거동을 남이 본받을 만큼 단정히 하는 것이 맑은 이름을 얻는 길이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "BODY-29",
   "part_group": "BODY",
   "rule_title": "귀인의 걸음은 물처럼 (貴人之行如水)",
@@ -51144,6 +51222,45 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "EYE-300",
+  "part_group": "EYE",
+  "rule_title": "욕심이 차면 눈이 빛을 보지 못한다 (嗜欲充益目不見色)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "욕심이 차면 눈이 빛을 보지 못한다 (嗜欲充益目不見色)",
+  "original_quote": "「心之在體君之位也九竅之有職官之分也心處其道九竅循理嗜欲充益目不見色耳不聞聲」",
+  "edition_location": "《管子》 권13 (四部叢刊本 KR3c0001_013-1a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "마음이 몸에 있는 것은 임금의 자리와 같고, 아홉 구멍이 각기 직분을 가진 것은 관리의 분담과 같다. 마음이 제 도리에 머물면 아홉 구멍이 이치를 따르지만, 욕심이 가득 차면 눈은 빛깔을 보지 못하고 귀는 소리를 듣지 못한다(《관자》 권13 〈심술 상〉).",
+  "modern_summary": "눈이 맑게 보는 힘은 마음이 제자리에 있을 때 나온다. 욕심에 사로잡히면 보고도 보지 못한다. 눈빛을 맑히려면 먼저 마음속 욕심을 덜어 내야 한다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "EYE-31",
   "part_group": "EYE",
   "rule_title": "깨어 있으면 신은 눈에, 잠들면 마음에 (寤則神逰於眼)",
@@ -92035,6 +92152,162 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "MOUTH-326",
+  "part_group": "MOUTH",
+  "rule_title": "말을 건넬 때의 여섯 자세 (談說之術)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-24"
+  ],
+  "classics_summary": "《荀子》",
+  "classics_unmapped": [],
+  "feature_condition": "말을 건넬 때의 여섯 자세 (談說之術)",
+  "original_quote": "「談說之術矜莊以莅之端誠以處之堅彊以持之分别以諭之譬稱以明之欣驩芬薌以送之寶之珍之責之神之如是則說常無不受」",
+  "edition_location": "《荀子》 권3 (四部叢刊本 KR3a0002_003-10b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《荀子》",
+  "literal_translation": "말로 설득하는 법은 이렇다. 엄숙하고 단정하게 마주하고, 성실하고 진실하게 처신하며, 굳세게 견지하고, 분별하여 일깨우고, 비유를 들어 밝히며, 기쁘고 향기로운 태도로 건네고, 그 말을 보배로 여기고 귀하게 여기며 소중히 하고 신묘하게 여긴다. 이렇게 하면 말이 늘 받아들여지지 않는 일이 없다(《순자》 권3 〈비상〉).",
+  "modern_summary": "말이 통하는지는 말솜씨보다 말하는 자세에 달렸다. 단정한 태도, 진실한 마음, 차분한 분별, 알기 쉬운 비유, 밝은 얼굴을 갖추고 자기 말을 소중히 여기면 상대가 마음을 연다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-327",
+  "part_group": "MOUTH",
+  "rule_title": "작은 원망의 말이 산을 무너뜨린다 (蟻孔潰河)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-22"
+  ],
+  "classics_summary": "《藝文類聚》",
+  "classics_unmapped": [],
+  "feature_condition": "작은 원망의 말이 산을 무너뜨린다 (蟻孔潰河)",
+  "original_quote": "「勿謂何有積怨致咎勿曰不傳伏流成川蟻孔潰河流穴傾山」",
+  "edition_location": "《藝文類聚》 권十七 (四庫全書 文淵閣本 KR3k0003_017-13a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《藝文類聚》",
+  "literal_translation": "'무슨 탈이 있으랴' 하지 말라, 쌓인 원망이 허물을 부른다. '전해지지 않으리라' 하지 말라, 숨은 물줄기가 내를 이룬다. 개미 구멍이 강둑을 무너뜨리고, 물이 스민 구멍이 산을 기울인다(《예문유취》 권17 〈인부 구〉, 진 부현 〈구계〉).",
+  "modern_summary": "별것 아니라고, 아무도 모르리라 여기고 흘린 말이 원망으로 쌓여 큰 화가 된다. 사소한 험담과 불평일수록 입 밖에 내기 전에 한 번 멈추는 습관이 운을 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-328",
+  "part_group": "MOUTH",
+  "rule_title": "말은 시위를 떠난 화살 (言猶射也)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-32"
+  ],
+  "classics_summary": "《說苑》",
+  "classics_unmapped": [],
+  "feature_condition": "말은 시위를 떠난 화살 (言猶射也)",
+  "original_quote": "「言出於己不可止於人行發於邇不可止於逺夫言行者君子之樞機樞機之發榮辱之本也可不慎乎故蒯子羽曰言猶射也栝既離弦雖有所悔焉不可從而追已」",
+  "edition_location": "《說苑》 권16 (四部叢刊本 KR3a0007_016-13b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《說苑》",
+  "literal_translation": "말은 자기에게서 나오지만 남에게서 멈추게 할 수 없고, 행동은 가까운 데서 시작되지만 먼 곳에서 멈추게 할 수 없다. 말과 행동은 군자의 지도리이니, 지도리가 움직이는 것이 영예와 치욕의 근본이다. 삼가지 않을 수 있겠는가. 그래서 괴자우는 '말은 활쏘기와 같아서, 오늬가 시위를 떠나면 후회해도 쫓아가 되돌릴 수 없다'고 했다(《설원》 권16 〈담총〉).",
+  "modern_summary": "한번 내뱉은 말은 되돌릴 수 없고, 그 말이 내 평판을 정한다. 말하기 전에 그 말이 어디까지 퍼질지 떠올려 보고, 확신이 없으면 한 박자 늦추는 것이 영예를 지키는 길이다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-329",
+  "part_group": "MOUTH",
+  "rule_title": "믿음은 말보다 먼저 있다 (信在言前)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-33"
+  ],
+  "classics_summary": "《劉子》",
+  "classics_unmapped": [],
+  "feature_condition": "믿음은 말보다 먼저 있다 (信在言前)",
+  "original_quote": "「故言必如言信之符也同言而信信在言前同教而行誠在言外」",
+  "edition_location": "《劉子》 권二 (四庫全書 文淵閣本 KR3j0013_002-7a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《劉子》",
+  "literal_translation": "그러므로 말은 반드시 말한 그대로여야 하니 이것이 믿음의 증표이다. 같은 말을 하는데도 믿어 주는 것은 믿음이 말보다 앞에 있기 때문이고, 같은 가르침인데도 따라 행하는 것은 정성이 말 밖에 있기 때문이다(《유자》 권2 〈이신〉).",
+  "modern_summary": "같은 말이라도 누가 하느냐에 따라 무게가 다르다. 평소 한 말을 지켜 온 사람의 말은 듣기 전부터 믿음을 얻는다. 말을 다듬기보다 지킬 말만 하는 습관이 말의 힘을 키운다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "MOUTH-33",
   "part_group": "MOUTH",
   "rule_title": "활처럼 굽은 입 (形如角弓)",
@@ -112763,6 +113036,84 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-022",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-313",
+  "part_group": "QI",
+  "rule_title": "칭찬에도 모욕에도 흔들리지 않는 기운 (欲靜則平氣)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-48"
+  ],
+  "classics_summary": "《莊子》",
+  "classics_unmapped": [],
+  "feature_condition": "칭찬에도 모욕에도 흔들리지 않는 기운 (欲靜則平氣)",
+  "original_quote": "「敬之而不喜侮之而不怒者唯同乎天和者為然出怒不怒則怒出於不怒矣出為无為則為出於无為矣欲靜則平氣欲神則順心」",
+  "edition_location": "《莊子》 권23 (CHANT KR5c0126_023-19a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《莊子》",
+  "literal_translation": "공경해도 기뻐하지 않고 모욕해도 성내지 않는 것은 오직 하늘의 조화와 하나가 된 사람만이 그럴 수 있다. 성을 내되 성내려는 마음에서 나오지 않으면 그 성냄은 성내지 않음에서 나온 것이고, 행하되 꾸밈없음에서 나오면 그 행함은 무위에서 나온 것이다. 고요해지고 싶으면 기운을 고르게 하고, 신묘해지고 싶으면 마음을 순하게 하라(《장자》 권23 〈경상초〉).",
+  "modern_summary": "남의 칭찬과 비난에 기운이 출렁이면 얼굴빛도 따라 흔들린다. 마음을 고요히 하고 싶을 때는 먼저 숨과 기운을 고르게 하고, 마음을 거스르지 말고 순하게 두라.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-314",
+  "part_group": "QI",
+  "rule_title": "속이 바르면 혈기가 고르다 (清浄無為血氣乃平)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-32"
+  ],
+  "classics_summary": "《說苑》",
+  "classics_unmapped": [],
+  "feature_condition": "속이 바르면 혈기가 고르다 (清浄無為血氣乃平)",
+  "original_quote": "「中不正外淫作外淫作者多怨怪多怨怪者疾病生故清浄無為血氣乃平」",
+  "edition_location": "《說苑》 권16 (四部叢刊本 KR3a0007_016-14b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《說苑》",
+  "literal_translation": "속이 바르지 않으면 밖에서 방탕함이 일어나고, 밖으로 방탕함이 일어나면 원망과 괴이한 일이 많아지며, 원망과 괴이한 일이 많으면 병이 생긴다. 그러므로 맑고 고요하게 억지로 하지 않으면 혈기가 고르게 된다(《설원》 권16 〈담총〉).",
+  "modern_summary": "마음이 바르지 않으면 행동이 흐트러지고, 그 결과 생긴 원망과 탈이 몸까지 상하게 한다. 마음을 맑고 고요하게 지키는 것이 혈기를 고르게 하고 혈색을 밝히는 바탕이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-01",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-024",
   "verification": "검증중"
  },
  {
