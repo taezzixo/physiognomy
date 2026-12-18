@@ -24,7 +24,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-024 할당 90 중 1개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-025 할당 90 중 1개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-024 할당 90 중 4개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-025 할당 90 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-024 할당 90 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-025 할당 90 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-024 할당 90 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-025 할당 90 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -1799,6 +1799,83 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-18T00:53:37Z"
+    },
+    {
+      "batch": "RPT-A-025",
+      "started_at": "2026-12-18T05:44:56Z",
+      "status": "done",
+      "date": "2026-12-18",
+      "target": 360,
+      "active_parts": 4,
+      "quota_per_part": 90,
+      "added": {
+        "EYE": 1,
+        "MOUTH": 2,
+        "QI": 2,
+        "BODY": 2
+      },
+      "added_total": 7,
+      "closed": [],
+      "partial": [
+        {
+          "part": "EYE",
+          "added": 1,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 3051,
+      "tier12": 6,
+      "tier3": 0,
+      "tier1_xiangshu": 1,
+      "tier_by_part": {
+        "EYE": [
+          1,
+          0
+        ],
+        "MOUTH": [
+          2,
+          0
+        ],
+        "QI": [
+          2,
+          0
+        ],
+        "BODY": [
+          2,
+          0
+        ]
+      },
+      "new_sources": [],
+      "search_log": {
+        "MOUTH": "mz24b 641–1,239번(7자 겹침 다시 걸러 586곳) 중 慎·戒·君子+言·善/惡/巧/妄言·黙·笑·談·多言 줄 열람",
+        "EYE": "f24_EYE를 다시 걸러 經·儒家·管子·莊子(1·3a·3c·5c) 줄과 四庫 상서(3g0043 太清神鑑·3g0044 玉管照神局)의 目·眼·睛·視·瞳·眸 줄 열람",
+        "QI": "f24_QI 다시 걸러 經·儒家·管子·莊子 줄의 色·氣·神 열람",
+        "BODY": "f24_BODY 다시 걸러 經·儒家·管子·莊子·子部(3j00) 줄의 坐·立·行·步·身·容·儀·手·足 열람"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "MOUTH 2개(禮記 緇衣 言必慮其所終·遵生八牋 口業), EYE 1개(玉管照神局 神仙眼相), QI 2개(管子 內業 氣淵·孔子家語 五儀解 色無伐), BODY 2개(禮記 祭義 壹舉足·孔子家語 好生 服使然). 새 원전 없음. 같은 주장·같은 대목으로 제외: 禮記 表記 口惠(MOUTH-235·236), 禮記 緇衣 可言也不可行(MOUTH-279), 韓詩外傳 不瞽(MOUTH-243), 遵生八牋 惡口·潤澤語(MOUTH-232), 遵生八牋 談笑以惜精氣(MOUTH-230), 荀子 解蔽 心不使焉(EYE-264), 太清神鑑 觀其眼可以知其心(EYE-248), 孟子 浩然之氣(QI-240과 같은 대화), 管子 內業 飽則疾動(MOUTH-251과 같은 대목), 荀子 勸學 色從(MOUTH-243). 다음 실행: 진행 중 4개 부위 × 할당 90. 남은 후보가 크게 줄어, Tier 3 殆知閣 상서(EYE·QI·BODY) 전수 열람 후 마감 판단 예정",
+      "next_quota": {
+        "active_parts": 4,
+        "quota_per_part": 90
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-18T05:50:32Z"
     }
   ],
   "finished_on": null,
