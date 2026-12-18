@@ -8363,6 +8363,45 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "BODY-291",
+  "part_group": "BODY",
+  "rule_title": "느긋하게 걸어 들어온 참된 화공 (儃儃然不趨)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-48"
+  ],
+  "classics_summary": "《莊子》",
+  "classics_unmapped": [],
+  "feature_condition": "느긋하게 걸어 들어온 참된 화공 (儃儃然不趨)",
+  "original_quote": "「宋元君將畫圖，眾史皆至，受揖而立；舐筆和墨，在外者半。有一史後至者，儃儃然不趨，受揖不立，因之舍。公使人視之，則解衣槃礴臝。君曰：「可矣，是真畫者也。」」",
+  "edition_location": "《莊子》 권21 (CHANT KR5c0126_021-11a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《莊子》",
+  "literal_translation": "송 원군이 그림을 그리게 하자 화공들이 모두 와서 읍을 받고 늘어서서 붓을 핥고 먹을 갈았는데, 자리에 들지 못하고 밖에 선 이가 절반이었다. 한 화공이 늦게 왔는데, 느긋한 걸음으로 종종걸음 치지 않고, 읍을 받고도 서 있지 않은 채 곧장 숙소로 갔다. 원군이 사람을 시켜 살펴보게 하니 옷을 풀어 헤치고 두 다리를 뻗고 앉아 있었다. 원군이 말했다. '됐다, 이 사람이 참된 화공이다'(《장자》 권21 〈전자방〉).",
+  "modern_summary": "남의 눈치를 보며 서두르고 움츠러드는 몸가짐보다, 제 할 일에 마음을 둔 사람의 느긋하고 거침없는 몸가짐이 실력을 드러낸다. 긴장한 자리일수록 걸음을 늦추고 어깨를 풀면 본래의 역량이 나온다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-026",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "BODY-30",
   "part_group": "BODY",
   "rule_title": "걸음은 절도를 지켜야 (周旋不失其節)",
