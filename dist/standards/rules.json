@@ -8402,6 +8402,82 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "BODY-292",
+  "part_group": "BODY",
+  "rule_title": "무릎 꿇는 모습 (跪以微磬之容)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-37"
+  ],
+  "classics_summary": "《新書》",
+  "classics_unmapped": [],
+  "feature_condition": "무릎 꿇는 모습 (跪以微磬之容)",
+  "original_quote": "「跪以㣲磬之容揄右而下進左而起手有抑揚各尊其紀」",
+  "edition_location": "《新書》 권6 (四部叢刊本 KR3a0005_006-7a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《新書》",
+  "literal_translation": "무릎을 꿇을 때는 경쇠처럼 살짝 굽힌 모습으로 한다. 오른쪽을 끌어 내리며 앉고 왼쪽을 내디디며 일어나며, 손은 올리고 내림을 각기 높이는 법도에 맞춘다(《신서》 권6 〈용경〉).",
+  "modern_summary": "앉고 일어서는 동작에도 순서와 절도가 있으면 몸가짐이 정중해 보인다. 무릎을 꿇거나 일어설 때 서두르지 말고 한쪽씩 차분히 움직이는 습관을 들인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-027",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "BODY-293",
+  "part_group": "BODY",
+  "rule_title": "돌아서는 모습 (旋以微磬之容)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-37"
+  ],
+  "classics_summary": "《新書》",
+  "classics_unmapped": [],
+  "feature_condition": "돌아서는 모습 (旋以微磬之容)",
+  "original_quote": "「旋以微磬之容其始動也穆如驚倐其固復也旄如濯絲」",
+  "edition_location": "《新書》 권6 (四部叢刊本 KR3a0005_006-6b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《新書》",
+  "literal_translation": "몸을 돌릴 때는 경쇠처럼 살짝 굽힌 모습으로 한다. 움직이기 시작할 때는 놀란 듯 조심스럽게 엄숙하고, 다시 자리를 잡을 때는 실을 빨아 늘어뜨린 듯 부드럽다(《신서》 권6 〈용경〉).",
+  "modern_summary": "돌아서는 순간의 몸짓이 거칠면 전체 인상이 흐트러진다. 방향을 바꿀 때 조심스럽게 시작해 부드럽게 마무리하면 움직임 전체가 단정해 보인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(자세)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-027",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "BODY-30",
   "part_group": "BODY",
   "rule_title": "걸음은 절도를 지켜야 (周旋不失其節)",
@@ -51414,6 +51490,45 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-025",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "EYE-302",
+  "part_group": "EYE",
+  "rule_title": "아침마다 눈동자를 굴린다 (運睛)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "아침마다 눈동자를 굴린다 (運睛)",
+  "original_quote": "「每日睡起時跌坐凝息塞兌垂簾將雙目輪轉十四次𦂳閉少時忽然大睁行久不替内障外翳自散切忌色慾并書細字」",
+  "edition_location": "《遵生八牋》 권十 (四庫全書 文淵閣本 KR3j0172_010-63b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "날마다 잠에서 깨면 가부좌로 앉아 숨을 고르고, 입을 다물고 눈꺼풀을 내린 채 두 눈동자를 열네 번 굴린다. 잠시 꼭 감았다가 갑자기 크게 뜬다. 오래 그치지 않고 하면 속과 겉의 눈가림이 저절로 흩어진다고 한다. 색욕과 잔글씨 쓰기는 꼭 삼간다(《준생팔전》 권10 〈운정제안예〉).",
+  "modern_summary": "아침에 고요히 앉아 눈동자를 천천히 굴리고 감았다 뜨는 습관은 옛 양생가가 권한 눈 다스림이다. 눈을 혹사하는 잔글씨 작업과 지나친 욕망을 줄이는 것이 맑은 눈빛을 지키는 바탕이다. 원문의 치료 효과는 옛 주장으로만 읽는다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-027",
   "verification": "검증중"
  },
  {
@@ -113426,6 +113541,84 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-025",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-317",
+  "part_group": "QI",
+  "rule_title": "초췌한 얼굴빛은 문질러 되살린다 (搓塗自美顔)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "초췌한 얼굴빛은 문질러 되살린다 (搓塗自美顔)",
+  "original_quote": "「顔色憔悴所由心思過度勞碌不謹毎晨静坐閉目凝神存養神炁冲澹自内達外以兩手搓熱拂面七次仍以𠻳津塗面搓拂數次行之半月則皮膚光潤容悦澤大過尋常矣」",
+  "edition_location": "《遵生八牋》 권十 (四庫全書 文淵閣本 KR3j0172_010-65a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "얼굴빛이 초췌해지는 것은 생각이 지나치고 몸을 함부로 고달프게 하기 때문이다. 매일 새벽 고요히 앉아 눈을 감고 정신을 모아 신기를 기르면, 맑고 담담한 기운이 안에서 밖으로 퍼진다. 두 손을 비벼 뜨겁게 해 얼굴을 일곱 번 쓸어 주고, 침을 얼굴에 바르고 몇 번 더 문지른다. 반달만 하면 살결이 윤택해지고 얼굴이 기쁘게 피어 보통 때보다 훨씬 낫다(《준생팔전》 권10 〈차도자미안〉).",
+  "modern_summary": "얼굴빛이 거칠고 어두워지는 뿌리는 지나친 생각과 과로에 있다. 새벽에 잠시 눈을 감고 마음을 모은 뒤 손바닥을 비벼 얼굴을 쓸어 주는 짧은 습관이 혈색을 되살린다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-01",
+   "REM-GROOM-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-027",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-318",
+  "part_group": "QI",
+  "rule_title": "정신을 모아 신을 기른다 (専精養神)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "정신을 모아 신을 기른다 (専精養神)",
+  "original_quote": "「専精養神不為物雜謂之清反神服氣安而不動謂之靜制念以定志靜身以安神保氣以存精思慮兼忘𡨕想内視則身神竝一以近於道」",
+  "edition_location": "《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-48b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "정신을 오로지하여 신을 기르고 사물에 섞이지 않는 것을 맑음이라 하고, 신을 돌이키고 기를 거두어 편안히 움직이지 않는 것을 고요함이라 한다. 생각을 다스려 뜻을 정하고, 몸을 고요히 하여 신을 편안히 하며, 기를 지켜 정을 보존한다. 생각을 모두 잊고 고요히 안을 들여다보면 몸과 신이 하나가 되어 도에 가까워진다(《준생팔전》 권1 〈청수묘론전〉, 《군선어록》 인용).",
+  "modern_summary": "흩어진 생각을 하나로 모으고 몸을 고요히 하는 시간이 신과 기를 지켜 준다. 하루 몇 분이라도 생각을 내려놓고 고요히 앉는 습관이 맑은 기색의 바탕이 된다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-027",
   "verification": "검증중"
  },
  {

@@ -21,10 +21,10 @@
       "note": "RPT-A-009 할당 30 중 9개. Tier 1–2 Kanripo 전 원전과 Tier 3 殆知閣 5종을 眉로 전수 검색. 남은 대목은 기존 규칙과 겹침 또는 같은 주장(重眉勇·斜卓·過眼·貫紫·稀眼·眉低·纖細技藝)"
     },
     "EYE": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": "RPT-A-026 할당 90 중 0개(부분). 미달 사유: 시간/사용량. Tier 3 전수 열람 끝, Tier 1–2 넓은 창 남음. 진행 중 유지"
+      "status": "closed",
+      "closed_on": "2026-12-18",
+      "closed_batch": "RPT-A-027",
+      "note": "Tier 1–2 등록 원전 49종의 目|眼|視|睛|眸|瞻 넓은 창(7자 겹침 걸러낸 1,754곳)을 RPT-A-024–027에 걸쳐 전부 열람(의서 3e 계열은 養生·勿·宜·不可·傷目·久視 줄만), Tier 3 殆知閣 상서 5종 目|眼|睛|视|眸 창 374곳 전수 열람(RPT-A-026). 새 규칙이 할당 90보다 적어(RPT-A-026 0개, RPT-A-027 1개) 마감"
     },
     "NOSE": {
       "status": "closed",
@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-026 할당 90 중 0개(부분). 미달 사유: 시간/사용량. Tier 3 전수 열람 끝, Tier 1–2 넓은 창 남음. 진행 중 유지"
+      "note": "RPT-A-027 할당 90(+재분배 29) 중 0개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-026 할당 90 중 0개(부분). 미달 사유: 시간/사용량. Tier 3 전수 열람 끝, Tier 1–2 넓은 창 남음. 진행 중 유지"
+      "note": "RPT-A-027 할당 90(+재분배 29) 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-026 할당 90 중 1개(부분). 미달 사유: 시간/사용량. Tier 3 전수 열람 끝, Tier 1–2 넓은 창 남음. 진행 중 유지"
+      "note": "RPT-A-027 할당 90(+재분배 29) 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -1953,6 +1953,85 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-18T10:50:57Z"
+    },
+    {
+      "batch": "RPT-A-027",
+      "started_at": "2026-12-18T15:44:44Z",
+      "status": "done",
+      "date": "2026-12-18",
+      "target": 360,
+      "active_parts": 4,
+      "quota_per_part": 90,
+      "added": {
+        "EYE": 1,
+        "MOUTH": 0,
+        "QI": 2,
+        "BODY": 2
+      },
+      "added_total": 5,
+      "closed": [
+        {
+          "part": "EYE",
+          "added": 1,
+          "reason": "Tier 1–3 전수 검색 후 할당 90 미달(1개)"
+        }
+      ],
+      "partial": [
+        {
+          "part": "MOUTH",
+          "added": 0,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "QI",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 1,
+      "redistribution_note": "EYE 마감으로 남은 몫 89를 진행 중 3개 부위에 29씩 재분배(1바퀴)했으나 시간/사용량으로 채우지 못해 버림",
+      "rules_total": 3057,
+      "tier12": 5,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "tier_by_part": {
+        "EYE": [
+          1,
+          0
+        ],
+        "MOUTH": [
+          0,
+          0
+        ],
+        "QI": [
+          2,
+          0
+        ],
+        "BODY": [
+          2,
+          0
+        ]
+      },
+      "new_sources": [],
+      "search_log": {
+        "EYE": "f25_EYE 중 RPT-A-026에서 안 읽은 513곳(經·儒家·新書·孔叢子·遵生八牋·墨子·說苑·顔氏家訓·韓詩外傳·禮記·孟子·管子·鬼谷子·中說·長短經·金樓子 등) 전수 열람 → 遵生八牋 運睛 1개. 마감",
+        "QI": "EYE 넓은 창 열람 중 만난 遵生八牋 권1·10 대목 2개. QI 넓은 창(f25_QI 3,735곳)은 미열람",
+        "BODY": "EYE 넓은 창 열람 중 만난 新書 容經 跪容·跘旋之容 2개(容經의 나머지 立·坐·行·趨·禁은 BODY-222–226). BODY 넓은 창(f25_BODY 2,019곳)은 미열람",
+        "MOUTH": "이번 실행 새 검색 없음"
+      },
+      "aux": "이번 실행도 부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "EYE 마감(closed). EYE 1(遵生八牋 運睛), QI 2(遵生八牋 搓塗自美顔·群仙語錄 専精養神), BODY 2(新書 容經 跪容·跘旋之容). 새 원전 없음. 제외: 鬼谷子 實意法(본문·주석 섞임), 顔氏家訓 見似目瞿(諱 풍속), 新書 坐車·立車·兵車之容(수레 의례, 현대 적용 어려움). 다음 실행: 진행 중 3개 부위(MOUTH·QI·BODY) × 할당 120, QI·BODY 넓은 창 열람으로 마감 판단",
+      "next_quota": {
+        "active_parts": 3,
+        "quota_per_part": 120
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-18T15:48:15Z"
     }
   ],
   "finished_on": null,
