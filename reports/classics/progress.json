@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-030 할당 120 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-031 할당 180 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,7 +66,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-030 할당 120 중 11개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-031 할당 180 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "closed",
@@ -2232,6 +2232,61 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-19T05:47:33Z"
+    },
+    {
+      "batch": "RPT-A-031",
+      "started_at": "2026-12-19T10:45:03Z",
+      "status": "done",
+      "date": "2026-12-19",
+      "target": 360,
+      "active_parts": 2,
+      "quota_per_part": 180,
+      "added": {
+        "MOUTH": 3,
+        "QI": 7
+      },
+      "added_total": 10,
+      "closed": [],
+      "partial": [
+        {
+          "part": "QI",
+          "added": 7,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 3,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 3107,
+      "tier12": 10,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "tier_by_part": {
+        "MOUTH": [
+          3,
+          0
+        ],
+        "QI": [
+          7,
+          0
+        ]
+      },
+      "new_sources": [],
+      "search_log": {
+        "QI": "f25_QI 중 의서·遵生八牋을 뺀 經·子·史 30종 창을 養·治氣·和·平·靜·清·怒·喜·憂·欲·志로 좁힌 408곳(qq31) 전수 열람 → 人物志 九徵, 大戴禮記 曾子立事, 淮南子 原道·俶真·氾論·齊俗, 藝文類聚 권75(文子) 7개. 남은 f25_QI: 素問 855·靈樞 628·千金方 452·諸病源候論 203 등 의서 약 2,100곳",
+        "MOUTH": "人物志(3j0011) 원문 전체를 辯·說·善言·言者·辭로 검색 후 7자 겹침 걸러 열람 → 材理 說之三失·難有六構·通材之人 3개"
+      },
+      "aux": "부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "QI 7, MOUTH 3. 새 원전 없음. 제외: 文王官人 有守者(QI-138과 주장 겹침), 淮南 大怒破陰(QI-158), 淮南 使耳目精明(QI-288과 비슷), 華佗 戶樞(QI-193과 같은 주장), 荀子 治氣養生(QI-264와 같은 편), 人物志 理勝辭勝(MOUTH-293), 世說 王藍田(성냄 일화, QI-301·302와 주장 겹침), 曾子立事 言必思復(같은 단락 쪼개기 방지). 다음 실행: 2개 부위 × 180, 의서 창은 개운 규칙으로 쓸 대목이 적어 훑어본 뒤 QI 마감 판단",
+      "next_quota": {
+        "active_parts": 2,
+        "quota_per_part": 180
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-19T10:48:07Z"
     }
   ],
   "finished_on": null,
