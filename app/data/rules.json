@@ -93668,6 +93668,84 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "MOUTH-343",
+  "part_group": "MOUTH",
+  "rule_title": "말은 기운이 평온해야 법도가 선다 (言貴乎氣平)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-03"
+  ],
+  "classics_summary": "《玉管照神局》",
+  "classics_unmapped": [],
+  "feature_condition": "말은 기운이 평온해야 법도가 선다 (言貴乎氣平)",
+  "original_quote": "「大凡人言貴乎氣平氣平則言法度言貴乎氣和氣和則言有章制與人之言貴乎有信接人之言貴乎有禮䜛言不入耳邪言勿出口」",
+  "edition_location": "《玉管照神局》 권하 (四庫全書 文淵閣本 KR3g0044_003-20b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局》",
+  "literal_translation": "무릇 사람의 말은 기운이 평온함을 귀하게 여기니, 기운이 평온하면 말에 법도가 있다. 말은 기운이 온화함을 귀하게 여기니, 기운이 온화하면 말에 조리가 있다. 남과 하는 말은 믿음이 있어야 하고, 사람을 대하는 말은 예가 있어야 한다. 헐뜯는 말은 귀에 들이지 말고, 삿된 말은 입 밖에 내지 말라(《옥관조신국》 권하 〈논언담〉).",
+  "modern_summary": "말의 품격은 말하기 전의 기운에서 정해진다. 흥분했을 때는 말을 늦추고, 신의와 예를 갖춘 말만 하며, 남을 헐뜯는 말은 듣지도 옮기지도 않는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-344",
+  "part_group": "MOUTH",
+  "rule_title": "말은 함부로 내지 않고 차례를 지킨다 (言不妄發 必有序)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-03"
+  ],
+  "classics_summary": "《玉管照神局》",
+  "classics_unmapped": [],
+  "feature_condition": "말은 함부로 내지 않고 차례를 지킨다 (言不妄發 必有序)",
+  "original_quote": "「人之心與物對而反為物之所誘也則情偽百出而寓之於言則其未嘗無悔吝心之所生故言不妄發也必守理焉言不妄陳也必有序焉」",
+  "edition_location": "《玉管照神局》 권하 (四庫全書 文淵閣本 KR3g0044_003-20a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局》",
+  "literal_translation": "사람의 마음이 바깥 사물을 마주하다가 도리어 사물에 이끌리면 참과 거짓이 갖가지로 생겨 말에 담기니, 후회와 허물이 마음에서 생기지 않은 적이 없다. 그러므로 말은 함부로 내지 않고 반드시 이치를 지키며, 함부로 늘어놓지 않고 반드시 차례가 있어야 한다(《옥관조신국》 권하 〈논언담〉).",
+  "modern_summary": "말실수는 마음이 바깥 일에 휩쓸릴 때 생긴다. 말하기 전에 이치에 맞는지, 순서가 서 있는지 한 번 정리하는 습관이 후회할 말을 줄인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "MOUTH-35",
   "part_group": "MOUTH",
   "rule_title": "깊고 차분하며 말이 적음 (深沉言語少)",
@@ -115686,6 +115764,201 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "QI-345",
+  "part_group": "QI",
+  "rule_title": "속이 고르면 뜻이 도탑다 (内平則志篤)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-03"
+  ],
+  "classics_summary": "《玉管照神局》",
+  "classics_unmapped": [],
+  "feature_condition": "속이 고르면 뜻이 도탑다 (内平則志篤)",
+  "original_quote": "「其内平則志篤其外舒則氣和」",
+  "edition_location": "《玉管照神局》 권상 (四庫全書 文淵閣本 KR3g0044_001-6a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局》",
+  "literal_translation": "기운은 안이 고르면 뜻이 도탑고, 밖이 펴지면 기운이 온화하다(《옥관조신국》 권상).",
+  "modern_summary": "마음속이 고르면 뜻이 흔들리지 않고, 몸과 표정이 펴져 있으면 기운이 부드럽게 드러난다. 속을 먼저 가라앉히고 어깨와 얼굴의 긴장을 푸는 것이 기운을 다스리는 첫걸음이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-346",
+  "part_group": "QI",
+  "rule_title": "부귀보다 마음의 여유 (心地空閑)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-03"
+  ],
+  "classics_summary": "《玉管照神局》",
+  "classics_unmapped": [],
+  "feature_condition": "부귀보다 마음의 여유 (心地空閑)",
+  "original_quote": "「今之人享富貴而心不足不快者多矣其神氣安静之人心地空閑而所爲放心」",
+  "edition_location": "《玉管照神局》 권상 (四庫全書 文淵閣本 KR3g0044_001-8b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局》",
+  "literal_translation": "지금 사람들 가운데 부귀를 누리면서도 마음이 차지 않아 즐겁지 못한 이가 많다. 신기가 편안하고 고요한 사람은 마음 바탕이 넉넉하고 한가로워 하는 일에 마음을 놓을 수 있다(《옥관조신국》 권상).",
+  "modern_summary": "가진 것이 많아도 마음이 늘 부족하면 얼굴에 불만이 서린다. 바깥의 조건보다 마음을 한가롭게 비우는 시간을 갖는 것이 편안한 기색을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-MIND-04"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-347",
+  "part_group": "QI",
+  "rule_title": "다섯 기운과 그 그늘 (不寛則隘)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-03"
+  ],
+  "classics_summary": "《玉管照神局》",
+  "classics_unmapped": [],
+  "feature_condition": "다섯 기운과 그 그늘 (不寛則隘)",
+  "original_quote": "「氣剛可以制物氣清可以表物氣正可以理物不寛則隘不和則戾不剛則懦不清則濁不正則偏」",
+  "edition_location": "《玉管照神局》 권하 (四庫全書 文淵閣本 KR3g0044_003-14a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《玉管照神局》",
+  "literal_translation": "기운이 굳세면 일을 제어할 수 있고, 맑으면 남의 본보기가 될 수 있으며, 바르면 일을 다스릴 수 있다. 너그럽지 않으면 좁아지고, 온화하지 않으면 사나워지며, 굳세지 않으면 나약해지고, 맑지 않으면 탁해지며, 바르지 않으면 치우친다(《옥관조신국》 권하).",
+  "modern_summary": "너그러움·온화함·굳셈·맑음·바름은 서로 보완하는 다섯 기운이다. 자신에게 부족한 쪽이 무엇인지 살펴, 좁아지면 너그러움을, 사나워지면 온화함을 의식적으로 채운다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-348",
+  "part_group": "QI",
+  "rule_title": "공손한 거동과 평온한 기운 (舉動恭謹 性善氣平)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-02"
+  ],
+  "classics_summary": "《太清神鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "공손한 거동과 평온한 기운 (舉動恭謹 性善氣平)",
+  "original_quote": "「形貌清古舉動恭謹性善氣平言極至理雖在朝廷常有山林之趣此修行中來者」",
+  "edition_location": "《太清神鑑》 권一 (四庫全書 文淵閣本 KR3g0045_001-13a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》",
+  "literal_translation": "모습이 맑고 예스러우며 거동이 공손하고 삼가며, 성품이 착하고 기운이 평온하며 말이 지극한 이치에 닿아, 조정에 있어도 늘 산림의 정취를 지니는 사람은 수행에서 온 사람이다(《태청신감》 권1).",
+  "modern_summary": "높은 자리에 있어도 공손한 거동과 평온한 기운, 담백한 마음을 잃지 않는 것이 맑은 인상을 만든다. 바쁜 가운데서도 자연 속에 있는 듯한 여유를 마음에 지니는 연습을 한다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(위의)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-POST-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-349",
+  "part_group": "QI",
+  "rule_title": "기색이 온화하면 사귐에 기쁨이 많다 (氣色和則交遊多喜)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-02"
+  ],
+  "classics_summary": "《太清神鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "기색이 온화하면 사귐에 기쁨이 많다 (氣色和則交遊多喜)",
+  "original_quote": "「氣色和則聚㑹交遊多喜氣色暴則交遊聚㑹多惡」",
+  "edition_location": "《太清神鑑》 권一 (四庫全書 文淵閣本 KR3g0045_001-15a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》",
+  "literal_translation": "기색이 온화하면 모임과 사귐에 기쁨이 많고, 기색이 사나우면 사귐과 모임에 나쁜 일이 많다(《태청신감》 권1).",
+  "modern_summary": "사람을 만날 때의 얼굴빛과 기운이 관계의 분위기를 좌우한다. 모임에 나가기 전 숨을 고르고 표정을 풀어 온화한 기색으로 사람을 맞는다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-02",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "QI-35",
   "part_group": "QI",
   "rule_title": "색은 살갗에, 기는 혈맥에 (色在皮而氣在血脉)",
@@ -115721,6 +115994,201 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-350",
+  "part_group": "QI",
+  "rule_title": "그릇을 몸에 갖추고 때를 기다린다 (藏器於身 待時而動)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-02"
+  ],
+  "classics_summary": "《太清神鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "그릇을 몸에 갖추고 때를 기다린다 (藏器於身 待時而動)",
+  "original_quote": "「居困之時不能致命遂志焉可求通居否之時不能修徳避難焉可求泰此易所謂貴乎藏器於身待時而動之君子也」",
+  "edition_location": "《太清神鑑》 권一 (四庫全書 文淵閣本 KR3g0045_001-18a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》",
+  "literal_translation": "곤궁할 때 목숨을 걸고 뜻을 이루려 하지 않으면 어찌 통하기를 바랄 수 있으며, 막혔을 때 덕을 닦고 어려움을 피하지 않으면 어찌 트이기를 바랄 수 있겠는가. 이것이 《주역》에서 말하는 '그릇을 몸에 갖추고 때를 기다려 움직이는 군자'다(《태청신감》 권1).",
+  "modern_summary": "운이 막힌 시기는 덕과 실력을 쌓는 시기다. 형편이 나아지기를 기다리기만 하지 말고, 곤궁할 때 뜻을 지키고 스스로를 닦아 때가 왔을 때 움직일 준비를 한다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01",
+   "REM-MIND-04"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-351",
+  "part_group": "QI",
+  "rule_title": "기운이 펴지면 빛이 밝다 (氣舒則色暢)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-02"
+  ],
+  "classics_summary": "《太清神鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "기운이 펴지면 빛이 밝다 (氣舒則色暢)",
+  "original_quote": "「夫氣舒則色暢氣恬則色静氣通則光潤華明見於色此皆氣色之善也氣偏則色焦氣滯則色枯氣蔽則憔悴暗黒見於色此皆氣色之凶也」",
+  "edition_location": "《太清神鑑》 권二 (四庫全書 文淵閣本 KR3g0045_002-2a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》",
+  "literal_translation": "기운이 펴지면 빛이 밝게 퍼지고, 기운이 편안하면 빛이 고요하며, 기운이 통하면 윤기 있고 환한 빛이 얼굴에 나타나니 모두 좋은 기색이다. 기운이 치우치면 빛이 타들고, 막히면 메마르며, 가려지면 초췌하고 어두운 빛이 나타나니 모두 나쁜 기색이다(《태청신감》 권2 〈잡설 하〉).",
+  "modern_summary": "얼굴빛은 기운의 상태를 비추는 거울이다. 막히고 치우친 기운을 풀기 위해 호흡과 몸풀기로 기운을 고르게 통하게 하면 얼굴빛이 밝고 윤택해진다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-01",
+   "REM-QI-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-352",
+  "part_group": "QI",
+  "rule_title": "몸·피·기·신은 서로를 기른다 (形能養血 氣能養神)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-02"
+  ],
+  "classics_summary": "《太清神鑑》",
+  "classics_unmapped": [],
+  "feature_condition": "몸·피·기·신은 서로를 기른다 (形能養血 氣能養神)",
+  "original_quote": "「形能養血血能養氣氣能養神是以形全則血全血全則氣全氣全則神全」",
+  "edition_location": "《太清神鑑》 권四 (四庫全書 文淵閣本 KR3g0045_004-1a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太清神鑑》",
+  "literal_translation": "몸은 피를 기르고, 피는 기를 기르며, 기는 신을 기른다. 그러므로 몸이 온전하면 피가 온전하고, 피가 온전하면 기가 온전하며, 기가 온전하면 신이 온전하다(《태청신감》 권4 〈형신〉).",
+  "modern_summary": "정신의 맑음은 몸을 돌보는 데서 시작한다. 잘 먹고 잘 자고 몸을 움직여 바탕을 튼튼히 하면 기운과 눈빛도 따라서 살아난다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-353",
+  "part_group": "QI",
+  "rule_title": "지혜로운 이의 양생: 기쁨과 노여움을 고르게 (和喜怒而安居處)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-23"
+  ],
+  "classics_summary": "《靈樞經》",
+  "classics_unmapped": [],
+  "feature_condition": "지혜로운 이의 양생: 기쁨과 노여움을 고르게 (和喜怒而安居處)",
+  "original_quote": "「故智者之養生也必順四時而適寒暑和喜怒而安居處節隂陽而調剛柔如是則僻邪不至」",
+  "edition_location": "《靈樞經》 권2 (四部叢刊本 KR3e0002_002-14a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《靈樞經》",
+  "literal_translation": "그러므로 지혜로운 사람의 양생은 반드시 네 계절을 따르고 추위와 더위에 맞추며, 기쁨과 노여움을 고르게 하고 거처를 편안히 하며, 음양을 절제하고 굳셈과 부드러움을 조화시킨다. 이렇게 하면 삿된 기운이 이르지 않는다(《영추》 〈본신〉).",
+  "modern_summary": "계절에 맞게 생활하고 감정의 높낮이를 고르게 하며 머무는 곳을 편안하게 하는 것이 기본 양생이다. 감정 조절과 생활 리듬을 함께 챙길 때 기운이 안정된다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-DIET-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-354",
+  "part_group": "QI",
+  "rule_title": "아홉 가지 경계의 말 (九言)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-19"
+  ],
+  "classics_summary": "《太平御覽》",
+  "classics_unmapped": [],
+  "feature_condition": "아홉 가지 경계의 말 (九言)",
+  "original_quote": "「夫子語我九言曰無始亂」「無怙冨無恃寵無違同無慠禮無驕能無復怒無謀非德無犯非義」",
+  "edition_location": "《太平御覽》 권390 (四部叢刊本 KR3k0012_390-2a); 《太平御覽》 권390 (四部叢刊本 KR3k0012_390-2a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《太平御覽》",
+  "literal_translation": "선생께서 나에게 아홉 가지 말씀을 해 주셨다. 어지러움을 먼저 일으키지 말라, 부유함을 믿지 말라, 총애를 믿지 말라, 여럿과 어긋나지 말라, 예를 업신여기지 말라, 재능을 뽐내지 말라, 노여움을 거듭하지 말라, 덕이 아닌 것을 꾀하지 말라, 의가 아닌 것을 범하지 말라(《태평어람》 권390 인용 《좌전》).",
+  "modern_summary": "가진 것과 재능을 믿고 교만해지는 순간 기운이 거칠어진다. 화를 되풀이하지 않고 예를 지키며 남과 어울리는 마음가짐이 오래 가는 좋은 인상을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-032",
   "verification": "검증중"
  },
  {

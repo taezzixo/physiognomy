@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-031 할당 180 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-032 할당 180 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -63,10 +63,10 @@
       "note": "RPT-A-009 할당 30 중 3개. Tier 1–2 Kanripo 전 원전과 Tier 3 殆知閣 5종을 痣|黶|黑子|瘢|靨으로 전수 검색. 남은 대목은 기존 규칙과 겹침 또는 같은 주장(血痣·滅瘢)"
     },
     "QI": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": "RPT-A-031 할당 180 중 7개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "status": "closed",
+      "closed_on": "2026-12-19",
+      "closed_batch": "RPT-A-032",
+      "note": "RPT-A-028~032 전수 검색 후 할당 미달로 마감. 범위: f25_QI 3,732곳 중 經·子·史 창 408곳 전수 열람(RPT-A-031), 의서(素問·靈樞·千金方·諸病源候論)·상서(玉管照神局·太清神鑑 등) 창을 養·和·平·靜·清·怒·喜·憂·欲·志·舒·寛으로 좁힌 116곳 전수 열람(RPT-A-032). 나머지 의서 창은 병증·처방 기술로 개운 규칙 대상 아님. RPT-A-032 할당 180 중 10개"
     },
     "BODY": {
       "status": "closed",
@@ -2287,6 +2287,58 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-19T10:48:07Z"
+    },
+    {
+      "batch": "RPT-A-032",
+      "started_at": "2026-12-19T15:44:44Z",
+      "status": "done",
+      "date": "2026-12-19",
+      "target": 360,
+      "active_parts": 2,
+      "quota_per_part": 180,
+      "added": {
+        "MOUTH": 2,
+        "QI": 10
+      },
+      "added_total": 12,
+      "closed": [
+        "QI"
+      ],
+      "partial": [
+        {
+          "part": "MOUTH",
+          "added": 2,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 3119,
+      "tier12": 2,
+      "tier3": 10,
+      "tier1_xiangshu": 0,
+      "tier_by_part": {
+        "MOUTH": [
+          0,
+          2
+        ],
+        "QI": [
+          2,
+          8
+        ]
+      },
+      "new_sources": [],
+      "search_log": {
+        "QI": "f25_QI 남은 의서·상서 창을 개운 키워드(養·和·平·靜·清·怒·喜·憂·欲·志·舒·寛)로 좁힌 116곳(qm32) 7자 겹침 걸러 전수 열람 → 玉管照神局 권상 2·권하 1, 太清神鑑 권1 3·권2 1·권4 1, 靈樞 本神 1, 太平御覽 권390(左傳 九言) 1. 경·자·사 창은 RPT-A-031에서 전수 열람 끝. QI 마감",
+        "MOUTH": "玉管照神局 권하 〈論言談〉 열람 → 言貴乎氣平·言不妄發 2개. 같은 장의 '通逹者言顯…毒害者言而含笑' 목록은 사람을 말씨로 낙인찍는 내용이라 제외"
+      },
+      "aux": "부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "QI 10, MOUTH 2. QI 마감(검색 범위 소진). 새 원전 없음. 제외: 玉管 '氣長而舒…富夀之人'(수명 예측), 太清 '低視而心暗…小人也'(낙인), 靈樞 '長生久視' 이하(수명), 太清 '不寛則隘' 중복 단락(玉管 쪽 1개만 채택). 다음 실행: 1개 부위(MOUTH) × 360",
+      "next_quota": {
+        "active_parts": 1,
+        "quota_per_part": 360
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-19T15:47:58Z"
     }
   ],
   "finished_on": null,
