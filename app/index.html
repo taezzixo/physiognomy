@@ -37,15 +37,50 @@
           <p class="guide-more">정면 1장만으로도 되지만, <b>정면 2장 + 옆모습(45°)</b>을 넣을수록 해석 신뢰도가 올라가요.</p>
         </div>
 
+        <div class="seg mode" role="radiogroup" aria-label="사진 넣는 방법">
+          <label><input type="radio" name="mode" value="camera" checked><span>카메라로 찍기</span></label>
+          <label><input type="radio" name="mode" value="upload"><span>사진으로 올리기</span></label>
+        </div>
+
         <div class="shoot">
           <div class="seg" role="radiogroup" aria-label="촬영 방식">
-            <label><input type="radio" name="shoot" value="self" checked><span>혼자 찍기</span></label>
-            <label><input type="radio" name="shoot" value="other"><span>찍어주기</span></label>
+            <label><input type="radio" name="shoot" value="self" checked><span>혼자 찍기 <small>전면</small></span></label>
+            <label><input type="radio" name="shoot" value="other"><span>찍어주기 <small>후면</small></span></label>
           </div>
           <p class="shoot-guide" id="shoot-guide" aria-live="polite"></p>
         </div>
 
-        <div class="slots" id="slots"></div>
+        <div class="cam" id="cam-panel">
+          <div class="cam-stage">
+            <video id="cam-video" playsinline muted></video>
+            <canvas id="cam-guide" aria-hidden="true"></canvas>
+            <div class="cam-idle">
+              <button type="button" class="primary" id="cam-start" disabled>카메라 켜기</button>
+              <p class="small">페이스 아이디 등록처럼 정면 → 거리 바꿔 가며 → 옆모습 순서로 안내해요. 영상은 이 기기 안에서만 분석하고, 저장하거나 보내지 않아요.</p>
+            </div>
+          </div>
+          <div class="cam-info">
+            <p class="cam-step" id="cam-step"></p>
+            <p class="cam-say" id="cam-say" aria-live="polite"></p>
+            <div class="cam-progress" id="cam-progress" hidden><span></span></div>
+            <ul class="cam-checks" id="cam-checks"></ul>
+            <div class="cam-btns">
+              <button type="button" class="ghost sm" id="cam-voice" aria-pressed="true">음성 안내 켜짐</button>
+              <button type="button" class="ghost sm" id="cam-skip" hidden>옆모습 건너뛰기</button>
+              <button type="button" class="ghost sm" id="cam-stop">그만 찍기</button>
+            </div>
+            <p class="cam-fps" id="cam-fps"></p>
+          </div>
+          <div class="cam-review" id="cam-review" hidden>
+            <div class="cam-thumbs" id="cam-thumbs"></div>
+            <div class="actions">
+              <button type="button" class="ghost" id="cam-retake">다시 찍기</button>
+              <button type="button" class="primary" id="cam-analyze">분석하기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slots" id="slots" hidden></div>
 
         <label class="check"><input type="checkbox" id="no-filter"><span>뷰티·보정 필터 없이 찍었어요</span></label>
 
