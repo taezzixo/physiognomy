@@ -118,6 +118,11 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .slot-state .err { color: var(--warn); }
 .slot-state ul { margin: 4px 0 0; padding-left: 16px; color: var(--muted); }
 .slot-btns { display: flex; gap: 6px; }
+.shoot { display: grid; gap: 6px; }
+.shoot-guide { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+.check { display: flex; align-items: center; gap: 8px; font-size: .92rem; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.photo-info { margin: 6px 0 0; padding-left: 16px; font-size: .78rem; color: var(--muted); line-height: 1.45; }
 .ghost.sm { padding: 4px 10px; font-size: .82rem; flex: 1; }
 
 /* 신뢰도 */
