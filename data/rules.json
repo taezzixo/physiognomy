@@ -93396,6 +93396,123 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "MOUTH-337",
+  "part_group": "MOUTH",
+  "rule_title": "말 잘함은 어눌함을 이기지 못한다 (不在辯而在訥)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "말 잘함은 어눌함을 이기지 못한다 (不在辯而在訥)",
+  "original_quote": "「困天下之智者不在智而在愚窮天下之辯者不在辯而在訥服天下之勇者不在勇而在怯少言者不為人所忌少行者不為人所短少智者不為人所勞少能者不為人所役」",
+  "edition_location": "《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-19a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "천하의 지혜로운 이를 곤란하게 하는 것은 지혜가 아니라 어리석음이고, 천하의 말 잘하는 이를 궁하게 하는 것은 말솜씨가 아니라 어눌함이며, 천하의 용감한 이를 굴복시키는 것은 용기가 아니라 겁냄이다. 말이 적은 사람은 남에게 꺼림을 받지 않고, 행동이 적은 사람은 흠잡히지 않으며, 지혜를 덜 드러내는 사람은 남에게 부림당해 지치지 않고, 재능을 덜 드러내는 사람은 남의 일에 쓰이지 않는다(《준생팔전》 권1).",
+  "modern_summary": "말솜씨로 남을 이기려 하면 오히려 경계와 반감을 산다. 조금 어눌하더라도 말을 아끼는 사람이 신뢰를 얻고 불필요한 시비에서 벗어난다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-338",
+  "part_group": "MOUTH",
+  "rule_title": "입은 화와 복이 드나드는 집 (口舌者禍福之宫)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "입은 화와 복이 드나드는 집 (口舌者禍福之宫)",
+  "original_quote": "「口舌者禍福之宫危亡之府語言者大命之屬刑禍之部也言出患入言失身亡故聖人當言發而憂懼常如臨淵履氷」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-19a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "입과 혀는 화와 복이 머무는 집이고 위태로움과 망함이 쌓이는 곳간이며, 말은 운명이 달린 곳이고 형벌과 재앙이 드는 곳이다. 말이 나가면 근심이 들어오고, 말을 잘못하면 몸을 망친다. 그러므로 성인은 말을 할 때 깊은 못가에 선 듯 얇은 얼음을 밟는 듯 근심하고 두려워했다(《준생팔전》 권2 〈청수묘론전 하〉).",
+  "modern_summary": "한마디 말이 복을 부르기도 하고 화를 부르기도 한다. 중요한 말을 할 때는 한 번 더 생각하고 조심스럽게 꺼내는 습관이 말로 인한 화를 줄인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-339",
+  "part_group": "MOUTH",
+  "rule_title": "두드리지 않는데 울리는 종 (不扣自鳴)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "두드리지 않는데 울리는 종 (不扣自鳴)",
+  "original_quote": "「不扣自鳴鐘鼓為妖寧口之羞斯氣之浮恂恂呐呐立誠寡尤如瓶是守括囊無咎」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-52a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "두드리지 않았는데 저절로 울리는 종과 북은 요망한 것이다. 입의 부끄러움은 기운이 들뜬 데서 온다. 조심스럽고 어눌하게 하여 정성을 세우고 허물을 줄이며, 병마개처럼 입을 지키고 자루를 묶듯 하면 허물이 없다(《준생팔전》 권2가 실은 수양 잠언 가운데 〈많은 말을 경계함〉).",
+  "modern_summary": "묻지도 않은 말을 앞서 늘어놓는 것은 들뜬 기운 탓이다. 대화에서 상대가 청하기 전에 나서지 않고, 말하고 싶을 때 한 번 숨을 고르는 습관이 허물을 줄인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-QI-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "MOUTH-34",
   "part_group": "MOUTH",
   "rule_title": "한 줌으로 오므린 입 (口如一撮)",
@@ -114673,6 +114790,123 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "QI-327",
+  "part_group": "QI",
+  "rule_title": "생각이 일어나면 바로 알아차린다 (念起即覺)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "생각이 일어나면 바로 알아차린다 (念起即覺)",
+  "original_quote": "「念起念止皆自心念起則一切煩惱起念止則一切煩惱止何不見心以息此念念起即覺如川欲泄簣土可塞襄陵勢絶如火欲燃杯水可沃燎原勢滅覺念止念宜速而切」",
+  "edition_location": "《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-25a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "생각이 일어나고 그치는 것은 모두 내 마음에서 비롯된다. 생각이 일어나면 온갖 번뇌가 일어나고, 생각이 그치면 온갖 번뇌가 그친다. 어찌 마음을 살펴 이 생각을 쉬게 하지 않는가. 생각이 일어나면 곧 알아차려야 한다. 냇물이 넘치려 할 때는 흙 한 삼태기로 막을 수 있으나 언덕을 넘으면 막을 수 없고, 불이 붙으려 할 때는 물 한 잔으로 끌 수 있으나 들판을 태우면 끌 수 없다. 생각을 알아차려 멈추는 일은 빠르고 절실해야 한다(《준생팔전》 권1 〈청수묘론전 상〉).",
+  "modern_summary": "근심과 짜증은 작은 생각에서 시작해 금세 커진다. 마음이 흔들리기 시작하는 순간을 알아차리고 숨을 한 번 고르는 습관이 기색을 평온하게 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-QI-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-328",
+  "part_group": "QI",
+  "rule_title": "빛을 머금고 드러내지 않는다 (含光藏輝)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "빛을 머금고 드러내지 않는다 (含光藏輝)",
+  "original_quote": "「慧是心用用多則心勞初得少慧悦而多辦神氣漏泄」「若大人含光藏輝以期全備凝神寳氣神與道合」",
+  "edition_location": "《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-37b); 《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-37b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "지혜는 마음의 쓰임이니, 많이 쓰면 마음이 지친다. 처음 작은 지혜를 얻고 기뻐하며 많이 드러내면 신기가 새어 나간다. … 큰사람은 빛을 머금고 광채를 감추어 온전함을 기다리며, 신을 모으고 기를 아껴 신이 도와 하나가 된다(《준생팔전》 권1 〈청수묘론전 상〉).",
+  "modern_summary": "재주와 지식을 드러내려 애쓰면 마음이 지치고 기운이 흩어진다. 아는 것을 다 내보이지 않고 안으로 갈무리하는 태도가 깊고 차분한 기색을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-329",
+  "part_group": "QI",
+  "rule_title": "세상이 좋아하는 것에 끌려가지 않는다 (心隨境轉)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "세상이 좋아하는 것에 끌려가지 않는다 (心隨境轉)",
+  "original_quote": "「栖雲先生曰心隨境轉境逐心生若要心定世人愛的我不愛世人做的我不做紅塵萬縁勾引不動自然心清意靜」",
+  "edition_location": "《遵生八牋》 권一 (四庫全書 文淵閣本 KR3j0172_001-41b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "서운선생이 말했다. '마음은 처지를 따라 바뀌고, 처지는 마음을 좇아 생긴다. 마음을 안정시키려면, 세상 사람이 좋아하는 것을 나는 좋아하지 않고 세상 사람이 하는 것을 나는 하지 않는다. 세속의 온갖 인연이 끌어당겨도 움직이지 않으면 저절로 마음이 맑고 뜻이 고요해진다'(《준생팔전》 권1).",
+  "modern_summary": "남들이 좇는 유행과 자극에 일일이 끌려가면 마음이 쉴 틈이 없다. 내게 필요한 것만 고르고 나머지는 흘려보내는 연습이 맑고 고요한 기운을 기른다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "QI-33",
   "part_group": "QI",
   "rule_title": "기름처럼 희고 오이처럼 푸름 (脂白苽青合賢淑)",
@@ -114708,6 +114942,318 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-330",
+  "part_group": "QI",
+  "rule_title": "날마다 쉼이 즐거움, 많이 구함이 근심 (樂莫樂於日休)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "날마다 쉼이 즐거움, 많이 구함이 근심 (樂莫樂於日休)",
+  "original_quote": "「樂莫樂於日休憂莫憂於多求」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-11b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "즐거움은 날마다 쉬는 것보다 큰 것이 없고, 근심은 많이 구하는 것보다 큰 것이 없다(허재의 말, 《준생팔전》 권2 〈청수묘론전 하〉).",
+  "modern_summary": "욕심이 많을수록 근심이 늘고 기색이 어두워진다. 하루 한 번 일을 내려놓고 쉬는 시간을 지키고, 꼭 필요하지 않은 바람을 하나씩 줄인다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-331",
+  "part_group": "QI",
+  "rule_title": "기가 맑으면 신이 펴진다 (氣清則神暢)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "기가 맑으면 신이 펴진다 (氣清則神暢)",
+  "original_quote": "「戒滿意之食省爽口之味冬食不得太煖夏食不得太凉氣清則神暢氣濁則神昏氣亂則神勞氣衰則神去」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-13b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "배가 가득 찰 만큼 먹지 말고 입에 당기는 맛을 줄이며, 겨울 음식은 너무 뜨겁지 않게, 여름 음식은 너무 차지 않게 한다. 기가 맑으면 신이 펴지고, 기가 탁하면 신이 어두워지며, 기가 어지러우면 신이 지치고, 기가 쇠하면 신이 떠난다(《준생팔전》 권2 〈청수묘론전 하〉).",
+  "modern_summary": "과식과 자극적인 음식은 기운을 탁하게 해 정신을 흐리게 한다. 배를 조금 덜 채우고 음식의 온도를 알맞게 하면 맑은 기운과 또렷한 정신을 지키기 쉽다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-DIET-01",
+   "REM-DIET-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-332",
+  "part_group": "QI",
+  "rule_title": "굳센 기운과 부드러운 기운 (君子行正氣)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "굳센 기운과 부드러운 기운 (君子行正氣)",
+  "original_quote": "「氣之剛者髙嚴壯徤氣之柔者仁慈敦篤所以君子行正氣小人行邪氣」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-18a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "기가 굳센 사람은 높고 엄하며 씩씩하고, 기가 부드러운 사람은 어질고 자애로우며 도탑다. 그러므로 군자는 바른 기운을 행하고 소인은 삿된 기운을 행한다(《준생팔전》 권2 〈청수묘론전 하〉).",
+  "modern_summary": "굳센 기운이든 부드러운 기운이든 저마다 쓸모가 있지만, 그것을 바르게 쓰느냐가 사람을 가른다. 타고난 기질을 탓하기보다 바른 쪽으로 쓰는 습관을 들이는 것이 개운의 출발이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-333",
+  "part_group": "QI",
+  "rule_title": "마음이 고요하면 더위도 덜하다 (常如氷雪在心)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "마음이 고요하면 더위도 덜하다 (常如氷雪在心)",
+  "original_quote": "「更宜調息净心常如氷雪在心炎熱亦於吾心少减不可以熱為熱更生熱矣」",
+  "edition_location": "《遵生八牋》 권四 (四庫全書 文淵閣本 KR3j0172_004-7a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "여름에는 숨을 고르고 마음을 맑게 하여, 늘 마음속에 얼음과 눈이 있는 듯이 하면 더위도 내 마음에서 조금 줄어든다. 더위를 덥다고만 여기면 더 덥게 느껴진다(《준생팔전》 권4 〈사시조섭전〉 여름).",
+  "modern_summary": "덥고 짜증 나는 날일수록 숨을 천천히 고르고 마음을 가라앉히면 몸이 느끼는 불쾌함도 줄어든다. 날씨에 따라 쉽게 붉어지고 들뜨는 기색을 다스리는 방법이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-02",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-334",
+  "part_group": "QI",
+  "rule_title": "의심이 그치지 않으면 마음이 주인을 잃는다 (疑惑不已)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "의심이 그치지 않으면 마음이 주인을 잃는다 (疑惑不已)",
+  "original_quote": "「書曰疑惑不已則心無所主正氣不行外邪来干失寐忘寢昏昏黙黙漸成虚勞」",
+  "edition_location": "《遵生八牋》 권十 (四庫全書 文淵閣本 KR3j0172_010-7b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "옛 책에 이르기를, 의심이 그치지 않으면 마음에 주인이 없어 바른 기운이 돌지 못하고 바깥의 삿된 기운이 들어온다. 잠을 잃고 잠자리를 잊으며 멍하고 말이 없어져 점점 허약해진다고 했다(《준생팔전》 권10 〈연년각병전〉).",
+  "modern_summary": "풀리지 않는 의심과 걱정을 오래 품으면 잠과 기력이 함께 무너진다. 의심나는 일은 확인하거나 내려놓기로 정해 마음의 중심을 되찾는 것이 기색을 지키는 길이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-MIND-04"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-335",
+  "part_group": "QI",
+  "rule_title": "미워함도 사랑함도 깊이 빠지지 않는다 (勿深憎 勿溺愛)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "미워함도 사랑함도 깊이 빠지지 않는다 (勿深憎 勿溺愛)",
+  "original_quote": "「心有所憎勿深憎當運心於平等心有所愛勿溺愛不令偏頗而改正不然損性傷神」",
+  "edition_location": "《遵生八牋》 권十 (四庫全書 文淵閣本 KR3j0172_010-7b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "마음에 미운 것이 있어도 깊이 미워하지 말고 마음을 고르게 써야 하며, 마음에 사랑하는 것이 있어도 사랑에 빠지지 말아야 한다. 치우치지 않게 하여 바로잡지 않으면 본성이 상하고 신이 다친다(《준생팔전》 권10 〈연년각병전〉).",
+  "modern_summary": "미움과 애착 어느 쪽이든 깊이 빠지면 마음이 한쪽으로 기울고 기운이 상한다. 좋고 싫음을 느끼되 한 걸음 물러나 고르게 바라보는 연습이 평온한 얼굴을 만든다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-336",
+  "part_group": "QI",
+  "rule_title": "나이에 맞게 마음을 쓴다 (老而寡慾)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "나이에 맞게 마음을 쓴다 (老而寡慾)",
+  "original_quote": "「列子曰少不勤行壯不競時長而安貧老而寡慾閒心勞形養生之方也」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-22b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "열자가 말했다. '젊어서는 부지런히 행하지 않고, 장성해서는 때를 다투지 않으며, 나이 들어서는 가난을 편안히 여기고, 늙어서는 욕심을 줄인다. 마음은 한가롭게 하고 몸은 부지런히 움직이는 것이 양생의 방법이다'(《준생팔전》 권2 〈청수묘론전 하〉).",
+  "modern_summary": "나이에 따라 내려놓을 것을 알고, 마음은 여유롭게 몸은 부지런히 쓰는 것이 기운을 오래 지키는 길이다. 조급한 경쟁심을 줄이고 하루 일정에 몸을 움직이는 시간을 넣는다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-POST-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-337",
+  "part_group": "QI",
+  "rule_title": "모든 일에 너그러우면 복이 두터워진다 (萬事從寛其福自厚)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "모든 일에 너그러우면 복이 두터워진다 (萬事從寛其福自厚)",
+  "original_quote": "「塵生便掃莫論是否百年偶聚何苦煩惱太虚之内無物不有萬事從寛其福自厚」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-52a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "먼지가 일면 곧 쓸어 낼 뿐 옳고 그름을 따지지 말라. 백 년 우연히 만난 인생에 무엇하러 괴로워하는가. 넓은 세상에 없는 것이 없으니, 모든 일을 너그럽게 대하면 복이 저절로 두터워진다(《준생팔전》 권2가 실은 수양 잠언 가운데 〈분노를 없앰〉).",
+  "modern_summary": "언짢은 일은 먼지 털듯 바로 털어 내고 시비를 오래 붙들지 않는다. 너그러운 태도가 노여움을 줄이고 얼굴빛을 부드럽게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-030",
   "verification": "검증중"
  },
  {
