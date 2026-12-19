@@ -93551,6 +93551,123 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "MOUTH-340",
+  "part_group": "MOUTH",
+  "rule_title": "설득의 세 가지 실수 (說之三失)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-20"
+  ],
+  "classics_summary": "《人物志》",
+  "classics_unmapped": [],
+  "feature_condition": "설득의 세 가지 실수 (說之三失)",
+  "original_quote": "「故善接論者度所長而論之歷之不動則不說也傍無聽逹則不難也不善接論者說之以雜反說之以雜反則不入矣善喻者以一言明數事不善喻者百言不明一意百言不明一意則不聼也是說之三失也」",
+  "edition_location": "《人物志》 권1 (四部叢刊本 KR3j0011_001-18a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人物志》",
+  "literal_translation": "그러므로 토론을 잘하는 사람은 상대의 장점을 헤아려 그에 맞게 논하고, 여러 번 말해도 상대가 움직이지 않으면 더 설명하지 않으며, 곁에 들어 줄 사람이 없으면 따지지 않는다. 토론을 못하는 사람은 상대와 반대되는 방식으로 섞어 말하니, 그러면 받아들여지지 않는다. 비유를 잘하는 사람은 한마디로 여러 일을 밝히지만, 비유를 못하는 사람은 백 마디로도 한 뜻을 밝히지 못하니, 그러면 상대가 듣지 않는다. 이것이 설득의 세 가지 실수다(《인물지》 권상 〈재리〉).",
+  "modern_summary": "말을 많이 한다고 설득되는 것이 아니다. 상대가 잘 받아들이는 방식을 헤아리고, 통하지 않으면 멈추며, 핵심을 한마디로 짚는 연습이 말의 힘을 키운다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-341",
+  "part_group": "MOUTH",
+  "rule_title": "반박할 때는 근본을 짚고 기세를 꺾지 않는다 (下其盛銳)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-20"
+  ],
+  "classics_summary": "《人物志》",
+  "classics_unmapped": [],
+  "feature_condition": "반박할 때는 근본을 짚고 기세를 꺾지 않는다 (下其盛銳)",
+  "original_quote": "「善難者務釋事本不善難者舍本而理末舍本而理末則辭構矣善攻彊者下其盛銳扶其本指以漸攻之不善攻彊者引其誤辭以挫其銳意挫其銳意則氣搆矣」",
+  "edition_location": "《人物志》 권1 (四部叢刊本 KR3j0011_001-18b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人物志》",
+  "literal_translation": "따지기를 잘하는 사람은 일의 근본을 풀어 밝히지만, 못하는 사람은 근본을 버리고 끝만 다투니, 그러면 말싸움이 생긴다. 강한 상대를 잘 공략하는 사람은 그 기세를 누그러뜨리고 본뜻을 받쳐 주며 차근차근 설득하지만, 못하는 사람은 상대의 실언을 끌어다 날카로운 기세를 꺾으려 하니, 그러면 감정싸움이 생긴다(《인물지》 권상 〈재리〉).",
+  "modern_summary": "논쟁에서 상대의 말실수를 꼬투리 잡으면 이겨도 감정이 상한다. 핵심 쟁점에 집중하고 상대의 본뜻을 인정하면서 천천히 말하는 것이 다툼 없이 뜻을 전하는 말씨다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-342",
+  "part_group": "MOUTH",
+  "rule_title": "이치가 충분하면 말을 멈춘다 (善言出己 理足則止)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-20"
+  ],
+  "classics_summary": "《人物志》",
+  "classics_unmapped": [],
+  "feature_condition": "이치가 충분하면 말을 멈춘다 (善言出己 理足則止)",
+  "original_quote": "「與通人言則同解而心喻與衆人言則察色而順性雖明包衆理不以尚人聦叡資給不以先人善言出巳理足則止鄙誤在人過而不迫」",
+  "edition_location": "《人物志》 권1 (四部叢刊本 KR3j0011_001-21a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人物志》",
+  "literal_translation": "두루 통한 사람은 통한 사람과 말할 때는 함께 이해하여 마음으로 깨닫고, 보통 사람과 말할 때는 낯빛을 살펴 그 성품에 맞춘다. 온갖 이치를 알아도 남 위에 서려 하지 않고, 총명하고 말재주가 있어도 남보다 앞서려 하지 않는다. 좋은 말이 자기에게서 나와도 이치가 충분하면 멈추고, 남의 잘못과 실수는 지나치더라도 몰아붙이지 않는다(《인물지》 권상 〈재리〉).",
+  "modern_summary": "옳은 말이라도 할 만큼 했으면 멈추고, 상대의 실수를 끝까지 몰아붙이지 않는 것이 말의 품격이다. 상대의 이해 정도와 낯빛을 살펴 말의 깊이를 맞춘다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "MOUTH-35",
   "part_group": "MOUTH",
   "rule_title": "깊고 차분하며 말이 적음 (深沉言語少)",
@@ -115257,6 +115374,84 @@
   "verification": "검증중"
  },
  {
+  "rule_id": "QI-338",
+  "part_group": "QI",
+  "rule_title": "치우친 기질의 다섯 허물 (氣而不清則越)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-20"
+  ],
+  "classics_summary": "《人物志》",
+  "classics_unmapped": [],
+  "feature_condition": "치우친 기질의 다섯 허물 (氣而不清則越)",
+  "original_quote": "「是故直而不柔則木勁而不精則力固而不端則愚氣而不清則越暢而不平則蕩」",
+  "edition_location": "《人物志》 권1 (四部叢刊本 KR3j0011_001-4b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《人物志》",
+  "literal_translation": "그러므로 곧기만 하고 부드럽지 못하면 뻣뻣해지고, 굳세기만 하고 정밀하지 못하면 힘만 쓰게 되며, 굳기만 하고 바르지 못하면 어리석어지고, 기운이 맑지 못하면 들떠 흩어지며, 활달하기만 하고 고르지 못하면 방탕해진다(《인물지》 권상 〈구징〉).",
+  "modern_summary": "타고난 장점도 짝이 되는 덕이 없으면 허물이 된다. 기운이 센 사람은 맑음과 고름을 함께 기르고, 곧은 사람은 부드러움을 더하는 식으로 자기 기질의 반대쪽을 채우는 것이 개운의 길이다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-339",
+  "part_group": "QI",
+  "rule_title": "이익·욕심·분노 앞에서 떠올릴 것 (忿怒思患)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-25"
+  ],
+  "classics_summary": "《大戴禮記》",
+  "classics_unmapped": [],
+  "feature_condition": "이익·욕심·분노 앞에서 떠올릴 것 (忿怒思患)",
+  "original_quote": "「君子見利思辱見惡思詬」「嗜慾思恥忿怒思患」",
+  "edition_location": "《大戴禮記》 권四 (四部叢刊本 KR1d0076_004-4a); 《大戴禮記》 권四 (四部叢刊本 KR1d0076_004-4a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《大戴禮記》",
+  "literal_translation": "군자는 이익을 보면 욕됨을 생각하고, 나쁜 일을 보면 부끄러움을 생각하며, 욕심이 일면 수치를 생각하고, 분노가 일면 뒤따를 근심을 생각한다(《대대례기》 〈증자입사〉).",
+  "modern_summary": "욕심과 분노가 치밀 때 그 뒤에 올 결과를 한 번 떠올리면 감정이 가라앉는다. 화가 날 때 '이 말과 행동이 내일 어떤 근심이 될까'를 먼저 묻는 습관을 들인다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
   "rule_id": "QI-34",
   "part_group": "QI",
   "rule_title": "형·신·기·색 모두 막힘이 없음 (形神氣色都無滯)",
@@ -115293,6 +115488,201 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-003",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-340",
+  "part_group": "QI",
+  "rule_title": "신을 기르고 기를 부드럽게 한다 (和弱其氣)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-29"
+  ],
+  "classics_summary": "《淮南鴻烈解》",
+  "classics_unmapped": [],
+  "feature_condition": "신을 기르고 기를 부드럽게 한다 (和弱其氣)",
+  "original_quote": "「是故聖人將養其神和弱其氣平夷其形而與道沈浮俛仰恬然則縱之迫則用之」",
+  "edition_location": "《淮南鴻烈解》 권一 (四庫全書 文淵閣本 KR3j0010_001-23a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《淮南鴻烈解》",
+  "literal_translation": "그러므로 성인은 신을 기르고, 기를 부드럽고 유연하게 하며, 몸을 평탄하게 하여 도와 함께 오르내리고 굽히고 우러른다. 편안할 때는 놓아두고, 급할 때에야 쓴다(《회남자》 권1 〈원도훈〉).",
+  "modern_summary": "늘 기운을 팽팽하게 당겨 두면 쉽게 지친다. 평소에는 힘을 빼고 부드럽게 지내다가 필요한 순간에 집중하는 리듬이 기운을 오래 지키고 얼굴을 편안하게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-02",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-341",
+  "part_group": "QI",
+  "rule_title": "마음의 상처는 몸의 상처보다 깊다 (神傷乎喜怒思慮)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-29"
+  ],
+  "classics_summary": "《淮南鴻烈解》",
+  "classics_unmapped": [],
+  "feature_condition": "마음의 상처는 몸의 상처보다 깊다 (神傷乎喜怒思慮)",
+  "original_quote": "「是故形傷于寒暑燥濕之虐者形苑而神壯神傷乎喜怒思慮之患者神盡而形有餘」",
+  "edition_location": "《淮南鴻烈解》 권二 (四庫全書 文淵閣本 KR3j0010_002-3b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《淮南鴻烈解》",
+  "literal_translation": "그러므로 추위·더위·건조·습기에 몸이 상한 사람은 몸은 시들어도 정신은 성하지만, 기쁨·노여움·생각·근심에 정신이 상한 사람은 정신이 다해도 몸은 오히려 남아 있다(《회남자》 권2 〈숙진훈〉).",
+  "modern_summary": "몸의 피로는 쉬면 회복되지만 감정과 걱정으로 지친 정신은 겉으로 멀쩡해 보여도 속이 비어 간다. 몸을 쉬게 하는 것만큼 감정과 생각을 쉬게 하는 시간을 따로 챙긴다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-MIND-04"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-342",
+  "part_group": "QI",
+  "rule_title": "감정을 절도 있게 하면 원망을 사지 않는다 (喜怒節則怨弗犯)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-29"
+  ],
+  "classics_summary": "《淮南鴻烈解》",
+  "classics_unmapped": [],
+  "feature_condition": "감정을 절도 있게 하면 원망을 사지 않는다 (喜怒節則怨弗犯)",
+  "original_quote": "「是故聖人審動靜之變而適受與之度理好憎之情和喜怒之節夫動靜得則患弗過也受與適則罪弗累也好憎理則憂弗近也喜怒節則怨弗犯也」",
+  "edition_location": "《淮南鴻烈解》 권十三 (四庫全書 文淵閣本 KR3j0010_013-27a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《淮南鴻烈解》",
+  "literal_translation": "그러므로 성인은 움직임과 고요함의 변화를 살피고, 주고받음의 법도를 알맞게 하며, 좋아하고 미워하는 마음을 다스리고, 기쁨과 노여움의 절도를 고르게 한다. 움직임과 고요함이 마땅하면 근심이 찾아오지 않고, 주고받음이 알맞으면 죄에 얽히지 않으며, 좋고 싫음이 다스려지면 걱정이 가까이 오지 않고, 기쁨과 노여움에 절도가 있으면 원망을 사지 않는다(《회남자》 권13 〈범론훈〉).",
+  "modern_summary": "감정을 다스리는 일은 내 기운을 지키는 동시에 남의 원망을 막는다. 좋고 싫음을 쉽게 드러내지 않고 기쁨과 노여움을 한 박자 늦추는 습관이 인간관계와 얼굴빛을 함께 편안하게 한다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-343",
+  "part_group": "QI",
+  "rule_title": "기가 어지러우면 지혜가 흐려진다 (氣亂則智昬)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-29"
+  ],
+  "classics_summary": "《淮南鴻烈解》",
+  "classics_unmapped": [],
+  "feature_condition": "기가 어지러우면 지혜가 흐려진다 (氣亂則智昬)",
+  "original_quote": "「故水擊則波興氣亂則智昬智昬不可以為政波水不可以為平」",
+  "edition_location": "《淮南鴻烈解》 권十一 (四庫全書 文淵閣本 KR3j0010_011-7a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《淮南鴻烈解》",
+  "literal_translation": "그러므로 물을 치면 물결이 일고, 기운이 어지러우면 지혜가 흐려진다. 흐린 지혜로는 다스릴 수 없고, 물결치는 물로는 수평을 잡을 수 없다(《회남자》 권11 〈제속훈〉).",
+  "modern_summary": "들뜨고 흥분한 상태에서는 판단이 흐려진다. 중요한 결정은 감정이 가라앉은 뒤로 미루고, 마음이 출렁일 때는 먼저 숨을 고르는 것이 맑은 기색과 바른 판단을 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-QI-02",
+   "REM-MIND-02"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "QI-344",
+  "part_group": "QI",
+  "rule_title": "신을 기르는 것이 으뜸, 몸을 기르는 것은 그다음 (太上養神)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四庫全書 文淵閣本(Kanripo) 원문과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-22"
+  ],
+  "classics_summary": "《藝文類聚》",
+  "classics_unmapped": [],
+  "feature_condition": "신을 기르는 것이 으뜸, 몸을 기르는 것은 그다음 (太上養神)",
+  "original_quote": "「文子曰太上養神其次養形神清意平百節皆寜養生之本也」",
+  "edition_location": "《藝文類聚》 권七十五 (四庫全書 文淵閣本 KR3k0003_075-1a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《藝文類聚》",
+  "literal_translation": "문자가 말했다. '가장 좋은 것은 신을 기르는 것이고, 그다음이 몸을 기르는 것이다. 정신이 맑고 뜻이 평온하면 온몸의 마디가 모두 편안하니, 이것이 양생의 근본이다'(《예문유취》 권75 〈방술부·양생〉).",
+  "modern_summary": "겉모습을 가꾸는 것보다 마음을 맑고 평온하게 하는 것이 먼저다. 정신이 편안하면 몸의 긴장도 풀려 얼굴과 자세가 저절로 부드러워진다.",
+  "translation_note": "",
+  "traditional_verdict": "개운 원리",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-02",
+   "REM-QI-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-031",
   "verification": "검증중"
  },
  {
