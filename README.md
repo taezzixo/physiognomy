@@ -128,6 +128,9 @@ cd app && python3 -m http.server 8000              # http://localhost:8000
 - `app/engine.js`: 사진별 측정 → 품질 → 여러 장 합치기(품질 가중 평균, 사진끼리 차이로 일치 판정) → 분류 → 총평·강점·처방. 화면과 분리된 순수 함수.
 - 보정: MediaPipe 기준점은 인체계측 기준점과 위치가 달라(예: 10번은 머리선이 아니라 이마 중간) 비율이 체계적으로 어긋난다. 모델 파일에 든 표준 얼굴 모형(`app/config/canonical_face.json`)을 평균 얼굴로 보고 보정한다. 모형은 한국인 평균이 아니므로 한국인 사진 표본으로 다시 맞춰야 한다.
 - 옆모습 항목(콧뿌리·코끝·턱끝)은 얼굴 좌표계의 앞쪽 깊이로 잰다. MediaPipe 깊이는 학습된 추정값이라 표준 모형 쪽으로 끌리는 경향이 있어 잠정이다.
+- 촬영 거리·원근 보정: 가까운 셀카는 코·입·얼굴 길이가 부풀어 보인다(30cm에서 코 너비 약 +25%). `app/exif.js`가 원본 JPEG의 35mm 환산 초점거리를 읽고(없으면 26mm 가정), `estimateDistance()`가 홍채 지름(11.7mm)으로 거리를 재고, `undistortLandmarks()`가 점마다 깊이로 멀리서 찍은 모양으로 되돌린다. 정면 사진만 보정하고 보정 전 값은 `rawValues`에 남긴다. 거리 민감 항목은 앱이 켜질 때 표준 얼굴 모형으로 계산한다.
+- 테스트: `node tests/undistort.test.mjs`(거리별·pitch ±15° 보정 전/후 오차 표, 기준 미달이면 종료 코드 1), `node tests/exif.test.mjs`.
+- 실사진으로 확인하기: 같은 사람을 같은 조명·무표정으로 30·50·100·150cm에서 찍는다(폰 카메라 원본, 1배 줌, 얼굴을 화면 가운데). 앱에서 한 장씩 넣고 브라우저 콘솔에서 `__gw.slots[0].photo.face.m.rawValues`(보정 전)와 `.values`(보정 후), `.dist.distanceMm`을 적는다. 항목별로 네 거리 값의 편차((최대−최소)/평균)를 보정 전/후로 비교해, 보정 후 편차가 줄면 보정이 맞는 것이다. 추정 거리는 줄자로 잰 거리(카메라→눈)와도 비교한다.
 - `app/vendor/mediapipe/`, `app/models/face_landmarker.task`: `@mediapipe/tasks-vision` 0.10.35 (Apache-2.0)와 공식 모델 파일 (CDN 없이 동작).
 
 ## 규칙 상태

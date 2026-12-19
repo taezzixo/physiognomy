@@ -1,4 +1,5 @@
-import { analyzePhoto, combine, interpret, canonicalValues, P } from "./engine.js";
+import { analyzePhoto, combine, interpret, canonicalValues, distanceSensitiveItems, P } from "./engine.js";
+import { readExif } from "./exif.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const PART = { FACE: "얼굴형", FORE: "이마·미간", BROW: "눈썹", EYE: "눈", NOSE: "코", CHEEK: "광대", MOUTH: "입", CHIN: "턱", EAR: "귀", MOLE: "점", BODY: "목소리·몸", QI: "기색" };
@@ -14,6 +15,12 @@ const SLOTS = [
   { key: "s2", slot: "side", name: "반대쪽 45°", guide: "반대 방향으로 45° 돌려서" },
 ];
 
+// 촬영 가이드: 고른 방식은 분석에 쓰지 않고 안내 문구만 바꾼다(실제 판단은 EXIF와 거리로 한다).
+const SHOOT_GUIDE = {
+  self: "폰을 거치대에 두고 1m 떨어져 타이머로. 어렵다면 팔을 쭉 뻗고 뷰티 모드는 꺼 주세요",
+  other: "1~1.5m 떨어져 후면 카메라 2~3배 줌, 카메라는 눈높이로",
+};
+
 const state = { data: null, landmarker: null, slots: SLOTS.map((s) => ({ ...s })), last: null };
 
 // ---------- 데이터·모델 ----------
@@ -25,6 +32,8 @@ async function loadData() {
   ]);
   return {
     rules, bindings, manifest, canon: canonicalValues(canonical.vertices),
+    // 표준 얼굴을 30cm에서 찍었을 때 오차가 큰 항목(시뮬레이션으로 정함, tests/undistort.test.mjs와 같은 계산)
+    sensitive: distanceSensitiveItems(canonical.vertices, bindings.items),
     rulesById: Object.fromEntries(rules.map((r) => [r.rule_id, r])),
     remediesById: Object.fromEntries(remedies.filter((r) => r.active !== false).map((r) => [r.remedy_id, r])),
   };
@@ -100,13 +109,15 @@ function analyzeSlot(s) {
   const { data } = state;
   const biggest = (s.res.faceLandmarks || []).slice().sort((a, b) => spread(b) - spread(a))[0];
   s.stats = s.stats || imageStats(s.canvas, biggest);
-  s.photo = analyzePhoto(s.res, s.canvas.width, s.canvas.height, s.stats, s.slot, data.bindings, profile(), data.canon);
+  s.photo = analyzePhoto(s.res, s.canvas.width, s.canvas.height, s.stats, s.slot, data.bindings, profile(), data.canon,
+    { exif: s.exif, sensitive: data.sensitive });
 }
 const spread = (lm) => Math.max(...lm.map((p) => p.x)) - Math.min(...lm.map((p) => p.x));
 
 async function onFile(s, file) {
   if (!file) return;
   if (!state.landmarker) { setStatus("얼굴 인식 모델을 아직 불러오는 중이에요. 잠시 뒤 다시 넣어 주세요.", true); return; }
+  const exif = await readExif(file); // 축소 전 원본 파일에서 초점거리·렌즈 이름을 읽는다
   const url = URL.createObjectURL(file);
   const img = new Image();
   try {
@@ -118,7 +129,7 @@ async function onFile(s, file) {
     return;
   }
   if (s.url) URL.revokeObjectURL(s.url);
-  Object.assign(s, { url, img, canvas: toCanvas(img), stats: null, res: null, photo: null });
+  Object.assign(s, { url, img, exif, canvas: toCanvas(img), stats: null, res: null, photo: null });
   renderSlot(s, true);
   await new Promise((r) => setTimeout(r, 20));
   try {
@@ -136,9 +147,14 @@ async function onFile(s, file) {
 
 function removeSlot(s) {
   if (s.url) URL.revokeObjectURL(s.url);
-  ["url", "img", "canvas", "stats", "res", "photo"].forEach((k) => delete s[k]);
+  ["url", "img", "exif", "canvas", "stats", "res", "photo"].forEach((k) => delete s[k]);
   renderSlot(s);
   run(false);
+}
+
+function setShootGuide() {
+  const v = document.querySelector("input[name=shoot]:checked").value;
+  $("#shoot-guide").textContent = SHOOT_GUIDE[v];
 }
 
 function buildSlots() {
@@ -224,7 +240,7 @@ function run(scroll) {
     setStatus("정면 사진이 있어야 해석할 수 있어요.", true);
   } else {
     const p = profile();
-    const { rows, confidence } = combine(photos, state.data.bindings, p, state.data.canon);
+    const { rows, confidence } = combine(photos, state.data.bindings, p, state.data.canon, { noFilter: $("#no-filter").checked });
     const out = interpret(rows, state.data, p.goal);
     const main = state.slots.filter((s) => s.photo && s.photo.ok && s.slot === "front").sort((a, b) => b.photo.score - a.photo.score)[0];
     state.last = { profile: p, rows, confidence, out, main };
@@ -274,6 +290,22 @@ function drawOverlay(canvas, src, lm) {
     [P.alarR, P.alarL], [P.mouthR, P.mouthL], [P.jawR, P.jawL], [P.faceR, P.faceL]].forEach(([a, b]) => seg(a, b));
   ctx.fillStyle = "rgba(120,170,255,1)";
   Object.values(P).forEach((i) => { const [x, y] = pt(i); ctx.beginPath(); ctx.arc(x, y, 1.6 * u, 0, Math.PI * 2); ctx.fill(); });
+}
+
+// 결과 화면 사진 정보: 정면 사진마다 추정 촬영 거리와 거리 보정 여부
+const KIND = { selfie: "셀카", "selfie(추정)": "셀카(추정)", rear: "후면 카메라" };
+function renderPhotoInfo() {
+  const ul = $("#photo-info");
+  ul.replaceChildren(...state.slots.filter((s) => s.photo && s.photo.ok && s.slot === "front").map((s) => {
+    const d = s.photo.face.dist, m = s.photo.face.m;
+    const li = document.createElement("li");
+    let t;
+    if (!d || !d.distanceMm) t = "촬영 거리를 잴 수 없어 거리 보정은 하지 않았어요";
+    else if (!m.corrected) t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리를 가늠하기 어려워 거리 보정은 건너뛰었어요`;
+    else t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리 보정 적용(${d.source === "exif" ? "EXIF" : "추정"})`;
+    li.textContent = `${s.name}: ${t}${KIND[d && d.cameraKind] ? ` · ${KIND[d.cameraKind]}` : ""}`;
+    return li;
+  }));
 }
 
 function renderConf(c) {
@@ -456,6 +488,7 @@ function render() {
   $("#body").hidden = false;
   renderConf(confidence);
   drawOverlay($("#overlay"), main.canvas, main.photo.face.lm);
+  renderPhotoInfo();
   renderSummary(out.summary);
 
   $("#n-strengths").textContent = out.strengths.length;
@@ -642,9 +675,13 @@ document.querySelectorAll("input[name=sex], input[name=age], input[name=goal]").
   run(false);
 }));
 
+document.querySelectorAll("input[name=shoot]").forEach((i) => i.addEventListener("change", setShootGuide));
+$("#no-filter").addEventListener("change", () => run(false));
+
 // ---------- 시작 ----------
 (async () => {
   buildSlots();
+  setShootGuide();
   try {
     state.data = await loadData();
     $("#data-ver").textContent = `${state.data.bindings.version} · ${state.data.bindings.reports.join(", ")}`;

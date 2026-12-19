@@ -31,13 +31,23 @@
             <li>밝은 곳에서, 빛이 얼굴 정면으로 오게</li>
             <li>무표정으로 입을 다물고, 안경은 벗기</li>
             <li>앞머리를 넘겨 이마와 눈썹이 보이게</li>
-            <li>카메라는 눈높이에, 팔 길이만큼 떨어져서</li>
+            <li>카메라는 눈높이에. 팔을 쭉 뻗어(50cm 이상) 찍거나, 다른 사람이 1m 떨어져 2배 줌으로</li>
             <li>한 사람만 나오게 (동물·사물·그림은 분석하지 않아요)</li>
           </ul>
           <p class="guide-more">정면 1장만으로도 되지만, <b>정면 2장 + 옆모습(45°)</b>을 넣을수록 해석 신뢰도가 올라가요.</p>
         </div>
 
+        <div class="shoot">
+          <div class="seg" role="radiogroup" aria-label="촬영 방식">
+            <label><input type="radio" name="shoot" value="self" checked><span>혼자 찍기</span></label>
+            <label><input type="radio" name="shoot" value="other"><span>찍어주기</span></label>
+          </div>
+          <p class="shoot-guide" id="shoot-guide" aria-live="polite"></p>
+        </div>
+
         <div class="slots" id="slots"></div>
+
+        <label class="check"><input type="checkbox" id="no-filter"><span>뷰티·보정 필터 없이 찍었어요</span></label>
 
         <fieldset>
           <legend>성별 <small>기준치 선택에만 씁니다</small></legend>
@@ -73,7 +83,7 @@
       <div id="body">
         <article class="card summary-card">
           <div class="summary-head">
-            <div class="photo-box"><canvas id="overlay" aria-label="얼굴 기준점과 삼정 경계선을 표시한 사진"></canvas></div>
+            <div class="photo-box"><canvas id="overlay" aria-label="얼굴 기준점과 삼정 경계선을 표시한 사진"></canvas><ul class="photo-info" id="photo-info"></ul></div>
             <div>
               <p class="eyebrow">전체 해석</p>
               <h2 id="headline"></h2>
