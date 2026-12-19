@@ -1,5 +1,6 @@
-import { analyzePhoto, combine, interpret, canonicalValues, distanceSensitiveItems, P } from "./engine.js";
+import { analyzePhoto, combine, interpret, canonicalValues, distanceSensitiveItems, distanceSensitivity, setPitchBaseline, P } from "./engine.js";
 import { readExif } from "./exif.js";
+import { CaptureSession, inAppBrowser } from "./capture.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const PART = { FACE: "얼굴형", FORE: "이마·미간", BROW: "눈썹", EYE: "눈", NOSE: "코", CHEEK: "광대", MOUTH: "입", CHIN: "턱", EAR: "귀", MOLE: "점", BODY: "목소리·몸", QI: "기색" };
@@ -30,10 +31,13 @@ async function loadData() {
     get("./data/rules.json"), get("./data/remedies.json"), get("./data/bindings.json"), get("./data/manifest.json"),
     get("./config/canonical_face.json"),
   ]);
+  setPitchBaseline(canonical.vertices);
   return {
     rules, bindings, manifest, canon: canonicalValues(canonical.vertices),
     // 표준 얼굴을 30cm에서 찍었을 때 오차가 큰 항목(시뮬레이션으로 정함, tests/undistort.test.mjs와 같은 계산)
     sensitive: distanceSensitiveItems(canonical.vertices, bindings.items),
+    // 카메라 가이드 촬영: 항목마다 가까울수록 커지는지 작아지는지(거리 스윕 직선 기울기의 예상 부호)
+    sensExpected: distanceSensitivity(canonical.vertices, 300),
     rulesById: Object.fromEntries(rules.map((r) => [r.rule_id, r])),
     remediesById: Object.fromEntries(remedies.filter((r) => r.active !== false).map((r) => [r.remedy_id, r])),
   };
@@ -152,9 +156,15 @@ function removeSlot(s) {
   run(false);
 }
 
+// 카메라로 찍기: 전면/후면 카메라와 안내 문구의 말투만 바뀐다
+const CAM_GUIDE = {
+  self: "전면 카메라로 혼자 찍어요. 화면과 음성 안내대로 폰을 얼굴 가까이에서 천천히 멀리 움직이면 돼요",
+  other: "후면 카메라로 다른 분이 찍어 줘요. 안내는 찍는 분에게 하는 말로 나와요",
+};
 function setShootGuide() {
   const v = document.querySelector("input[name=shoot]:checked").value;
-  $("#shoot-guide").textContent = SHOOT_GUIDE[v];
+  const cam = document.querySelector("input[name=mode]:checked").value === "camera";
+  $("#shoot-guide").textContent = (cam ? CAM_GUIDE : SHOOT_GUIDE)[v];
 }
 
 function buildSlots() {
@@ -300,10 +310,12 @@ function renderPhotoInfo() {
     const d = s.photo.face.dist, m = s.photo.face.m;
     const li = document.createElement("li");
     let t;
-    if (!d || !d.distanceMm) t = "촬영 거리를 잴 수 없어 거리 보정은 하지 않았어요";
+    const sw = m.sweep;
+    if (sw) t = `카메라 가이드 촬영 · 정면 ${sw.n}장${sw.rangeCm ? ` · 약 ${sw.rangeCm[0]}–${sw.rangeCm[1]}cm` : ""} · 거리에 따른 왜곡을 걷어 낸 값`;
+    else if (!d || !d.distanceMm) t = "촬영 거리를 잴 수 없어 거리 보정은 하지 않았어요";
     else if (!m.corrected) t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리를 가늠하기 어려워 거리 보정은 건너뛰었어요`;
     else t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리 보정 적용(${d.source === "exif" ? "EXIF" : "추정"})`;
-    li.textContent = `${s.name}: ${t}${KIND[d && d.cameraKind] ? ` · ${KIND[d.cameraKind]}` : ""}`;
+    li.textContent = `${s.name}: ${t}${!sw && KIND[d && d.cameraKind] ? ` · ${KIND[d.cameraKind]}` : ""}`;
     return li;
   }));
 }
@@ -470,7 +482,8 @@ function measureRow(row) {
   if (row.value !== undefined) {
     const meta = document.createElement("div");
     meta.className = "m-meta";
-    meta.textContent = `사진 ${row.n}장에서 측정 · 항목 신뢰도 ${row.confidence}${row.spread !== null && row.spread !== undefined ? (row.consistent ? " · 사진끼리 일치" : " · 사진마다 차이가 큼") : ""}`;
+    const sweepNote = row.sweep ? (row.sweep.method === "sweep" ? ` · 거리 스윕 ${row.sweep.n}장(r² ${row.sweep.r2.toFixed(2)})` : row.sweep.method === "far" ? " · 가장 먼 프레임들의 보정값" : "") : "";
+    meta.textContent = `사진 ${row.n}장에서 측정 · 항목 신뢰도 ${row.confidence}${sweepNote}${row.spread !== null && row.spread !== undefined ? (row.consistent ? " · 사진끼리 일치" : " · 사진마다 차이가 큼") : ""}`;
     el.append(meta);
   }
   const word = document.createElement("div");
@@ -675,17 +688,84 @@ document.querySelectorAll("input[name=sex], input[name=age], input[name=goal]").
   run(false);
 }));
 
-document.querySelectorAll("input[name=shoot]").forEach((i) => i.addEventListener("change", setShootGuide));
+document.querySelectorAll("input[name=shoot]").forEach((i) => i.addEventListener("change", () => {
+  setShootGuide();
+  if (state.cam) state.cam.switchFacing(facing());
+}));
+
+// ---------- 카메라 가이드 촬영 ----------
+const facing = () => (document.querySelector("input[name=shoot]:checked").value === "other" ? "environment" : "user");
+const mode = () => document.querySelector("input[name=mode]:checked").value;
+
+function setMode(m) {
+  document.querySelector(`input[name=mode][value=${m}]`).checked = true;
+  $("#cam-panel").hidden = m !== "camera";
+  $("#slots").hidden = m !== "upload";
+  if (m !== "camera" && state.cam) state.cam.stop();
+  setShootGuide();
+}
+
+// 찍은 결과를 사진 칸(정면 f1, 옆모습 s1·s2)에 넣는다. 썸네일은 메모리 안의 캔버스에서 만든다.
+function putCapture(s, rec) {
+  if (s.url && s.url.startsWith("blob:")) URL.revokeObjectURL(s.url);
+  ["url", "img", "exif", "canvas", "stats", "res", "photo"].forEach((k) => delete s[k]);
+  if (!rec || !rec.photo) { renderSlot(s); return; }
+  s.canvas = rec.canvas;
+  s.url = rec.canvas ? rec.canvas.toDataURL("image/jpeg", 0.85) : "";
+  s.photo = rec.photo;
+  s.fromCamera = true;
+  renderSlot(s);
+}
+
+function initCamera() {
+  const root = $("#cam-panel");
+  const cam = new CaptureSession({
+    root,
+    imageStats,
+    context: () => ({ bindings: state.data.bindings, profile: profile(), canon: state.data.canon, sensitive: state.data.sensitive, expected: state.data.sensExpected }),
+    onDone: ({ front, sides }) => {
+      const slot = (k) => state.slots.find((x) => x.key === k);
+      putCapture(slot("f1"), front);
+      putCapture(slot("s1"), sides[0]);
+      putCapture(slot("s2"), sides[1]);
+      $("#cam-review").hidden = true;
+      run(true);
+    },
+    onFallback: (text) => {
+      setMode("upload");
+      setStatus(text, true);
+    },
+  });
+  state.cam = cam;
+  // 앱 안 브라우저·카메라 없는 브라우저는 처음부터 사진 올리기로
+  const app = inAppBrowser(navigator.userAgent);
+  if (app) { setMode("upload"); setStatus(`${app} 안에서는 카메라가 잘 열리지 않아서 사진 올리기로 바꿨어요. 카메라로 찍으려면 오른쪽 위 메뉴에서 'Safari로 열기'나 '다른 브라우저로 열기'를 눌러 주세요.`, true); }
+  else if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setMode("upload"); setStatus("이 브라우저에서는 카메라를 쓸 수 없어 사진 올리기로 바꿨어요.", true); }
+  $("#cam-start").addEventListener("click", () => cam.start(facing()));
+  $("#cam-stop").addEventListener("click", () => cam.stop());
+  $("#cam-skip").addEventListener("click", () => cam.skipSide());
+  $("#cam-retake").addEventListener("click", () => cam.retake());
+  $("#cam-analyze").addEventListener("click", () => cam.finish());
+  $("#cam-voice").addEventListener("click", (e) => {
+    const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    e.currentTarget.textContent = on ? "음성 안내 켜짐" : "음성 안내 꺼짐";
+    cam.setVoice(on);
+  });
+}
+document.querySelectorAll("input[name=mode]").forEach((i) => i.addEventListener("change", () => setMode(mode())));
 $("#no-filter").addEventListener("change", () => run(false));
 
 // ---------- 시작 ----------
 (async () => {
   buildSlots();
-  setShootGuide();
+  setMode("camera");
   try {
     state.data = await loadData();
     $("#data-ver").textContent = `${state.data.bindings.version} · ${state.data.bindings.reports.join(", ")}`;
     initDict();
+    initCamera();
+    $("#cam-start").disabled = false;
   } catch (err) {
     console.error(err);
     setStatus("데이터를 불러오지 못했어요. 새로고침해 주세요.", true);
@@ -693,7 +773,7 @@ $("#no-filter").addEventListener("change", () => run(false));
   }
   try {
     state.landmarker = await loadLandmarker();
-    setStatus("준비됐어요. 정면 사진을 넣으면 바로 분석해요.");
+    if (!$("#status").classList.contains("err")) setStatus(mode() === "camera" ? "준비됐어요. '카메라 켜기'를 누르면 단계별로 안내해요." : "준비됐어요. 정면 사진을 넣으면 바로 분석해요.");
   } catch (err) {
     console.error(err);
     setStatus("얼굴 인식 모델을 불러오지 못했어요. 최신 브라우저에서 다시 열어 주세요.", true);

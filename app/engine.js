@@ -433,7 +433,10 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
     row.cat = item.cats[row.category] || null;
     // 항목 신뢰도: 쓰인 사진 품질 × 기준의 확실성 × 사진끼리의 일치
     const width = range ? range[1] - range[0] : item.band ? item.band[1] - item.band[0] : Math.abs(item.threshold || 1) * 0.3;
-    let conf = wsum / used.length;
+    // 카메라 가이드 촬영 기록은 항목마다 스윕 품질(itemConf)을 곱한다. 일반 사진은 1
+    let conf = used.reduce((s, p) => s + p.score * (p.itemConf && p.itemConf[item.id] !== undefined ? p.itemConf[item.id] : 1), 0) / used.length;
+    const sw = used.find((p) => p.sweep && p.sweep.items && p.sweep.items[item.id]);
+    if (sw) row.sweep = sw.sweep.items[item.id];
     if (item.provisional) conf *= 0.8;
     if (item.view === "측면") conf *= 0.85;
     if (row.spread !== null) {
@@ -539,4 +542,314 @@ export function summarize(rows, strengths, improves, perspectives, prescriptions
   if (shape && !headline.startsWith("삼정")) headline = `${shape} 윤곽, ${headline}`;
   const closing = `강점 ${strengths.length}곳은 살리고, 다듬을 곳 ${improves.length + perspectives.length}곳은 아래 개운 처방 ${prescriptions.length}가지로 보완해 보세요.`;
   return { headline, sections, closing };
+}
+
+// ---------- 실시간 카메라 가이드 (app/capture.js가 쓰는 순수 함수) ----------
+// 영상 프레임은 이 함수들로 숫자만 뽑고 버린다. 프레임을 저장하거나 밖으로 보내지 않는다.
+
+export const LIVE = {
+  faceWidth: [0.25, 0.6], // 얼굴 폭 ÷ 화면 폭
+  yaw: 6, pitch: 8, roll: 6, // 정면 기준(°)
+  smile: 0.35, jawOpen: 0.15, browDown: 0.35, blink: 0.5, // 무표정 기준: photoQuality와 같다
+  sharp: 25, dark: 55, bright: 215, // 밝기·선명도: photoQuality의 경고 기준과 같다
+  side: [35, 55], // 옆모습 고개 돌림(°)
+};
+
+// 가이드 타원(px). 화면 가운데보다 조금 위, 세로로 긴 얼굴 모양.
+export function guideEllipse(W, H) {
+  const ry = 0.4 * H;
+  return { cx: W / 2, cy: 0.47 * H, rx: Math.min(0.3 * W, ry / 1.3), ry };
+}
+
+// 랜드마크만으로 본 고개 끄덕임(°, 양수 = 고개를 숙임). 변환 행렬의 부호 관례와 상관없이 '들어/내려' 방향을 정한다.
+//   이마 위(10)→턱끝(152) 선이 화면과 이루는 각도에서 표준 얼굴의 같은 각도를 뺀다.
+let PITCH0 = null;
+export function setPitchBaseline(vertices) {
+  const lm = vertices.map(([x, y, z]) => ({ x: (x + 12) / 24, y: (-y + 12) / 24, z: -z / 24 }));
+  PITCH0 = 0;
+  PITCH0 = nodAngle(lm, 1000, 1000);
+}
+export function nodAngle(lm, W, H) {
+  const a = lm[P.foreheadTop], b = lm[P.chin];
+  const dy = (b.y - a.y) * H, dz = ((b.z || 0) - (a.z || 0)) * W;
+  return deg(Math.atan2(dz, dy)) - (PITCH0 || 0);
+}
+
+// 홍채 지름 px(촬영 거리 추정과 같은 계산)와 두 눈꼬리 사이 px
+export function irisAndIod(lm, W, H, yawDeg = 0) {
+  const d = estimateDistance(lm, W, H, null, yawDeg);
+  return { irisPx: d.irisMeanPx, iodPx: Math.hypot((lm[P.eyeOutL].x - lm[P.eyeOutR].x) * W, (lm[P.eyeOutL].y - lm[P.eyeOutR].y) * H) };
+}
+
+// 실시간 체크 한 프레임. faces: [{ lm, m(measure 결과), pose, expr }] (큰 얼굴 순), stats: imageStats 결과(없으면 건너뜀)
+//   stage: "front" | "sweep" | "side", rear: 찍어주기(후면) 모드면 문구를 촬영자에게 하는 말로
+// 반환: { ok, checks: [{ id, label, ok, hint }], hint: 가장 먼저 고칠 지시 }
+export function liveChecks({ faces, W, H, stats, stage = "front", rear = false }) {
+  const checks = [];
+  const add = (id, label, ok, hint) => checks.push({ id, label, ok, hint: ok ? "" : hint });
+  const who = rear ? "찍히는 분이 " : "";
+  const face = faces[0];
+  const one = faces.length === 1 || (faces.length > 1 && faces[1].m.faceW < face.m.faceW * 0.5);
+  add("one", "얼굴 1명", !!face && one, !face ? (rear ? "찍히는 분 얼굴이 화면에 보이게 맞춰 주세요" : "얼굴이 화면에 보이게 폰을 맞춰 주세요") : "한 사람만 화면에 나오게 해 주세요");
+  if (!face) return { ok: false, checks, hint: checks[0].hint };
+  const pts = face.m.rawPoints;
+  const ratio = face.m.faceW / W;
+  if (stage === "front") {
+    const [lo, hi] = LIVE.faceWidth;
+    add("size", "얼굴 크기", ratio >= lo && ratio <= hi,
+      ratio < lo ? (rear ? "한 걸음 다가가 얼굴이 타원에 차게 맞춰 주세요" : "폰을 조금 더 가까이 가져와 주세요") : (rear ? "한 걸음 뒤로 가 주세요" : "폰을 조금 더 멀리 해 주세요"));
+    const g = guideEllipse(W, H);
+    const cx = (pts[P.faceR][0] + pts[P.faceL][0]) / 2, cy = (pts[P.foreheadTop][1] + pts[P.chin][1]) / 2;
+    add("center", "타원 가운데", ((cx - g.cx) / g.rx) ** 2 + ((cy - g.cy) / g.ry) ** 2 <= 1, "얼굴을 타원 가운데에 맞춰 주세요");
+  } else if (stage === "sweep") {
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const inside = Math.min(...xs) > 0.02 * W && Math.max(...xs) < 0.98 * W && Math.min(...ys) > 0.02 * H && Math.max(...ys) < 0.98 * H;
+    add("size", "얼굴 전체가 화면 안", inside, rear ? "얼굴 전체가 화면에 들어오게 조금 물러나 주세요" : "얼굴 전체가 화면에 들어오게 폰을 조금 멀리 해 주세요");
+  }
+  if (stage === "side") {
+    const ay = Math.abs(face.pose.yaw);
+    const [lo, hi] = LIVE.side;
+    add("turn", "옆으로 45°", ay >= lo && ay <= hi, ay < lo ? `${who}조금 더 옆으로 고개를 돌려 주세요` : `${who}고개를 조금 덜 돌려 주세요`);
+  } else {
+    const { yaw, pitch, roll } = face.pose;
+    let hint = "";
+    if (Math.abs(pitch) > LIVE.pitch) {
+      const nod = nodAngle(face.lm, W, H);
+      hint = Math.abs(nod) < 2 ? `${who}카메라를 똑바로 봐 주세요` : nod > 0 ? `${who}고개를 살짝 들어 주세요` : `${who}고개를 살짝 내려 주세요`;
+    } else if (Math.abs(yaw) > LIVE.yaw) hint = `${who}얼굴을 카메라 정면으로 향해 주세요`;
+    else if (Math.abs(roll) > LIVE.roll) hint = `${who}고개를 기울이지 말고 똑바로 세워 주세요`;
+    add("pose", "정면", !hint, hint);
+    const b = face.expr;
+    const ex = b.blink > LIVE.blink ? `${who}눈을 떠 주세요`
+      : b.smile > LIVE.smile || b.jawOpen > LIVE.jawOpen ? `${who}입을 다물고 무표정으로 해 주세요`
+        : b.browDown > LIVE.browDown ? `${who}미간에 힘을 빼 주세요` : "";
+    add("neutral", "무표정", !ex, ex);
+  }
+  if (stats) {
+    const bad = stats.brightness < LIVE.dark ? (rear ? "조금 더 밝은 곳에서 찍어 주세요" : "조금 더 밝은 곳으로 가 주세요")
+      : stats.brightness > LIVE.bright ? "빛이 너무 강해요. 조금 그늘진 곳으로 가 주세요"
+        : stats.sharpness < LIVE.sharp ? "폰을 흔들리지 않게 잡아 주세요" : "";
+    add("light", "밝기·선명도", !bad, bad);
+  }
+  const first = checks.find((c) => !c.ok);
+  return { ok: !first, checks, hint: first ? first.hint : "" };
+}
+
+// 프레임 품질(0–1): 거리 스윕의 가중치. 얼굴 해상도·선명도·밝기·정면에서 벗어난 정도·표정
+export function frameQuality(face, stats) {
+  let q = 1;
+  const px = face.m.faceW;
+  if (px < 180) q *= clamp(px / 180, 0.3, 1);
+  if (stats) {
+    if (stats.sharpness < 25) q *= 0.6; else if (stats.sharpness < 60) q *= 0.88;
+    if (stats.brightness < 55 || stats.brightness > 215) q *= 0.8;
+  }
+  const { yaw, pitch, roll } = face.pose;
+  q *= clamp(1 - 0.025 * (Math.abs(yaw) + Math.abs(pitch) / 1.5 + Math.abs(roll)), 0.5, 1);
+  const b = face.expr;
+  q *= 1 - 0.3 * clamp(Math.max(b.smile / 0.35, b.jawOpen / 0.15, b.browDown / 0.35) - 0.5, 0, 1);
+  return clamp(q, 0.05, 1);
+}
+
+// 가중 최소제곱 직선 y = a + b·x. 반환 { a, b, r2 }(가중 결정계수)
+export function fitLine(xs, ys, ws) {
+  const n = xs.length;
+  const w = ws || xs.map(() => 1);
+  const sw = w.reduce((s, v) => s + v, 0);
+  const mx = xs.reduce((s, x, i) => s + w[i] * x, 0) / sw, my = ys.reduce((s, y, i) => s + w[i] * y, 0) / sw;
+  let sxx = 0, sxy = 0, syy = 0;
+  for (let i = 0; i < n; i++) { const dx = xs[i] - mx, dy = ys[i] - my; sxx += w[i] * dx * dx; sxy += w[i] * dx * dy; syy += w[i] * dy * dy; }
+  const b = sxx > 0 ? sxy / sxx : 0;
+  const a = my - b * mx;
+  const r2 = syy > 0 && sxx > 0 ? (sxy * sxy) / (sxx * syy) : 0;
+  return { a, b, r2 };
+}
+
+// 기본 거리 민감 항목(표준 얼굴 30cm 시뮬레이션 결과, distanceSensitiveItems와 같다). 앱은 켜질 때 다시 계산해 넘긴다.
+export const SWEEP_SENSITIVE = new Set(["faceIndex", "forehead", "browDroop", "noseWidth", "mouthWidth", "mouthCorner"]);
+
+// 얼굴 전체 점으로 잰 깊이 배율 κ(실제 원근 왜곡 ÷ 역투영이 예측한 왜곡).
+//   프레임마다 두 눈꼬리 선을 수평으로 돌리고 눈꼬리 사이 거리로 나눈 모양 q와, 역투영 보정 후 같은 방식의 모양 q'를 만든다.
+//   q = Q(무한 거리 모양) + κ·(q − q') 를 점·좌표·프레임 전체에서 최소제곱으로 맞춘다(사전값 1, 폭 ±30%).
+//   MediaPipe 깊이(z)가 실제보다 얕게 잡히면 κ > 1, 깊게 잡히면 κ < 1이 된다.
+function normShape(lm, W, H) {
+  const r = [lm[P.eyeOutR].x * W, lm[P.eyeOutR].y * H], l = [lm[P.eyeOutL].x * W, lm[P.eyeOutL].y * H];
+  const a = -Math.atan2(l[1] - r[1], l[0] - r[0]), c = Math.cos(a), s = Math.sin(a);
+  const cx = (r[0] + l[0]) / 2, cy = (r[1] + l[1]) / 2, d = Math.hypot(l[0] - r[0], l[1] - r[1]) || 1;
+  const out = new Float64Array(lm.length * 2);
+  lm.forEach((p, i) => { const x = p.x * W - cx, y = p.y * H - cy; out[2 * i] = (x * c - y * s) / d; out[2 * i + 1] = (x * s + y * c) / d; });
+  return out;
+}
+export function faceDepthScale(frames) {
+  const fs = frames.filter((f) => f.lm && f.lmCorrected);
+  if (fs.length < 5) return 1;
+  const q = fs.map((f) => normShape(f.lm, f.W, f.H));
+  const dl = fs.map((f, i) => { const c = normShape(f.lmCorrected, f.W, f.H); return q[i].map((v, j) => v - c[j]); });
+  const w = fs.map((f) => f.quality || 1), sw = w.reduce((s, v) => s + v, 0);
+  const m = q[0].length;
+  let sdd = 0, sdq = 0, rss = 0, cnt = 0;
+  for (let j = 0; j < m; j++) {
+    let mq = 0, md = 0;
+    for (let i = 0; i < fs.length; i++) { mq += w[i] * q[i][j]; md += w[i] * dl[i][j]; }
+    mq /= sw; md /= sw;
+    for (let i = 0; i < fs.length; i++) { const dd = dl[i][j] - md, qq = q[i][j] - mq; sdd += w[i] * dd * dd; sdq += w[i] * dd * qq; }
+  }
+  if (!(sdd > 0)) return 1;
+  const k = sdq / sdd;
+  for (let j = 0; j < m; j++) {
+    let mq = 0, md = 0;
+    for (let i = 0; i < fs.length; i++) { mq += w[i] * q[i][j]; md += w[i] * dl[i][j]; }
+    mq /= sw; md /= sw;
+    for (let i = 0; i < fs.length; i++) { rss += w[i] * (q[i][j] - mq - k * (dl[i][j] - md)) ** 2; cnt++; }
+  }
+  const v = (rss / Math.max(1, cnt - m - 1)) / sdd;
+  const tau2 = 0.3 * 0.3;
+  return (k / v + 1 / tau2) / (1 / v + 1 / tau2);
+}
+
+// 거리 스윕 → 왜곡 없는 값.
+//   frames: [{ lm(랜드마크 478점), W, H, quality(0–1), pose? }] 또는 lm 없이 { irisPx, iodPx, values, corrected, quality }
+//   항목마다 x = 홍채 px(1/거리에 비례), y = 측정값(measure 원값)으로 가중 최소제곱 직선을 맞춘다(slope·r2로 보고).
+//   잔차가 큰 프레임 10%를 버리고 다시 맞춘다. r2가 minR2보다 낮거나 기울기 부호가 시뮬레이션 예상(expected[k])과 반대면
+//   가장 먼 프레임들(farShare)의 역투영 보정(undistortLandmarks) 평균으로 대신한다("far"). 거리에 둔감한 항목은 역투영 보정값의 프레임 평균("mean").
+//   x → 0 외삽값("sweep"): y를 역투영이 예측한 왜곡량 d(= 원값 − 보정값)에 맞춘 직선의 d → 0 절편.
+//      d는 x에 거의 비례하므로(1/거리 곡률까지 담은 x) x → 0 외삽과 같은 뜻이다. 기울기 κ(깊이 배율)는 항목 데이터로 맞추되,
+//      프레임 흔들림이 클수록 얼굴 전체 점으로 잰 κ(faceDepthScale) 쪽으로 당긴다. 항목 하나만으로 맞추면 흔들림 1%에서 오차가 3%까지 난다.
+//   x 값: 프레임마다 잰 홍채 px는 테두리 흔들림이 커서(눈꼬리 사이 거리의 1% 흔들림 → 홍채 지름 약 6%) 스윕 전체의
+//      '홍채 px ÷ 눈꼬리 px' 중앙값 × 프레임의 눈꼬리 px를 쓴다(크기는 홍채 px 그대로). opts.x = "iris"면 프레임별 홍채 px.
+//   focal35: 역투영 보정에 쓰는 초점거리(35mm 환산). 영상에는 EXIF가 없어 기본 26mm로 가정한다(κ가 이 가정 오차도 흡수한다).
+// 반환: { [항목]: { value, slope, r2, n, method: "sweep" | "far" | "mean" } } (sweep 항목에는 kappa)
+export function extrapolateUndistorted(frames, opts = {}) {
+  const { sensitive = SWEEP_SENSITIVE, expected = {}, minR2 = 0.15, trim = 0.1, farShare = 0.3, keys = FRONT_KEYS, x: xMode = "iris-iod", focal35 = ASSUMED_F35 } = opts;
+  const prep = frames.filter(Boolean).map((f) => {
+    if (!f.lm) return { ...f };
+    const { irisPx, iodPx } = irisAndIod(f.lm, f.W, f.H, f.pose ? f.pose.yaw : 0);
+    return { ...f, irisPx, iodPx, values: f.values || measure(f.lm, f.W, f.H).values };
+  });
+  const ok = prep.filter((f) => f.irisPx > 0 && f.values);
+  const out = {};
+  if (!ok.length) return out;
+  let xOf = (f) => f.irisPx;
+  if (xMode === "iris-iod" && ok.every((f) => f.iodPx > 0)) {
+    const r = ok.map((f) => f.irisPx / f.iodPx).sort((a, b) => a - b);
+    const k = r[Math.floor(r.length / 2)];
+    xOf = (f) => f.iodPx * k;
+  }
+  for (const f of ok) {
+    if (!f.lm) continue;
+    const xp = xOf(f);
+    const D = (focalPxOf(focal35, f.W, f.H) * IRIS_MM) / xp;
+    f.lmCorrected = undistortLandmarks(f.lm, f.W, f.H, { distanceMm: D, irisMeanPx: xp });
+    f.corrected = measure(f.lmCorrected, f.W, f.H).values;
+    f.distanceMm = D;
+  }
+  const kappaFace = faceDepthScale(ok);
+  const wq = (f) => f.quality || 1;
+  const wMean = (fs, get) => fs.reduce((s, f) => s + wq(f) * get(f), 0) / fs.reduce((s, f) => s + wq(f), 0);
+  const byFar = [...ok].sort((a, b) => xOf(a) - xOf(b));
+  for (const k of keys) {
+    const fs = ok.filter((f) => isFinite(f.values[k]));
+    if (!fs.length) continue;
+    const corr = (f) => (f.corrected && isFinite(f.corrected[k]) ? f.corrected[k] : f.values[k]);
+    if (!sensitive.has(k)) {
+      out[k] = { value: wMean(fs, corr), slope: null, r2: null, n: fs.length, method: "mean" };
+      continue;
+    }
+    const fitOf = (arr) => fitLine(arr.map(xOf), arr.map((f) => f.values[k]), arr.map(wq));
+    let use = fs;
+    let fit = fitOf(use);
+    const drop = Math.floor(use.length * trim);
+    if (drop > 0 && use.length - drop >= 5) {
+      const res = use.map((f) => Math.abs(f.values[k] - (fit.a + fit.b * xOf(f))));
+      const gone = new Set(res.map((r, i) => [r, i]).sort((p, q) => q[0] - p[0]).slice(0, drop).map(([, i]) => i));
+      use = use.filter((f, i) => !gone.has(i));
+      fit = fitOf(use);
+    }
+    const sign = expected[k] === undefined ? 1 : Math.sign(expected[k]);
+    if (!(use.length >= 8 && fit.r2 >= minR2 && (sign === 0 || fit.b * sign > 0))) {
+      const far = byFar.filter((f) => isFinite(f.values[k])).slice(0, Math.max(3, Math.ceil(fs.length * farShare)));
+      out[k] = { value: wMean(far, corr), slope: fit.b, r2: fit.r2, n: far.length, method: "far" };
+      continue;
+    }
+    const ws = use.map(wq), ys = use.map((f) => f.values[k]), ds = use.map((f) => f.values[k] - corr(f));
+    const sw = ws.reduce((s, v) => s + v, 0), nU = use.length;
+    const my = ys.reduce((s, y, i) => s + ws[i] * y, 0) / sw, md = ds.reduce((s, d, i) => s + ws[i] * d, 0) / sw;
+    let sdd = 0, sdy = 0;
+    ds.forEach((d, i) => { sdd += ws[i] * (d - md) ** 2; sdy += ws[i] * (d - md) * (ys[i] - my); });
+    let kap = kappaFace;
+    if (sdd > 0) {
+      const kFit = sdy / sdd;
+      let rss = 0;
+      ds.forEach((d, i) => { rss += ws[i] * (ys[i] - my - kFit * (d - md)) ** 2; });
+      const v = Math.max(rss / Math.max(1, nU - 2) / sdd, 1e-12); // κ 추정 분산
+      const tau2 = 0.07 * 0.07; // 부위마다 깊이 오차가 다를 수 있는 폭
+      kap = (kFit / v + kappaFace / tau2) / (1 / v + 1 / tau2);
+    }
+    out[k] = { value: my - kap * md, slope: fit.b, r2: fit.r2, n: nU, method: "sweep", kappa: kap, kappaFace };
+  }
+  return out;
+}
+
+// 거리 스윕 결과 → combine()이 받는 사진 기록(정면 1장 상당).
+//   frames: 스윕에 쓴 프레임 [{ lm, W, H, m, pose, expr, dist, quality }], est: extrapolateUndistorted 결과
+//   opts: { rep: 대표 프레임(썸네일·기준점 표시용, 없으면 가장 먼 좋은 프레임), bindings, profile, canon }
+// 신뢰도에는 스윕 품질(r2 평균, 프레임 수)을 넣는다: 사진 점수 = 프레임 품질 평균 × (0.85 + 0.15·min(1, n/40)) × (0.8 + 0.2·r2 평균)
+export function sweepToPhoto(frames, est, opts = {}) {
+  const fs = frames.filter((f) => f && f.lm);
+  if (!fs.length || !est) return { ok: false, score: 0, slot: "front", block: new Set(), face: null, issues: [{ level: "error", text: "정면 프레임을 모으지 못했어요. 다시 찍어 주세요." }] };
+  const iris = (f) => (f.dist && f.dist.irisMeanPx) || irisAndIod(f.lm, f.W, f.H).irisPx;
+  const qMax = Math.max(...fs.map((f) => f.quality || 1));
+  const rep = opts.rep || [...fs].filter((f) => (f.quality || 1) >= 0.7 * qMax).sort((a, b) => iris(a) - iris(b))[0];
+  const W = rep.W, H = rep.H;
+  const raw = rep.m || measure(rep.lm, W, H);
+  const repDist = rep.dist || estimateDistance(rep.lm, W, H, null, rep.pose ? rep.pose.yaw : 0);
+  const repC = repDist.distanceMm ? measure(undistortLandmarks(rep.lm, W, H, repDist), W, H) : raw;
+  const values = { ...raw.values };
+  const block = new Set();
+  for (const k of FRONT_KEYS) {
+    if (est[k] && isFinite(est[k].value)) values[k] = est[k].value;
+    else block.add(k);
+  }
+  const sweepItems = Object.entries(est).filter(([, r]) => r.method === "sweep");
+  const far = Object.entries(est).filter(([, r]) => r.method === "far").map(([k]) => k);
+  const r2m = sweepItems.length ? sweepItems.reduce((s, [, r]) => s + r.r2, 0) / sweepItems.length : 0.5;
+  const n = fs.length;
+  const qMean = fs.reduce((s, f) => s + (f.quality || 1), 0) / n;
+  let score = qMean * 100 * (0.85 + 0.15 * Math.min(1, n / 40)) * (0.8 + 0.2 * r2m);
+  if (far.length) score *= 0.95;
+  score = clamp(Math.round(score), 0, 100);
+  const itemConf = Object.fromEntries(Object.entries(est).map(([k, r]) => [k, r.method === "sweep" ? 0.85 + 0.15 * clamp(r.r2, 0, 1) : r.method === "far" ? 0.8 : 1]));
+  const dists = fs.map((f) => f.dist && f.dist.distanceMm).filter(Boolean);
+  const rangeCm = dists.length ? [Math.round(Math.min(...dists) / 10), Math.round(Math.max(...dists) / 10)] : null;
+  const irisR = fs.map(iris).filter(Boolean);
+  const issues = [{ level: "info", text: `카메라 가이드로 정면 ${n}장을 찍어${rangeCm ? ` 약 ${rangeCm[0]}–${rangeCm[1]}cm 사이에서` : ""} 거리에 따라 달라지는 값을 걷어 냈어요.` }];
+  const labels = opts.bindings ? Object.fromEntries(opts.bindings.items.map((i) => [i.id, i.label.replace(/\s*\(.*?\)/g, "")])) : {};
+  if (far.length) issues.push({ level: "info", text: `${far.map((k) => labels[k] || k).join("·")}은 거리에 따른 변화가 고르지 않아 가장 멀리서 찍은 프레임들로 계산했어요.` });
+  const sweep = { n, rangeCm, ratio: irisR.length ? Math.max(...irisR) / Math.min(...irisR) : null, r2: r2m, far, kappa: sweepItems.length ? sweepItems[0][1].kappaFace : null, items: est };
+  const face = {
+    lm: rep.lm, pose: rep.pose, expr: rep.expr, dist: repDist,
+    m: { ...repC, values, extra: repC.extra, faceW: raw.faceW, rawPoints: raw.rawPoints, rawValues: raw.values, corrected: true, sweep },
+  };
+  const photo = { ok: true, score, issues, block, face, slot: "front", itemConf, sweep };
+  if (opts.bindings && implausibleCount(values, opts.bindings.items, opts.profile || {}, opts.canon) >= 3) {
+    return { ok: false, score: 0, slot: "front", block: new Set(), face: null, issues: [{ level: "error", text: "얼굴 비율이 사람과 많이 달라요. 얼굴이 가려지지 않게 다시 찍어 주세요." }] };
+  }
+  return photo;
+}
+
+// 옆모습 여러 프레임(analyzePhoto 결과, slot "side") → 한 장 상당. 옆모습 3D 항목은 프레임 평균, 나머지는 점수가 가장 높은 프레임.
+export function mergeSideFrames(records) {
+  const ok = records.filter((r) => r && r.ok);
+  if (!ok.length) return records.find(Boolean) || null;
+  const best = [...ok].sort((a, b) => b.score - a.score)[0];
+  const values = { ...best.face.m.values };
+  for (const k of DEPTH_KEYS) {
+    const vs = ok.filter((r) => !r.block.has(k) && isFinite(r.face.m.values[k]));
+    if (vs.length) values[k] = vs.reduce((s, r) => s + r.face.m.values[k] * r.score, 0) / vs.reduce((s, r) => s + r.score, 0);
+  }
+  const block = new Set([...best.block].filter((k) => !ok.some((r) => !r.block.has(k))));
+  const score = Math.round(ok.reduce((s, r) => s + r.score, 0) / ok.length);
+  const issues = [...best.issues];
+  if (ok.length > 1) issues.unshift({ level: "info", text: `옆모습 ${ok.length}장을 평균했어요.` });
+  return { ...best, score, block, issues, face: { ...best.face, m: { ...best.face.m, values } }, frames: ok.length };
 }
