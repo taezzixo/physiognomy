@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-029 할당 120 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-030 할당 120 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-029 할당 120 중 8개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-030 할당 120 중 11개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": "RPT-A-029 할당 120 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "status": "closed",
+      "closed_on": "2026-12-19",
+      "closed_batch": "RPT-A-030",
+      "note": "RPT-A-030 마감. Tier 3 상서 5종 BODY 창 708곳(RPT-A-026), Tier 1–2 넓은 창 b28 2,014곳 중 經·儒家 전수(RPT-A-028)와 나머지 史·子·醫·상서 자세 낱말(坐必·立必·趨翔·容止·威儀·跪·踞·端坐 등) 191곳 전수(RPT-A-029)를 열람. 최근 3회 13개, 이번 0개로 할당 120 미달"
     }
   },
   "runs": [
@@ -2164,6 +2164,74 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-19T00:49:51Z"
+    },
+    {
+      "batch": "RPT-A-030",
+      "started_at": "2026-12-19T05:44:49Z",
+      "status": "done",
+      "date": "2026-12-19",
+      "target": 360,
+      "active_parts": 3,
+      "quota_per_part": 120,
+      "added": {
+        "MOUTH": 3,
+        "QI": 11,
+        "BODY": 0
+      },
+      "added_total": 14,
+      "closed": [
+        {
+          "part": "BODY",
+          "added": 0,
+          "reason": "Tier 1–3 전수 검색 후 할당 120 미달(최근 3회 13개, 이번 0개)"
+        }
+      ],
+      "partial": [
+        {
+          "part": "QI",
+          "added": 11,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 3,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "redistribution_note": "BODY는 실행 끝에 마감 판단해 이번 실행 안의 재분배는 없음. 다음 실행부터 2개 부위 × 180",
+      "rules_total": 3097,
+      "tier12": 14,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "tier_by_part": {
+        "MOUTH": [
+          3,
+          0
+        ],
+        "QI": [
+          11,
+          0
+        ],
+        "BODY": [
+          0,
+          0
+        ]
+      },
+      "new_sources": [],
+      "search_log": {
+        "QI": "f25_QI 중 遵生八牋(3j0172) 330곳 가운데 RPT-A-029에서 안 읽은 心·神·欲·德·善·樂·憂 창(약 150곳) 열람 → 권1·2·4·10에서 11개. 남은 f25_QI: 素問 855·靈樞 628·千金方 452·諸病源候論 203·淮南 186·太平御覽 141 등 약 3,200곳 미열람",
+        "MOUTH": "遵生八牋 권1·2·10 원문에서 多言·寡言·慎言·言語·口舌·妄語 전수 검색 → 3개(關尹子 在訥, 口舌者禍福之宫, 戒多言箴). 나머지는 MOUTH-23·202·230·324·331과 같은 대목",
+        "BODY": "새 검색 없음. 마감 근거: RPT-A-026 Tier 3 상서 5종 BODY 창 708곳 전수(0개), RPT-A-028 BODY 넓은 창 b28(2,014곳) 중 經·儒家 전수(10개), RPT-A-029 나머지 史·子·醫·상서 자세 낱말 191곳 전수(3개)"
+      },
+      "aux": "부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "BODY 마감(closed). QI 11(遵生八牋 念起即覺·含光藏輝·心隨境轉·樂莫樂於日休·氣清則神暢·君子行正氣·氷雪在心·疑惑不已·勿深憎勿溺愛·老而寡慾·萬事從寛), MOUTH 3(遵生八牋). 새 원전 없음. 제외: 釋興 六根(EAR-231·十二少와 겹침), 四少(十二少와 겹침), 莊子 平易恬淡(QI-293과 같은 편·주장), 敬齋 夜氣(QI-257), 張氏 一念之善(行一善과 겹침), 亢倉子 靖言語(BODY-233과 같은 대목), 不可乘喜而多言(MOUTH-324), 多言多敗(MOUTH-202), 不妄語·不兩舌(MOUTH-331). 다음 실행: 2개 부위(MOUTH·QI) × 180",
+      "next_quota": {
+        "active_parts": 2,
+        "quota_per_part": 180
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-19T05:47:33Z"
     }
   ],
   "finished_on": null,
