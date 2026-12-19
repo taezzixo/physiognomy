@@ -39,10 +39,10 @@
       "note": "RPT-A-009 할당 30 중 4개. Tier 1–2 Kanripo 15종 전권(四庫 상서 4종·荀子·大戴禮記·孔子家語·白虎通義·淮南子·論衡·潛夫論·人物志·世說新語·素問·靈樞·諸病源候論·藝文類聚·太平御覽·千金要方·說苑·劉子·呂氏春秋·顏氏家訓)과 Tier 3 殆知閣 5종(神相全編·柳莊·冰鑑·鐵關刀·公篤)을 顴|頰|頬|腮|顋|權骨|法令|命門으로 전수 검색. 남은 대목은 기존 규칙과 인용 겹침 또는 같은 주장(命門 색·顴赤 肺熱·强賓壓主)"
     },
     "MOUTH": {
-      "status": "active",
-      "closed_on": null,
-      "closed_batch": null,
-      "note": "RPT-A-032 할당 180 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "status": "closed",
+      "closed_on": "2026-12-19",
+      "closed_batch": "RPT-A-033",
+      "note": "RPT-A-023~033 전수 검색 후 할당 미달로 마감. 범위: 등록 원전 전체의 言·語·口 넓은 창 3,974곳 → 7자 겹침 걸러낸 1,239곳 전수 열람(RPT-A-024 1–640번, RPT-A-025 641번 이후 검색어 줄, RPT-A-033 나머지 348곳), Tier 3 殆知閣 상서 5종 言语·出言·多言·寡言·口舌·声音(RPT-A-023 전수), 四庫 상서 4종(月波洞中記·玉管照神局·太清神鑑·人倫大統賦)의 言·語·談·辭·訥·默·笑 창 213곳 전수(RPT-A-033). RPT-A-033 할당 360 중 5개"
     },
     "CHIN": {
       "status": "closed",
@@ -2339,6 +2339,53 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-19T15:47:58Z"
+    },
+    {
+      "batch": "RPT-A-033",
+      "started_at": "2026-12-19T20:44:40Z",
+      "status": "done",
+      "date": "2026-12-19",
+      "target": 360,
+      "active_parts": 1,
+      "quota_per_part": 360,
+      "added": {
+        "MOUTH": 5
+      },
+      "added_total": 5,
+      "closed": [
+        "MOUTH"
+      ],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 5,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "tier_by_part": {
+        "MOUTH": [
+          5,
+          0
+        ]
+      },
+      "new_sources": [
+        "CLS-62 東坡志林 (보조 표)"
+      ],
+      "search_log": {
+        "MOUTH": "mz25에서 RPT-A-025 검색어(慎·戒·君子·善/惡/巧/妄言·黙·笑·談·多言)에 안 걸린 350곳(mz33r) 7자 겹침 걸러 348곳 전수 열람 → 金樓子 권2 馬援, 傅子 聽言不如觀事, 管子 宙合 怨而無言, 遵生八牋 권2 四少, 論語 子罕 法語之言 5개. 四庫 상서 4종(KR3g0043–0046) 言·語·談·辭·訥·默·笑 창 213곳(sx33) 7자 겹침 걸러 129곳 전수 열람 → 새 규칙 0(대부분 귀천·수명 예측)"
+      },
+      "aux": {
+        "table": "classics",
+        "added": 1,
+        "detail": "CLS-62 東坡志林(KR3j0094 권5) 등록: EAR-03이 인용하면서 원전 표에 없던 책. 권5 005-12a 구양수 耳白於靣 일화 원문 확인 후 EAR-03 classic_ids에 연결",
+        "checked": "四庫 術數類 相書(KR3g0043–0046)는 모두 등록됨"
+      },
+      "note": "MOUTH 5개로 마감. 이로써 12개 부위 모두 마감. 제외: 遵生八牋 輕言戲謔(MOUTH-223과 주장 겹침), 遵生八牋 言人之非·讒言莫出(馬援과 같은 주장, MOUTH-318), 玉管照神局 專談人過(같은 주장), 管子 白心 人言善亦勿聽(傅子와 같은 주장), 中論 止謗莫如修身(MOUTH-312), 中論 微言而篤行·墨子 務言而繁行(MOUTH-244·279·315), 管子 畏言 老吃(MOUTH-244·337), 遵生八牋 飽食勿大語·太清神鑑 食物不欲語(MOUTH-241), 太清神鑑 郭林宗 九德(말 부분만 떼어 쓰면 쪼개기). 다음 실행: 부위 작업 없음, 보조 표만",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-19T20:50:25Z"
     }
   ],
   "finished_on": null,
@@ -2346,8 +2393,8 @@
     "classics": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": null,
-      "added_total": 0
+      "last_batch": "RPT-A-033",
+      "added_total": 1
     },
     "remedies": {
       "status": "active",

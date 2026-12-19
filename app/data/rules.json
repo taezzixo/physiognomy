@@ -34486,15 +34486,14 @@
   "service_note": "명망·학식 상징 해설",
   "classic_ids": [
    "CLS-05",
-   "CLS-06"
+   "CLS-06",
+   "CLS-62"
   ],
   "classics_summary": "《東坡志林》·《神相全編》·《冰鑑》",
-  "classics_unmapped": [
-   "東坡志林"
-  ],
+  "classics_unmapped": [],
   "feature_condition": "이고어미·이백과면 (귀 상단이 눈썹 이상·귀 색이 얼굴보다 맑고 희다)",
   "original_quote": "「耳高眉一寸，永不受貧困。」「耳白過面，終身錢穀」「白或過面，主聲譽之飛揚」",
-  "edition_location": "《神相全編》 권2 〈採聽官〉(632권, 《萬金相》·《大統賦》 인용); 《冰鑑》 〈容貌章〉; 송 소식 《東坡志林》",
+  "edition_location": "《神相全編》 권2 〈採聽官〉(632권, 《萬金相》·《大統賦》 인용); 《冰鑑》 〈容貌章〉; 《東坡志林》 권5 (四庫全書 文淵閣本 KR3j0094_005-12a)",
   "text_layer": [
    "본문",
    "인용"
@@ -93743,6 +93742,201 @@
   "panel_candidate": false,
   "compliance_check": "미검토",
   "source_report": "RPT-A-032",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-345",
+  "part_group": "MOUTH",
+  "rule_title": "남의 허물은 부모 이름처럼 입에 올리지 않는다 (好論人長短)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-53"
+  ],
+  "classics_summary": "《金樓子》",
+  "classics_unmapped": [],
+  "feature_condition": "남의 허물은 부모 이름처럼 입에 올리지 않는다 (好論人長短)",
+  "original_quote": "「馬文淵曰聞人之過失如聞親之名親之名可聞而口不可得言也好論人長短忘其善惡者寜死不願聞也」",
+  "edition_location": "《金樓子》 권二 (四庫全書 文淵閣本 KR3j0012_002-10b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《金樓子》",
+  "literal_translation": "마원(馬援)이 말했다. '남의 허물을 들으면 부모의 이름을 들은 듯이 하라. 부모의 이름은 귀로 들을 수는 있어도 입으로 말할 수는 없다. 남의 장단점을 즐겨 논하며 그 사람의 좋은 점과 나쁜 점을 가리지 않는 것은 내가 죽어도 듣고 싶지 않은 일이다'(《금루자》 권2 〈계자〉 인용).",
+  "modern_summary": "남의 허물을 들었다면 그 자리에서 끝내고 옮기지 않는다. 사람을 장단점으로 평하는 말버릇을 줄이면 말에 무게가 생기고 사람들이 믿고 속을 터놓는다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-MIND-03"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-033",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-346",
+  "part_group": "MOUTH",
+  "rule_title": "말을 들을 때는 일과 행실로 확인한다 (聽言不如觀事)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-55"
+  ],
+  "classics_summary": "《傅子》",
+  "classics_unmapped": [],
+  "feature_condition": "말을 들을 때는 일과 행실로 확인한다 (聽言不如觀事)",
+  "original_quote": "「聞言不可不審也聞言未審而以定善惡則是非有錯而飾辯巧言之流起矣故聴言不如觀事觀事不如觀行聴言必審其本觀事必校其實觀行必考其迹參三者而詳之近少失矣」",
+  "edition_location": "《傅子》 전권 (四庫全書 文淵閣本 KR3a0013_001-7a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《傅子》",
+  "literal_translation": "말을 들으면 살피지 않을 수 없다. 말을 제대로 살피지 않고 선악을 정하면 옳고 그름이 뒤섞여 꾸민 말재주와 교묘한 말이 일어난다. 그러므로 말을 듣는 것은 일을 보는 것만 못하고, 일을 보는 것은 행실을 보는 것만 못하다. 말을 들을 때는 그 근본을 살피고, 일을 볼 때는 그 실상을 견주며, 행실을 볼 때는 그 자취를 따져서, 셋을 맞추어 자세히 보면 잘못이 적다(《부자》).",
+  "modern_summary": "듣기 좋은 말이나 험담을 그대로 믿으면 판단이 흔들린다. 말은 일단 듣되, 그 사람이 실제로 한 일과 꾸준한 행실을 함께 보고 판단하는 습관이 사람을 보는 눈과 마음의 평정을 지킨다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-MIND-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-033",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-347",
+  "part_group": "MOUTH",
+  "rule_title": "원망이 있어도 입 밖에 내지 않는다 (怨而無言)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-41"
+  ],
+  "classics_summary": "《管子》",
+  "classics_unmapped": [],
+  "feature_condition": "원망이 있어도 입 밖에 내지 않는다 (怨而無言)",
+  "original_quote": "「怨而無言言不可不愼也言不周密反傷其身」「夫行忿速遂沒法賊發言輕謀泄菑必及於身故曰毒而無怒怨而無言欲而無謀」",
+  "edition_location": "《管子》 권4 (四部叢刊本 KR3c0001_004-3b); 《管子》 권4 (四部叢刊本 KR3c0001_004-3b)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《管子》",
+  "literal_translation": "원망이 있어도 말하지 않는 것은, 말은 삼가지 않을 수 없기 때문이다. 말이 치밀하지 않으면 도리어 제 몸을 다친다. … 분노를 서둘러 터뜨리면 법도를 잃고, 말을 가볍게 하면 꾀가 새어 나가 재앙이 반드시 몸에 미친다. 그러므로 '독을 품어도 성내지 않고, 원망이 있어도 말하지 않으며, 바라는 것이 있어도 꾀를 드러내지 않는다'고 한다(《관자》 권4 〈주합〉).",
+  "modern_summary": "억울하고 화가 날 때 뱉은 말은 대개 나에게 돌아온다. 원망이 차오를 때는 바로 말하지 말고 하루를 묵혀 마음을 가라앉힌 뒤, 꼭 필요한 말만 골라 하는 습관을 들인다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-03",
+   "REM-VOIC-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-033",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-348",
+  "part_group": "MOUTH",
+  "rule_title": "입의 말, 마음의 일, 배의 음식을 줄인다 (口中言少)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-40"
+  ],
+  "classics_summary": "《遵生八牋》",
+  "classics_unmapped": [],
+  "feature_condition": "입의 말, 마음의 일, 배의 음식을 줄인다 (口中言少)",
+  "original_quote": "「口中言少心頭事少肚中食少自然睡少」",
+  "edition_location": "《遵生八牋》 권二 (四庫全書 文淵閣本 KR3j0172_002-13a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《遵生八牋》",
+  "literal_translation": "또 말하기를, 입에는 말이 적고, 마음에는 일이 적으며, 배에는 음식이 적으면 저절로 잠도 적어진다(《준생팔전》 권2 〈청수묘론전〉).",
+  "modern_summary": "말이 많으면 기운이 새고, 걱정거리가 많으면 마음이 지치며, 많이 먹으면 몸이 무거워진다. 말과 걱정과 음식을 함께 덜어 내면 몸과 정신이 가벼워지고 얼굴도 맑아진다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-VOIC-01",
+   "REM-DIET-01"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-033",
+  "verification": "검증중"
+ },
+ {
+  "rule_id": "MOUTH-349",
+  "part_group": "MOUTH",
+  "rule_title": "바른 충고는 따르고, 부드러운 말은 새겨 듣는다 (法語之言 改之為貴)",
+  "status": "표준",
+  "v1_included": true,
+  "trust_score": 3,
+  "exclusion_reasons": [],
+  "service_note": "四部叢刊本 등 Kanripo 원문(판본은 위치 칸 참조)과 인용문 일치를 자동 확인함. 직역·현대어 요약은 검수 전",
+  "classic_ids": [
+   "CLS-42"
+  ],
+  "classics_summary": "《論語》",
+  "classics_unmapped": [],
+  "feature_condition": "바른 충고는 따르고, 부드러운 말은 새겨 듣는다 (法語之言 改之為貴)",
+  "original_quote": "「法語之言能無從乎改之為貴巽與之言能無說乎繹之為貴說而不繹從而不改吾末如之何也已矣」",
+  "edition_location": "《論語》 권9 (CHANT KR1h0004_009-25a)",
+  "text_layer": [
+   "본문"
+  ],
+  "text_layer_raw": "본문",
+  "first_source": "《論語》",
+  "literal_translation": "공자가 말했다. '바르게 타이르는 말을 따르지 않을 수 있겠는가? 고치는 것이 귀하다. 부드럽게 일러 주는 말을 기뻐하지 않을 수 있겠는가? 그 뜻을 풀어 헤아리는 것이 귀하다. 기뻐하기만 하고 헤아리지 않으며, 따르기만 하고 고치지 않는다면 나도 어찌할 수 없다'(《논어》 〈자한〉).",
+  "modern_summary": "충고를 들으면 '알겠다'는 대답보다 실제로 고치는 것이 중요하고, 부드러운 조언은 기분 좋게 듣는 데서 그치지 말고 속뜻을 새겨야 한다. 들은 말을 행동으로 옮길 때 말을 주고받는 관계가 깊어진다.",
+  "translation_note": "",
+  "traditional_verdict": "원칙(언어)",
+  "service_fit": "사용 가능",
+  "measurability": "측정불가(정성)",
+  "measurability_raw": "측정불가(정성)",
+  "metric_ids": [],
+  "remedy_ids": [
+   "REM-MIND-01",
+   "REM-MIND-04"
+  ],
+  "panel_candidate": false,
+  "compliance_check": "미검토",
+  "source_report": "RPT-A-033",
   "verification": "검증중"
  },
  {
