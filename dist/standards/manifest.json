@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "reports": [
   "RPT-A-001",
   "RPT-A-002",
@@ -30,12 +30,13 @@
   "RPT-A-026",
   "RPT-A-027",
   "RPT-A-028",
+  "RPT-A-029",
   "RPT-APP-001"
  ],
  "warning": "verification=미검증 행은 1차 자료 확인 전 데이터다. 사용자 화면에 내보내기 전 검수하라.",
  "files": {
   "rules.json": {
-   "rows": 3057,
+   "rows": 3071,
    "unverified": 52
   },
   "remedies.json": {

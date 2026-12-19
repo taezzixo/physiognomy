@@ -42,7 +42,7 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-028 할당 120 중 2개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-029 할당 120 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "CHIN": {
       "status": "closed",
@@ -66,13 +66,13 @@
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-028 할당 120 중 0개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-029 할당 120 중 8개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     },
     "BODY": {
       "status": "active",
       "closed_on": null,
       "closed_batch": null,
-      "note": "RPT-A-028 할당 120 중 10개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
+      "note": "RPT-A-029 할당 120 중 3개(부분). 미달 사유: 시간/사용량. 진행 중 유지"
     }
   },
   "runs": [
@@ -2098,6 +2098,72 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-18T20:49:55Z"
+    },
+    {
+      "batch": "RPT-A-029",
+      "started_at": "2026-12-19T00:45:00Z",
+      "status": "done",
+      "date": "2026-12-19",
+      "target": 360,
+      "active_parts": 3,
+      "quota_per_part": 120,
+      "added": {
+        "MOUTH": 3,
+        "QI": 8,
+        "BODY": 3
+      },
+      "added_total": 14,
+      "closed": [],
+      "partial": [
+        {
+          "part": "QI",
+          "added": 8,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "BODY",
+          "added": 3,
+          "reason": "미달 사유: 시간/사용량"
+        },
+        {
+          "part": "MOUTH",
+          "added": 3,
+          "reason": "미달 사유: 시간/사용량"
+        }
+      ],
+      "redistribution_rounds": 0,
+      "rules_total": 3083,
+      "tier12": 14,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "tier_by_part": {
+        "MOUTH": [
+          3,
+          0
+        ],
+        "QI": [
+          8,
+          0
+        ],
+        "BODY": [
+          3,
+          0
+        ]
+      },
+      "new_sources": [],
+      "search_log": {
+        "BODY": "b28 나머지(3g·3j·3k·3l·3e·3c·5c 계열)를 자세 낱말(坐必·立必·趨翔·容止·威儀·跪·踞·端坐 등)로 좁힌 191곳(r29) 전수 열람 → 世說 子敬 矜咳·呂氏春秋 士容 田駢·千金方 권81 養性 3개. 太清神鑑 坐論은 BODY-35와 같은 대목이라 제외. 이로써 BODY 넓은 창(f25/b28) 자세 낱말 열람 완료",
+        "QI": "f25_QI 중 遵生八牋(3j0172) 89곳(養氣·和氣·怒·靜 등) 열람 → 권1·2·10에서 8개. 나머지 f25_QI(약 3,600곳)는 미열람",
+        "MOUTH": "f25_QI 중 遵生八牋 言·語·口 창 열람 → 梓童寳章 忍一言·行走勿語·先謹言語 3개"
+      },
+      "aux": "부위 작업으로 여유가 없어 보조 표 작업 생략(zero_runs 변동 없음)",
+      "note": "BODY 3, QI 8(遵生八牋 居善·十二少·譚景昇·白玉蟾·郝太古·行一善·吾生藥石·逐一戒謹), MOUTH 3(遵生八牋). 새 원전 없음. 제외: 太清神鑑 坐論(BODY-35), 蒯躬 容儀(EYE-246), 王劭·王霸 堅坐不動(BODY-287과 주장 겹침), 陳伯敬(風俗通에서 지나친 조심을 비판하는 이야기), 淮南 報讐·負手 盜心(범죄), 嵇康 五難·扁鵲 味順(十二少·白玉蟾과 주장 겹침), 孫真人銘·孔旻 怒氣(QI-158·301·302), 真仙直指 清静(QI-68), 心是氣之主(QI-269), 病/藥 목록(MOUTH-232와 같은 대목). 다음 실행: 3개 부위 × 120, f25_QI 나머지 열람과 BODY 마감 판단",
+      "next_quota": {
+        "active_parts": 3,
+        "quota_per_part": 120
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-19T00:49:51Z"
     }
   ],
   "finished_on": null,
