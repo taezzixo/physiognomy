@@ -2473,11 +2473,13 @@
       "added_total": 2
     },
     "kr_norms": {
-      "status": "active",
+      "status": "closed",
       "zero_runs": 0,
       "last_batch": "RPT-A-035",
       "added_total": 0,
-      "blocked": "network: pmc.ncbi.nlm.nih.gov, doi.org, api.crossref.org, koreascience.kr"
+      "closed_on": "2026-12-20",
+      "closed_batch": "RPT-A-035",
+      "note": "사용자 지시(2026-12-20)로 현재 데이터 15행 그대로 마감. 논문 원문 사이트가 실행 환경 네트워크에서 차단되어 추가 대조 불가였음. 자료 소진에 따른 마감이 아님"
     },
     "archives": {
       "status": "active",
