@@ -264,3 +264,13 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
   .cam { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
   .cam-review { grid-column: 1 / -1; }
 }
+
+/* ---------- 목표를 바꾼 뒤 개운 처방 확인하기 ---------- */
+.goal-check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); }
+.goal-check p { margin: 0; flex: 1 1 220px; font-size: .88rem; line-height: 1.5; color: var(--ink); }
+.goal-check .attn { background: var(--accent); color: var(--surface); border-color: var(--accent); font-weight: 700; }
+.rx.new { box-shadow: 0 0 0 2px var(--gold); }
+.rx.new .badge { background: var(--gold); color: var(--surface); }
+@keyframes rx-flash { 0%, 100% { background: var(--surface); } 30% { background: var(--gold-soft); } }
+#prescriptions.flash .rx { animation: rx-flash 1.6s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { #prescriptions.flash .rx { animation: none; } }

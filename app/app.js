@@ -236,6 +236,7 @@ function run(scroll) {
   markDuplicates();
   const filled = state.slots.filter((s) => s.photo);
   if (!filled.length) {
+    setGoalCheck(false);
     $("#result").hidden = true;
     $("#float-change").hidden = true;
     setStatus("정면 사진을 넣으면 바로 분석해요.");
@@ -246,6 +247,7 @@ function run(scroll) {
   $("#result").hidden = false;
   $("#float-change").hidden = false;
   if (!fronts.length) {
+    setGoalCheck(false);
     renderNoFront();
     setStatus("정면 사진이 있어야 해석할 수 있어요.", true);
   } else {
@@ -255,6 +257,7 @@ function run(scroll) {
     const main = state.slots.filter((s) => s.photo && s.photo.ok && s.slot === "front").sort((a, b) => b.photo.score - a.photo.score)[0];
     state.last = { profile: p, rows, confidence, out, main };
     render();
+    setGoalCheck(true);
     setStatus(`분석 완료 · 사진 ${photos.length}장 사용. 사진을 바꾸거나 더 넣으면 바로 다시 계산해요.`);
   }
   if (scroll) $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -408,7 +411,10 @@ function rxCard(p, i) {
       <blockquote class="quote"></blockquote><p class="trans"></p><p class="src small muted"></p>
     </details>`;
   $(".num", el).textContent = String(i + 1);
-  $(".badge", el).textContent = `${p.core ? "핵심" : "추가"} · ${a ? a.timing : "꾸준히"}`;
+  // 목표를 바꾼 직후: 바뀐 목표로 새로 들어온 처방에 '새로' 표시
+  const fresh = state.rxBefore && !state.rxBefore.has(r.remedy_id);
+  if (fresh) el.classList.add("new");
+  $(".badge", el).textContent = `${fresh ? "새로 · " : ""}${p.core ? "핵심" : "추가"} · ${a ? a.timing : "꾸준히"}`;
   $("h4", el).textContent = a ? a.title : r.domain;
   $(".summary", el).textContent = r.modern_summary;
   const ol = $(".steps", el);
@@ -684,9 +690,55 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
 }));
 document.querySelectorAll(".to-input").forEach((b) => b.addEventListener("click", () => $("#input").scrollIntoView({ behavior: "smooth" })));
 document.querySelectorAll("input[name=sex], input[name=age], input[name=goal]").forEach((i) => i.addEventListener("change", () => {
+  const goalChanged = i.name === "goal";
+  const before = goalChanged && state.last && $("#result").hidden === false ? state.last.out.prescriptions.map((x) => x.remedy.remedy_id) : null;
+  state.rxBefore = before ? new Set(before) : null;
   state.slots.forEach((s) => { analyzeSlot(s); renderSlot(s); });
   run(false);
+  state.rxBefore = null;
+  if (before && !$("#goal-check").hidden) goalChecked(before);
 }));
+
+// ---------- 목표를 바꾼 뒤 '개운 처방 확인하기' ----------
+// 결과가 나와 있으면 목표 칸 아래에 확인하기 버튼을 둔다. 목표를 바꾸면 처방은 바로 다시 골라지지만
+// 결과는 화면 아래에 있어 바뀐 줄 모르기 쉬워서, 무엇이 바뀌었는지 알리고 버튼으로 처방 영역까지 데려간다.
+const GOAL_NOTE = "목표를 바꾸면 개운 처방이 바로 다시 골라져요.";
+function setGoalCheck(show) {
+  const box = $("#goal-check");
+  const wasHidden = box.hidden;
+  box.hidden = !show;
+  if (show && wasHidden) {
+    $("#goal-check-note").textContent = GOAL_NOTE;
+    const b = $("#goal-check-btn");
+    b.textContent = "개운 처방 확인하기";
+    b.classList.remove("attn");
+  }
+}
+function goalChecked(before) {
+  const now = state.last.out.prescriptions.map((x) => x.remedy.remedy_id);
+  const added = now.filter((id) => !before.includes(id)).length;
+  const removed = before.filter((id) => !now.includes(id)).length;
+  const coreSame = before.slice(0, 3).join() === now.slice(0, 3).join();
+  const label = state.data.bindings.goals[profile().goal].label;
+  const what = added || removed
+    ? `새로 들어온 처방 ${added}개${removed ? `, 빠진 처방 ${removed}개` : ""}`
+    : coreSame ? "처방 목록은 그대로예요" : "처방 순서가 바뀌었어요";
+  $("#goal-check-note").textContent = `목표를 '${label}'(으)로 바꿔 개운 처방을 다시 골랐어요. ${what}.`;
+  const b = $("#goal-check-btn");
+  b.textContent = "바뀐 개운 처방 확인하기";
+  b.classList.add("attn");
+}
+$("#goal-check-btn").addEventListener("click", (e) => {
+  const list = $("#prescriptions");
+  const head = list.previousElementSibling || list;
+  head.scrollIntoView({ behavior: "smooth", block: "start" });
+  list.classList.remove("flash");
+  void list.offsetWidth; // 애니메이션을 처음부터 다시
+  list.classList.add("flash");
+  setTimeout(() => list.classList.remove("flash"), 1700);
+  e.currentTarget.classList.remove("attn");
+  e.currentTarget.textContent = "개운 처방 확인하기";
+});
 
 document.querySelectorAll("input[name=shoot]").forEach((i) => i.addEventListener("change", () => {
   setShootGuide();
