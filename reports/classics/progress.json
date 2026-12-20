@@ -2490,6 +2490,42 @@
       },
       "notion_verify": "데이터 변경 없음(동기화 생략)",
       "finished_at": "2026-12-20T10:45:23Z"
+    },
+    {
+      "batch": "RPT-A-037",
+      "started_at": "2026-12-20T15:45:00Z",
+      "status": "done",
+      "date": "2026-12-20",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [
+        "CLS-63 史記 (보조 표)"
+      ],
+      "search_log": {
+        "classics": "Kanripo 四庫 術數類 상서(KR3g0043–0046)는 모두 등록돼 있어 정사로 범위를 넓힘. KR2a0001 史記(TLS 입력본)와 KR2a0002 史記集解(四庫 文淵閣本)를 받아 唐舉·好相人·善相人·相工·相者曰·骨法으로 검색 → 권8 高祖本紀 呂公 好相人(008-2a·2b), 권79 范睢蔡澤列傳 唐舉(079-16a), 淮陰侯列傳 蒯通 貴賤在於骨法, 張丞相列傳 相工 기사 확인. 史記集解 권8·79만 sources에 보관. 漢書 등 다른 정사는 이번에 보지 않음"
+      },
+      "aux": {
+        "table": "classics",
+        "added": 1,
+        "detail": "CLS-63 史記 등록(Tier 1, 정사). 규칙 인용은 아직 없음"
+      },
+      "note": "부위 작업 없음. 보조 표 classics 1행. 다음 실행: remedies(마지막 작업 RPT-A-034)",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-20T15:46:30Z"
     }
   ],
   "finished_on": null,
@@ -2497,8 +2533,8 @@
     "classics": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": "RPT-A-033",
-      "added_total": 1
+      "last_batch": "RPT-A-037",
+      "added_total": 2
     },
     "remedies": {
       "status": "active",
