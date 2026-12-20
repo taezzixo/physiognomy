@@ -2420,6 +2420,42 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-20T00:46:02Z"
+    },
+    {
+      "batch": "RPT-A-035",
+      "started_at": "2026-12-20T05:45:00Z",
+      "status": "done",
+      "date": "2026-12-20",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [],
+      "search_log": {
+        "kr_norms": "웹 검색으로 후보 논문 확인: Cha 2013 Korean J Orthod(DOI 10.4041/kjod.2013.43.4.178, 연조직 두께, 남22·여18), 한국인 코호트 얼굴 지표 15종(PMC6786987, KMDC 1,926·안산-안성 5,643), Hwang 2012 J Forensic Sci(연조직 두께, 50·50), Kim 2001 대한구강악안면외과학회지(두부계측 연조직, 70·70). 원문 확인 시도한 pmc.ncbi.nlm.nih.gov·www.ncbi.nlm.nih.gov·doi.org·api.crossref.org·www.ebi.ac.uk·koreascience.kr가 모두 이 환경 네트워크에서 차단되어 표본 수·평균±SD·DOI를 원문으로 대조하지 못함",
+        "archives": "대체로 早稲田大学 古典籍総合データベース 검색: 이용 조건은 확인했으나 관상 원전 소장 여부를 확인 못 해 추가 안 함"
+      },
+      "aux": {
+        "table": "kr_norms",
+        "added": 0,
+        "blocked": "network",
+        "detail": "논문 사이트 접근 차단으로 원문 대조 불가. 새 행 0이지만 자료가 없는 것이 아니라 접근이 막힌 것이므로 연속 0건 횟수는 올리지 않음"
+      },
+      "note": "부위 작업 없음. 보조 표 kr_norms는 네트워크 차단으로 0행. 다음 실행: archives(마지막 작업이 가장 오래됨). kr_norms는 사용자가 위 호스트를 허용해야 진행 가능",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "데이터 변경 없음(동기화 생략)",
+      "finished_at": "2026-12-20T05:46:07Z"
     }
   ],
   "finished_on": null,
@@ -2439,8 +2475,9 @@
     "kr_norms": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": null,
-      "added_total": 0
+      "last_batch": "RPT-A-035",
+      "added_total": 0,
+      "blocked": "network: pmc.ncbi.nlm.nih.gov, doi.org, api.crossref.org, koreascience.kr"
     },
     "archives": {
       "status": "active",
