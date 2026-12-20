@@ -36,6 +36,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   padding-bottom: 64px;
@@ -222,3 +223,44 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 
 .foot { margin: 48px 0 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 .foot p { margin: 0 0 6px; }
+
+/* ---------- 카메라 가이드 촬영 ---------- */
+.mode span { font-weight: 600; }
+.shoot .seg small { font-size: .75rem; color: var(--muted); font-weight: 400; }
+.cam { display: grid; gap: 12px; }
+.cam-stage { position: relative; border-radius: 16px; overflow: hidden; background: #0d0f14; aspect-ratio: 3 / 4; max-height: 70vh; margin: 0 auto; width: 100%; }
+.cam-stage video, .cam-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cam.mirror .cam-stage video, .cam.mirror .cam-stage canvas { transform: scaleX(-1); }
+.cam-stage video, .cam-stage canvas { visibility: hidden; }
+.cam.live .cam-stage video, .cam.live .cam-stage canvas { visibility: visible; }
+.cam-idle { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center; color: #e9e6de; }
+.cam-idle p { margin: 0; line-height: 1.55; color: #c9cbd3; }
+.cam.live .cam-idle { display: none; }
+.cam-info { display: grid; gap: 8px; }
+.cam-step { margin: 0; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.cam-say { margin: 0; font-size: 1.12rem; font-weight: 700; line-height: 1.45; min-height: 1.6em; }
+.cam-progress { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.cam-progress span { display: block; height: 100%; width: 0; background: var(--ok); transition: width .2s; }
+.cam-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cam-checks li { font-size: .82rem; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); }
+.cam-checks li.ok { color: var(--ok); border-color: currentColor; }
+.cam-checks li.ok::before { content: "✓ "; }
+.cam-checks li.no { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+.cam-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.cam-btns .ghost.sm { flex: 0 1 auto; }
+.cam-fps { margin: 0; font-size: .75rem; color: var(--muted); min-height: 1em; }
+.cam:not(.live) .cam-info { display: none; }
+.cam-review { display: grid; gap: 12px; }
+.cam-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.cam-thumb { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.cam-thumb img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.cam-thumb img.mirror { transform: scaleX(-1); }
+.cam-thumb figcaption { display: grid; gap: 2px; padding: 8px 10px; font-size: .82rem; color: var(--muted); }
+.cam-thumb figcaption b { color: var(--ink); }
+.cam-thumb.bad figcaption span { color: var(--warn); }
+.cam-review .actions { display: flex; gap: 8px; }
+.cam-review .actions > * { flex: 1; }
+@media (min-width: 760px) {
+  .cam { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+  .cam-review { grid-column: 1 / -1; }
+}
