@@ -2560,6 +2560,40 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-20T20:45:37Z"
+    },
+    {
+      "batch": "RPT-A-039",
+      "started_at": "2026-12-21T00:45:00Z",
+      "status": "done",
+      "date": "2026-12-21",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [],
+      "search_log": {
+        "archives": "지난 실행(RPT-A-036)의 일본 기관 대신, 새로 등록한 원전 史記(CLS-63)의 원문 제공처를 찾음 → 중앙연구원 漢籍電子文獻(Scripta Sinica): 二十五史·十三經 수록, 무료판·授權版 구분을 검색 결과로 확인. 사이트 직접 열람은 네트워크 차단"
+      },
+      "aux": {
+        "table": "archives",
+        "added": 1,
+        "detail": "ARC-10 Scripta Sinica. 무료판 이용 조건 원문은 미확인으로 적음"
+      },
+      "note": "부위 작업 없음. 보조 표 archives 1행(연속 0건 0회로 되돌림). 다음 실행: classics(마지막 작업 RPT-A-037)",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-21T00:45:36Z"
     }
   ],
   "finished_on": null,
@@ -2587,9 +2621,9 @@
     },
     "archives": {
       "status": "active",
-      "zero_runs": 1,
-      "last_batch": "RPT-A-036",
-      "added_total": 0
+      "zero_runs": 0,
+      "last_batch": "RPT-A-039",
+      "added_total": 1
     }
   }
 }

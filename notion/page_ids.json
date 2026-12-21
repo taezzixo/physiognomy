@@ -90,6 +90,8 @@
   "MET-07": "4226a73e-1559-81f1-b6f4-d4ada9ec8450"
  },
  "remedies": {
+  "REM-SOC-01": "43c6a73e-1559-81eb-ace9-cdd470c37c26",
+  "REM-LEARN-01": "43c6a73e-1559-819b-9903-ea421e3e5f33",
   "REM-QI-03": "43c6a73e-1559-811c-a1d1-c5bc6efa0bbe",
   "REM-MIND-05": "43c6a73e-1559-8107-a25e-cfaf20c4b075",
   "REM-DIET-02": "4226a73e-1559-811e-a126-c8b076e9bcec",
@@ -104,9 +106,7 @@
   "REM-QI-02": "4226a73e-1559-81b1-a1f3-d6dda8854cdf",
   "REM-GROOM-01": "4226a73e-1559-81b5-b05f-e0895c0e4185",
   "REM-DIET-01": "4226a73e-1559-81da-ba98-fc69963111bb",
-  "REM-MIND-02": "4226a73e-1559-81dc-b0dd-fdff4e46f90e",
-  "REM-LEARN-01": "43c6a73e-1559-819b-9903-ea421e3e5f33",
-  "REM-SOC-01": "43c6a73e-1559-81eb-ace9-cdd470c37c26"
+  "REM-MIND-02": "4226a73e-1559-81dc-b0dd-fdff4e46f90e"
  },
  "rules": {
   "MOUTH-349": "43b6a73e-1559-818b-ac5f-f23d3d9ad529",
@@ -3334,7 +3334,8 @@
   "ARC-04": "4226a73e-1559-81bb-9654-d5e0398cb3df",
   "ARC-03": "4226a73e-1559-817e-be42-ede44178ae09",
   "ARC-02": "4226a73e-1559-8153-90f9-c6d8236432a9",
-  "ARC-01": "4226a73e-1559-8163-a022-f283045072d1"
+  "ARC-01": "4226a73e-1559-8163-a022-f283045072d1",
+  "ARC-10": "43d6a73e-1559-81ea-a993-f0100d4f303b"
  },
  "location_defs": {
   "LOC-09": "4226a73e-1559-81be-b6bb-c25008032348",
