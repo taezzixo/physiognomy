@@ -2664,6 +2664,40 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-21T11:05:00Z"
+    },
+    {
+      "batch": "RPT-A-042",
+      "started_at": "2026-12-21T15:45:00Z",
+      "status": "done",
+      "date": "2026-12-21",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [],
+      "search_log": {
+        "archives": "国立公文書館 DA 내각문고 神相全編(검색 결과에 항목 없음, 0행), Gallica 相法(직접 항목 없음) → 둔황 상서 사본: P.3589V·P.3492v·S.3395+S.9987B1V, 王晶波 《敦煌写本相书研究》(2010) 확인. IDP 무료 공개 원칙·사본별 저작권자 표기는 검색 결과로 확인. idp.bl.uk·real.mtak.hu 직접 열람은 네트워크 차단"
+      },
+      "aux": {
+        "table": "archives",
+        "added": 1,
+        "detail": "ARC-11 IDP·Gallica 펠리오 문서(둔황 상서 사본). 재사용 조건 원문 미확인"
+      },
+      "note": "부위 작업 없음. 보조 표 archives 1행(연속 0건 0회 유지). 다음 실행: classics(마지막 작업 RPT-A-040)",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-21T16:05:00Z"
     }
   ],
   "finished_on": null,
@@ -2692,8 +2726,8 @@
     "archives": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": "RPT-A-039",
-      "added_total": 1
+      "last_batch": "RPT-A-042",
+      "added_total": 2
     }
   }
 }
