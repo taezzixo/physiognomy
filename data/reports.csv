@@ -36,4 +36,5 @@ RPT-A-034,A,보조 표 확충 1차 (개운 카드),data/remedies.csv REM-MIND-05
 RPT-A-037,A,보조 표 확충 4차 (원전),data/classics.csv CLS-63 (원문: sources/kanripo/KR2a0002),2026-12-20,Claude 작성 (Kanripo 四庫全書 文淵閣本 원문 대조),검증중,관상 기사 위치는 원문과 기계 대조로 확인. 해제 문장은 전문가 검수 전
 RPT-A-038,A,보조 표 확충 5차 (개운 카드),data/remedies.csv REM-LEARN-01·REM-SOC-01 (원문: sources/kanripo),2026-12-20,"Claude 작성 (Kanripo 원문 대조, 인용문 자동 검증)",검증중,인용문은 원문과 기계 대조로 일치 확인. 직역·현대어 요약은 전문가 검수 전
 RPT-A-039,A,보조 표 확충 6차 (아카이브),data/archives.csv ARC-10,2026-12-21,"Claude 작성 (웹 검색 결과 기반, 사이트 직접 열람 불가)",미검증,기관 이름·수록 범위·이용 방식은 검색 결과로 확인. 이용 조건 원문은 사람이 확인 필요
+RPT-A-040,A,보조 표 확충 7차 (원전),data/classics.csv CLS-64,2026-12-21,Claude 작성 (Kanripo 원문 대조),미검증,漢書 藝文志 형법가 相人二十四卷·形法者 구절을 문연각본 원문 쪽 번호(030-61b·62a)로 확인
 RPT-APP-001,APP,개운 시뮬레이터 연결표 v1 (측정 항목·측정-해석 연결·목표별 처방·실천 카드),data/measure_items.csv; data/interpretations.csv; data/goal_remedies.csv; data/remedy_actions.csv,2026-11-30,Claude 작성 (RPT-A-001 규칙·처방·기준치 기반 앱 설계),미검증,해석 문장은 RPT-A-001 규칙의 현대어 요약을 사진 측정 결과에 맞게 풀어 쓴 것. 관상 전문가 검수와 패널 검증 전까지 미검증
