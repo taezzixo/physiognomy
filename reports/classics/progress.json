@@ -2698,6 +2698,42 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-21T16:05:00Z"
+    },
+    {
+      "batch": "RPT-A-043",
+      "started_at": "2026-12-21T20:45:00Z",
+      "status": "done",
+      "date": "2026-12-21",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [
+        "CLS-65"
+      ],
+      "search_log": {
+        "classics": "後漢書 KR2a0009 권47·76~80 받아 '燕頷·相者·善相·相人' 검색 → 권77 班超傳 相者 燕頷虎頸(077-2a) 확인. 나머지 권은 관상 기사 없음. 다음 후보: 三國志·晉書·隋書 經籍志(相書 서목)"
+      },
+      "aux": {
+        "table": "classics",
+        "added": 1,
+        "detail": "CLS-65 後漢書 (Tier 1 정사, 권77 班超傳)"
+      },
+      "note": "부위 작업 없음. 보조 표 classics 1행(연속 0건 0회 유지). 다음 실행: remedies(마지막 작업 RPT-A-041)",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-21T21:05:00Z"
     }
   ],
   "finished_on": null,
@@ -2705,8 +2741,8 @@
     "classics": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": "RPT-A-040",
-      "added_total": 3
+      "last_batch": "RPT-A-043",
+      "added_total": 4
     },
     "remedies": {
       "status": "active",
