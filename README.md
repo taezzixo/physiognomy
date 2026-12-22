@@ -182,7 +182,7 @@ flowchart LR
   fix -.-> edit
 ```
 
-3번과 4번은 GitHub에서 동시에 돌고, 둘 다 통과해야 한다. 합격 수치는 `quality/gate.json`, 다시 재는 방법은 `quality/README.md`. 사진과 얼굴 기준점은 저장소에 올리지 않는다.
+GitHub에서는 1·2번이 함께 돌고, 둘 다 통과하면 3·4번이 함께 돈다. 네 가지를 모두 통과해야 한다. 합격 수치는 `quality/gate.json`, 다시 재는 방법은 `quality/README.md`. 사진과 얼굴 기준점은 저장소에 올리지 않는다.
 
 ## 규칙 상태
 
