@@ -1,0 +1,56 @@
+# 검사 → 테스트 → 성능 기준. main이 아닌 브랜치에 올릴 때마다 돌고, 배포(pages.yml)도 이 파일을 먼저 통과해야 한다.
+name: 검사와 성능 기준
+
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    name: 1. 데이터 검사
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 표준 데이터 검사 (금지 낱말 포함)
+        run: python3 scripts/validate.py
+      - name: 앱 데이터 빌드
+        run: python3 scripts/build_dist.py && python3 scripts/build_app.py
+      - name: 커밋된 앱 데이터가 최신인지 (빌드 날짜는 제외)
+        run: git diff --exit-code -I '"built"' -I '"version"' -- dist app/data app/config
+  test:
+    name: 2. 엔진·화면 테스트
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: 엔진 테스트
+        run: |
+          for t in tests/*.test.mjs; do echo "== $t"; node "$t"; done
+      - name: 화면 테스트 (Chrome)
+        run: npm i --no-save --no-package-lock playwright-core@1.56.1 && node tests/browser/smoke.mjs
+  synthetic:
+    name: 3. 성능 기준 (가상 얼굴)
+    needs: [data, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node quality/gate.mjs synthetic
+  realphoto:
+    name: 4. 성능 기준 (실제 사진)
+    needs: [data, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: node quality/gate.mjs realphoto

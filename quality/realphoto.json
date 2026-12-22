@@ -1,0 +1,17 @@
+{
+ "engine": "827ca57a9b759a43",
+ "measured": "2026-12-22",
+ "result": {
+  "min_photos": 20,
+  "coverage": 0.2111111111111111,
+  "max_skew": null
+ },
+ "skew_items": {},
+ "measured_items": 180,
+ "read": 38,
+ "holds": {
+  "edge": 27,
+  "distance": 92,
+  "confidence": 23
+ }
+}

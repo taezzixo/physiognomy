@@ -419,7 +419,35 @@ function categoryOf(item, v, range, tilt) {
 
 // 이 점수보다 낮은 항목은 강점·보완·처방에 쓰지 않는다(측정값 상세에는 남긴다).
 export const MIN_ITEM_CONF = 55;
+// 기준점이 1% 흔들릴 때 항목 값이 벗어나는 폭 [사진 한 장, 거리 스윕]. 비율은 상대값, 각도·%p는 그대로.
+// quality/measure-noise.mjs로 계산한 표. 값이 구간 경계에서 이 폭 안에 있으면 다시 찍을 때 답이 바뀔 수 있어 '경계'로 보류한다.
+export const MEASURE_SD = {
+  thirds: [0.015, 0.0024],
+  faceIndex: [0.012, 0.01],
+  forehead: [0.012, 0.0075],
+  intercanthal: [0.062, 0.01],
+  browLength: [0.041, 0.0068],
+  browDroop: [1.1, 0.48],
+  eyeAspect: [0.14, 0.028],
+  eyeAsym: [6.6, 5.3],
+  noseWidth: [0.035, 0.017],
+  jaw: [0.014, 0.0026],
+  mouthWidth: [0.026, 0.013],
+  mouthCorner: [2, 0.56],
+  philtrum: [0.093, 0.012],
+  canthalTilt: [1.9, null],
+};
+export const EDGE = { k: 0.6 }; // 완충대 폭 = 흔들림 × k
+function wobble(item, value, ps) {
+  const sd = MEASURE_SD[item.id];
+  if (!sd) return { v: 0, tilt: 0 };
+  const col = ps.some((p) => p.sweep) ? 1 : 0;
+  const n = col ? 1 : Math.sqrt(ps.length);
+  return { v: ((sd[col] ?? sd[0]) * (ABS_KEYS[item.id] ? 1 : Math.abs(value)) * EDGE.k) / n, tilt: (MEASURE_SD.canthalTilt[0] * EDGE.k) / (col ? Math.sqrt(40) : n) };
+}
+
 export const HOLD_TEXT = {
+  edge: "기준 경계에 가까워 판정 보류",
   distance: "촬영 거리를 몰라 판정 보류",
   confidence: "신뢰도가 낮아 판정 보류",
 };
@@ -457,10 +485,15 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
       const pickM = (p) => (alt && p.face.m.altValues ? { v: p.face.m.altValues, x: p.face.m.altExtra } : { v: p.face.m.values, x: p.face.m.extra });
       const value = ps.reduce((s, p) => s + calibrate(pickM(p).v[item.id], item, anchor, canon) * weight(p), 0) / w;
       const tilt = item.id === "eyeAspect" ? ps.reduce((s, p) => s + pickM(p).x.canthalTilt, 0) / ps.length : undefined;
-      return { value, tilt, category: categoryOf(item, value, range, tilt) };
+      const w1 = wobble(item, value, ps);
+      const around = [-1, 1].flatMap((a) => (tilt === undefined ? [0] : [-1, 1]).map((b) => categoryOf(item, value + a * w1.v, range, tilt === undefined ? tilt : tilt + b * w1.tilt)));
+      const category = categoryOf(item, value, range, tilt);
+      return { value, tilt, category, edge: around.some((c) => c !== category) };
     };
     let now = readAs(used, false), alt = readAs(used, true);
-    if (now.category !== alt.category) {
+    // 거리에 따른 차이가 판정 폭보다 크면, 어떤 얼굴이든 한쪽 답 아니면 보류만 나온다(예: 얼굴형은 늘 '넓고 둥근 편'). 그런 판독은 믿지 않는다.
+    const oneSided = Math.abs(now.value - alt.value) > judgeWidth({ ...item, ranges: range ? { F: range } : null });
+    if (now.category !== alt.category || oneSided) {
       // 거리를 아는 사진(카메라 가이드·믿을 수 있는 EXIF)이 있으면 그것만으로 읽고, 없으면 보류한다
       const known = used.filter((p) => !p.face.m.altValues);
       if (known.length) { used = known; row.n = known.length; now = alt = readAs(known, false); }
@@ -490,6 +523,7 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
       conf *= row.consistent ? 1.08 : 0.7;
     }
     row.confidence = clamp(Math.round(conf), 0, 100);
+    if (!row.hold && (now.edge || alt.edge)) row.hold = { kind: "edge", text: HOLD_TEXT.edge };
     if (!row.hold && row.category !== "reference" && row.confidence < MIN_ITEM_CONF) row.hold = { kind: "confidence", text: HOLD_TEXT.confidence };
     rows.push(row);
   }

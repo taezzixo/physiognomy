@@ -1,3 +1,11 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# 얼굴 사진·기준점은 올리지 않는다
+quality/*.jpg
+quality/*.jpeg
+quality/*.png
+quality/*.heic
+quality/lm*.json
+node_modules/

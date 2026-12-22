@@ -1,4 +1,4 @@
-# app/ 이나 데이터가 바뀌면 검사(validate → build_dist → build_app → 테스트)를 모두 통과했을 때만 gh-pages 브랜치로 배포한다.
+# main에 올라오면 검사와 성능 기준(ci.yml)을 모두 통과했을 때만 gh-pages 브랜치로 배포하고, 공개 주소가 바뀌었는지 확인한다.
 # 공개 주소: https://taezzixo.github.io/physiognomy/
 name: 앱 배포 (GitHub Pages)
 
@@ -7,12 +7,13 @@ on:
     branches: [main]
     paths:
       - "app/**"
-      - "dist/**"
       - "data/**"
+      - "dist/**"
       - "schema/**"
       - "scripts/**"
       - "tests/**"
-      - ".github/workflows/pages.yml"
+      - "quality/**"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
@@ -23,25 +24,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  gate:
+    uses: ./.github/workflows/ci.yml
   deploy:
+    needs: gate
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: 표준 데이터 검사
-        run: python3 scripts/validate.py
-      - name: 앱용 JSON 다시 빌드
-        run: python3 scripts/build_dist.py
-      - name: 연결표 검사 · 데이터 복사
-        run: python3 scripts/build_app.py
-      - name: 엔진 테스트
-        run: |
-          for t in tests/*.test.mjs; do echo "== $t"; node "$t"; done
+        with: { python-version: "3.12" }
+      - name: 앱 데이터 빌드
+        run: python3 scripts/build_dist.py && python3 scripts/build_app.py
+      - name: 버전 표시
+        run: echo "{\"commit\":\"$GITHUB_SHA\"}" > app/version.json
       - name: gh-pages 브랜치에 배포
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -49,3 +45,10 @@ jobs:
           publish_dir: ./app
           publish_branch: gh-pages
           commit_message: "앱 배포"
+      - name: 공개 사이트가 새 버전인지 확인 (최대 5분)
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS "https://taezzixo.github.io/physiognomy/version.json?t=$i" | grep -q "$GITHUB_SHA"; then echo "새 버전 확인"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::5분 안에 새 버전이 보이지 않음"; exit 1
