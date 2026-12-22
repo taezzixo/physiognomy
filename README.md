@@ -159,6 +159,31 @@ cd app && python3 -m http.server 8000              # http://localhost:8000
   권한 흐름: 처음 누르면 권한 창 → 허용 시 미리보기, 거부 시 "카메라 권한이 꺼져 있어요" 안내 후 사진 올리기. 전·후면 전환: 촬영 중 [혼자 찍기]·[찍어주기]를 바꾸면 카메라가 바뀌고 문구 말투가 바뀌는지(찍어주기는 촬영자에게 하는 말). 음성: 첫 안내 "카메라를 켤게요"가 들리는지(아이폰은 무음 모드에서 안 들릴 수 있음), 음성 끄기 버튼.
 - `app/vendor/mediapipe/`, `app/models/face_landmarker.task`: `@mediapipe/tasks-vision` 0.10.35 (Apache-2.0)와 공식 모델 파일 (CDN 없이 동작).
 
+## 작업 흐름과 CI/CD
+
+```mermaid
+flowchart LR
+  subgraph prep["준비 (로컬)"]
+    edit["엔진·데이터 수정"] --> measure["실제 사진 측정"]
+    photo[/"휴대폰 원본 정면 사진"/] --> measure
+    measure -->|"합계만"| push["작업 브랜치에 올리기"]
+  end
+  subgraph ci["자동 검사 (ci.yml)"]
+    data{"1. 데이터 검사"} -->|통과| test{"2. 엔진·화면 테스트"}
+    test -->|통과| synth{"3. 가상 얼굴 기준"}
+    synth -->|통과| real{"4. 실제 사진 기준"}
+  end
+  subgraph release["배포 (pages.yml)"]
+    merge["main에 합치기"] --> again["같은 검사 다시 실행"] -->|통과| deploy["GitHub Pages 배포"] --> verify["공개 사이트 새 버전 확인"]
+  end
+  push --> data
+  real -->|통과| merge
+  data & test & synth & real -->|미달| fix["원인 수정 (기준은 유지)"]
+  fix -.-> edit
+```
+
+3번과 4번은 GitHub에서 동시에 돌고, 둘 다 통과해야 한다. 합격 수치는 `quality/gate.json`, 다시 재는 방법은 `quality/README.md`. 사진과 얼굴 기준점은 저장소에 올리지 않는다.
+
 ## 규칙 상태
 
 | 상태 | 뜻 | 앱 노출 |
