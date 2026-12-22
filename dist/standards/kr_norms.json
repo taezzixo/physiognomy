@@ -208,5 +208,61 @@
   "source_note": "Choe et al. (2004) (MediaPipe 외 별도 계측용)",
   "source_report": "RPT-A-001",
   "verification": "미검증"
+ },
+ {
+  "norm_id": "NORM-16",
+  "metric_name": "내안각/눈폭비 남녀비 (En-En / Ex-En, 남÷여)",
+  "population": "한국 40–70대 남 3,312 / 여 4,241 (두 코호트)",
+  "mean_sd": "남/여 0.930 (KDC 0.9345, 안산-안성 0.9285)",
+  "p20": "남 1.152 (환산)",
+  "p25": "",
+  "p50": "",
+  "p75": "",
+  "p80": "남 1.361 (환산)",
+  "source_note": "Kim et al. (2019) Sci Rep 9:14648 Table 1 IW·OW에서 눈 폭=(OW−IW)/2로 계산. 2D 사진. 여성 P20–P80(NORM-13)에 곱한 추정",
+  "source_report": "RPT-APP-002",
+  "verification": "미검증"
+ },
+ {
+  "norm_id": "NORM-17",
+  "metric_name": "눈 종횡비 남녀비 (PFH / 눈 폭, 남÷여) 연령별",
+  "population": "한국 40–70대 (두 코호트)",
+  "mean_sd": "40대 0.854 / 40–59 0.874 / 60+ 0.949",
+  "p20": "남 0.266 / 0.238 / 0.227 (환산)",
+  "p25": "",
+  "p50": "",
+  "p75": "",
+  "p80": "남 0.329 / 0.309 / 0.307 (환산)",
+  "source_note": "Kim et al. (2019) Sci Rep Table 1 RPFH·LPFH·IW·OW. 20–39세 자료 없음 → 40대 비를 씀(추정). 여성 범위는 NORM-12",
+  "source_report": "RPT-APP-002",
+  "verification": "미검증"
+ },
+ {
+  "norm_id": "NORM-18",
+  "metric_name": "하악/안면폭 남녀비 (LFW / FBW, 남÷여)",
+  "population": "한국 40–70대 (두 코호트)",
+  "mean_sd": "남/여 1.007",
+  "p20": "남 0.854 (환산)",
+  "p25": "",
+  "p50": "",
+  "p75": "",
+  "p80": "남 0.985 (환산)",
+  "source_note": "Kim et al. (2019) Sci Rep Table 1 LFW·FBW. 기준점 정의가 본문에 없어 Go-Go/Zy-Zy와 같은지 미확인. 여성 범위는 NORM-03",
+  "source_report": "RPT-APP-002",
+  "verification": "미검증"
+ },
+ {
+  "norm_id": "NORM-19",
+  "metric_name": "입너비/안면폭 남녀비 (Ch-Ch / Zy-Zy, 남÷여)",
+  "population": "한국 18–79세 남 364 / 여 353 (입너비)",
+  "mean_sd": "입너비 남 48.3±3.4 / 여 45.3±3.1 mm → 1.066; 얼굴너비비 1.033(NORM-01) → 1.032",
+  "p20": "남 0.316 (환산)",
+  "p25": "",
+  "p50": "",
+  "p75": "",
+  "p80": "남 0.412 (환산)",
+  "source_note": "김순흠 외 (2008) 대한성형외과학회지 35(2):139–146 입너비 ÷ NORM-01 얼굴 너비 비. 출처 둘을 결합한 추정. 여성 범위는 NORM-07",
+  "source_report": "RPT-APP-002",
+  "verification": "미검증"
  }
 ]

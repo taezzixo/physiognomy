@@ -45,7 +45,8 @@
   "RPT-A-043",
   "RPT-A-044",
   "RPT-A-046",
-  "RPT-APP-001"
+  "RPT-APP-001",
+  "RPT-APP-002"
  ],
  "warning": "verification=미검증 행은 1차 자료 확인 전 데이터다. 사용자 화면에 내보내기 전 검수하라.",
  "files": {
@@ -62,8 +63,8 @@
    "unverified": 19
   },
   "kr_norms.json": {
-   "rows": 15,
-   "unverified": 15
+   "rows": 19,
+   "unverified": 19
   },
   "location_defs.json": {
    "rows": 9,

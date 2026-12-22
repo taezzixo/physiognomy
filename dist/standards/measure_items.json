@@ -71,20 +71,24 @@
   "view": "정면",
   "metric_id": "MET-07",
   "norm_ids": [
-   "NORM-12"
+   "NORM-12",
+   "NORM-17"
   ],
   "formula": "평균(d(159, 145) ÷ d(33, 133), d(386, 374) ÷ d(263, 362)), 눈꼬리 기울기는 33→133, 263→362 각도",
   "calib": "scale",
   "ranges": [
    "F@20-39:0.312~0.385",
    "F@40-59:0.272~0.354",
-   "F@60+:0.239~0.324"
+   "F@60+:0.239~0.324",
+   "M@20-39:0.266~0.329",
+   "M@40-59:0.238~0.309",
+   "M@60+:0.227~0.307"
   ],
   "threshold": "",
   "band": "",
   "provisional": false,
   "evidence_grade": "A 연구",
-  "range_note": "한국 여성 연령대별 EAR P20–P80. 남성은 같은 범위를 참고로 쓴다.",
+  "range_note": "한국 여성 연령대별 EAR P20–P80. 남성은 한국인 남녀 평균비로 환산한 추정 범위이고, 20–39세는 40대 비를 써서 추정 정도가 크다 (RPT-APP-002)",
   "caution": "웃거나 눈을 찡그리면 작게 잡힌다.",
   "source_report": "RPT-APP-001",
   "verification": "미검증"
@@ -171,18 +175,20 @@
   "view": "정면",
   "metric_id": "MET-04",
   "norm_ids": [
-   "NORM-13"
+   "NORM-13",
+   "NORM-16"
   ],
   "formula": "d(133, 362) ÷ 평균 눈 너비",
   "calib": "scale",
   "ranges": [
-   "F:1.239~1.464"
+   "F:1.239~1.464",
+   "M:1.152~1.361"
   ],
   "threshold": "",
   "band": "",
   "provisional": false,
   "evidence_grade": "A 연구",
-  "range_note": "한국계 여성 내안각 간격/눈폭비 P20–P80. 남성은 같은 범위를 참고로 쓴다.",
+  "range_note": "한국계 여성 내안각 간격/눈폭비 P20–P80. 남성은 한국인 남녀 평균비(0.930)로 환산한 추정 범위 (RPT-APP-002)",
   "caution": "",
   "source_report": "RPT-APP-001",
   "verification": "미검증"
@@ -196,18 +202,20 @@
   "view": "정면",
   "metric_id": "MET-13",
   "norm_ids": [
-   "NORM-03"
+   "NORM-03",
+   "NORM-18"
   ],
   "formula": "d(172, 397) ÷ d(234, 454)",
   "calib": "scale",
   "ranges": [
-   "F:0.848~0.978"
+   "F:0.848~0.978",
+   "M:0.854~0.985"
   ],
   "threshold": "",
   "band": "",
   "provisional": false,
   "evidence_grade": "A 연구",
-  "range_note": "한국 여성 Go-Go/Zy-Zy P20–P80. 남성은 같은 범위를 참고로 쓴다.",
+  "range_note": "한국 여성 Go-Go/Zy-Zy P20–P80. 남성은 한국인 남녀 평균비(1.007)로 환산한 추정 범위, 출처의 턱 폭 기준점 정의 미확인 (RPT-APP-002)",
   "caution": "턱을 당기거나 들면 달라진다.",
   "source_report": "RPT-APP-001",
   "verification": "미검증"
@@ -242,18 +250,20 @@
   "view": "정면",
   "metric_id": "MET-14",
   "norm_ids": [
-   "NORM-07"
+   "NORM-07",
+   "NORM-19"
   ],
   "formula": "d(61, 291) ÷ d(234, 454)",
   "calib": "scale",
   "ranges": [
-   "F:0.306~0.399"
+   "F:0.306~0.399",
+   "M:0.316~0.412"
   ],
   "threshold": "",
   "band": "",
   "provisional": false,
   "evidence_grade": "A 연구",
-  "range_note": "한국 여성 입너비/안면폭비 P20–P80",
+  "range_note": "한국 여성 입너비/안면폭비 P20–P80. 남성은 한국인 남녀 평균비(1.032)로 환산한 추정 범위 (RPT-APP-002)",
   "caution": "웃으면 넓게 잡힌다.",
   "source_report": "RPT-APP-001",
   "verification": "미검증"
@@ -368,7 +378,7 @@
   "band": "",
   "provisional": false,
   "evidence_grade": "A 연구",
-  "range_note": "한국 여성 20–39세 삼정 기준(중정 36.1–39.6%, 하정 31.5–35.4%)에서 환산. 남성 기준치는 아직 없어 같은 범위를 참고로 쓴다. 이마 위 머리선은 478점에 기준점이 없어 상정은 참고로만 보여준다.",
+  "range_note": "한국 여성 20–39세 삼정 기준(중정 36.1–39.6%, 하정 31.5–35.4%)에서 환산. 남성 기준치는 아직 없어 같은 범위를 참고로 쓴다 (한국인 남성 중정·하정 수치 못 찾음, RPT-APP-002). 이마 위 머리선은 478점에 기준점이 없어 상정은 참고로만 보여준다.",
   "caution": "턱을 들거나 숙이면 비율이 바뀐다.",
   "source_report": "RPT-APP-001",
   "verification": "미검증"
