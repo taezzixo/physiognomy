@@ -1,7 +1,7 @@
 // 관상도감 계산 엔진: 사진별 얼굴 기준점 → 측정값 → 사진 품질 → 여러 장 합치기 → 분류 → 총평·강점·개운 처방.
 // 화면 코드와 분리된 순수 함수만 둔다. 해석 문장·규칙 연결은 모두 DB(bindings.json)에서 온다.
 
-import { ASSUMED_F35, cameraKindOf, focalPx as focalPxOf } from "./exif.js";
+import { ASSUMED_F35, cameraKindOf, focalPx as focalPxOf, focalTrust } from "./exif.js";
 
 // MediaPipe Face Landmarker 478점 중 쓰는 기준점 (보고서 표 A4-1의 인덱스)
 export const P = {
@@ -248,14 +248,15 @@ function distanceRules(face, { imageW, imageH, sensitive, labels, lateral, pen, 
     return;
   }
   const cm = Math.round(d.distanceMm / 10);
-  if (!d.plausible) {
-    pen(15, "warn", `EXIF가 없어 거리를 추정했는데, 맞지 않아 보여요(약 ${cm}cm). 거리 보정을 건너뛰고 거리에 따라 달라지는 측정(${names})은 뺐어요.`);
-    sens.forEach((k) => block.add(k));
+  if (!d.trusted) {
+    // 거리를 모르면 가깝다·멀다고 말하지 않는다. 보정 전·후로 답이 갈리는 항목은 combine()이 판정 보류로 둔다.
+    pen(8, "info", d.trustReason === "cropped"
+      ? "잘라 냈거나 편집한 사진이라 촬영 거리를 알 수 없어요. 거리에 따라 답이 달라지는 항목은 판정을 보류해요."
+      : "촬영 정보(EXIF)가 없어 촬영 거리를 알 수 없어요. 거리에 따라 답이 달라지는 항목은 판정을 보류해요. '카메라로 찍기'를 쓰면 더 많이 읽을 수 있어요.");
   } else {
     if (cm < 20) { pen(15, "warn", `카메라가 너무 가까워요(약 ${cm}cm). 가까울수록 코·입이 크게 찍혀서 ${names} 측정은 뺐어요. 팔을 쭉 뻗어 50cm 이상 떨어져 찍어 주세요.`); sens.forEach((k) => block.add(k)); }
     else if (cm < 30) pen(10, "warn", `가까이서 찍은 사진이에요(약 ${cm}cm). 원근 보정을 했지만, 50cm 이상 떨어져 찍으면 더 정확해요.`);
     else if (cm < 50) pen(2, "info", `조금 가까이서 찍어서(약 ${cm}cm) 원근 보정을 적용했어요.`);
-    if (d.source === "assumed") pen(8, "info", "EXIF가 없어 거리를 추정했어요. 카메라로 찍은 원본 사진을 넣으면 더 정확해요.");
   }
   if (d.irisDiff > 0.15 || (d.irisMeanPx || 0) < 8) pen(5, "info", "홍채가 작게 찍혔거나 두 눈이 다르게 잡혀서 촬영 거리 추정이 부정확할 수 있어요.");
   // 광각 가장자리 늘어남: 얼굴 중심이 화면 중심에서 반 대각선의 30% 넘게 벗어나면 안내
@@ -314,21 +315,29 @@ export function photoQuality({ faces, imageW, imageH, stats, slot, sensitive, la
 }
 
 // MediaPipe 결과 한 장 → 사진 기록 {ok, score, issues, block, face, slot}
-// opts: { exif: readExif() 결과, sensitive: 거리 민감 항목 Set }
+// opts: { exif: readExif() 결과, sensitive: 거리 민감 항목 Set, fileW·fileH: 축소 전 파일의 픽셀 크기 }
+//   초점거리를 믿을 수 있는 사진(focalTrust)만 원근 보정한다. 모르면 측정값은 보정하지 않고,
+//   '26mm 셀카였다면'의 보정값을 m.altValues에 따로 둔다. 실제 값은 이 둘 사이에 있다고 보고 combine()이 구간을 비교한다.
+export const NEAREST_MM = 200; // 거리를 모르는 사진의 가장 가까운 가정(잘린 사진은 추정 거리가 터무니없이 가깝게 나온다)
 export function analyzePhoto(res, imageW, imageH, stats, slot, bindings, profile, canon, opts = {}) {
   const faces = (res.faceLandmarks || []).map((lm, i) => {
     const raw = measure(lm, imageW, imageH);
     const mtx = res.facialTransformationMatrixes && res.facialTransformationMatrixes[i] ? res.facialTransformationMatrixes[i].data : null;
     const b = blend(res.faceBlendshapes && res.faceBlendshapes[i] ? res.faceBlendshapes[i].categories : []);
     const pose = poseFrom(mtx, raw.rawPoints);
-    const dist = estimateDistance(lm, imageW, imageH, opts.exif || null, pose.yaw);
+    const trust = focalTrust(opts.exif, opts.fileW, opts.fileH);
+    const est = estimateDistance(lm, imageW, imageH, trust.ok ? opts.exif : null, pose.yaw);
+    const dist = { ...est, trusted: trust.ok, trustReason: trust.reason, cameraKind: trust.ok ? est.cameraKind : "unknown" };
     let m = { ...raw, rawValues: raw.values, corrected: false };
     // 정면 사진만 원근 보정한다. 옆모습 3D 항목(depthMetrics)은 보정 전 값을 그대로 쓴다.
-    if (slot === "front" && dist.distanceMm && dist.plausible) {
-      const c = measure(undistortLandmarks(lm, imageW, imageH, dist), imageW, imageH);
+    if (slot === "front" && dist.distanceMm) {
+      const used = trust.ok ? dist : { ...dist, distanceMm: clamp(dist.distanceMm, NEAREST_MM, 3000) };
+      const c = measure(undistortLandmarks(lm, imageW, imageH, used), imageW, imageH);
       const values = { ...c.values };
       DEPTH_KEYS.forEach((k) => { values[k] = raw.values[k]; });
-      m = { ...c, values, faceW: raw.faceW, rawPoints: raw.rawPoints, rawValues: raw.values, corrected: true };
+      m = trust.ok
+        ? { ...c, values, faceW: raw.faceW, rawPoints: raw.rawPoints, rawValues: raw.values, corrected: true }
+        : { ...m, altValues: values, altExtra: c.extra };
     }
     return {
       lm, m, pose, dist,
@@ -383,8 +392,9 @@ function anchorOf(ranges) {
 //   scale    — 모형 값이 고정점(anchor, 남녀 공통)이 되도록 배율
 //   delta    — 모형 값과의 차이
 //   relative — 모형 값 대비 배율 (1.0 = 모형과 같음)
+// item.photoRef(실사진 기준값)가 있으면 모형 값 대신 쓴다: 콧방울·눈·입은 MediaPipe가 실제 사진에서 잡는 폭이 모형과 체계적으로 다르다.
 function calibrate(v, item, anchor, canon) {
-  const c = canon ? canon[item.id] : undefined;
+  const c = item.photoRef !== undefined ? item.photoRef : canon ? canon[item.id] : undefined;
   if (!item.calib || c === undefined || !isFinite(c)) return v;
   if (item.calib === "scale" && anchor) return v * (anchor / c);
   if (item.calib === "delta") return v - c;
@@ -400,6 +410,19 @@ function categorize(item, v, range) {
   if (item.band) return band3(v, item.band);
   return "reference";
 }
+
+// 눈: 길고(보통 이하) 눈꼬리가 처지지 않으면 '세장수목'
+function categoryOf(item, v, range, tilt) {
+  const c = categorize(item, v, range);
+  return item.id === "eyeAspect" && c !== "high" && tilt >= 0 ? "long_and_level" : c;
+}
+
+// 이 점수보다 낮은 항목은 강점·보완·처방에 쓰지 않는다(측정값 상세에는 남긴다).
+export const MIN_ITEM_CONF = 55;
+export const HOLD_TEXT = {
+  distance: "촬영 거리를 몰라 판정 보류",
+  confidence: "신뢰도가 낮아 판정 보류",
+};
 
 // 사람 얼굴답지 않은 비율이 여러 개면(조각상·그림·동물 오검출 등) 걸러낸다.
 export function implausibleCount(values, items, profile, canon) {
@@ -423,22 +446,34 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
   const rows = [];
   for (const item of bindings.items) {
     const pool = item.view === "측면" ? sides : fronts;
-    const used = pool.filter((p) => !p.block.has(item.id) && p.face.m.values[item.id] !== undefined);
+    let used = pool.filter((p) => !p.block.has(item.id) && p.face.m.values[item.id] !== undefined);
     const { range, note, anchor } = pickRange(item, profile);
     const row = { id: item.id, item, range, refNote: note, n: used.length, need: item.view === "측면" && !sides.length ? "side" : null };
     if (!used.length) { row.blocked = !row.need; rows.push(row); continue; }
-    const wsum = used.reduce((s, p) => s + p.score, 0);
-    const vals = used.map((p) => calibrate(p.face.m.values[item.id], item, anchor, canon));
-    row.raw = used.reduce((s, p) => s + p.face.m.values[item.id] * p.score, 0) / wsum;
-    row.value = vals.reduce((s, v, i) => s + v * used[i].score, 0) / wsum;
-    row.spread = used.length > 1 ? Math.max(...vals) - Math.min(...vals) : null;
-    row.category = categorize(item, row.value, range);
-    // 눈: 길고(보통 이하) 눈꼬리가 처지지 않으면 '세장수목'
-    if (item.id === "eyeAspect" && row.category !== "high") {
-      const tilt = used.reduce((s, p) => s + p.face.m.extra.canthalTilt, 0) / used.length;
-      if (tilt >= 0) row.category = "long_and_level";
-      row.tilt = tilt;
+    // 한 묶음의 사진으로 낸 값과 구간. alt = 거리를 모르는 사진을 '가까운 셀카였다면'으로 바꿔 읽은 것
+    const weight = (p) => Math.max(1, p.score);
+    const readAs = (ps, alt) => {
+      const w = ps.reduce((s, p) => s + weight(p), 0);
+      const pickM = (p) => (alt && p.face.m.altValues ? { v: p.face.m.altValues, x: p.face.m.altExtra } : { v: p.face.m.values, x: p.face.m.extra });
+      const value = ps.reduce((s, p) => s + calibrate(pickM(p).v[item.id], item, anchor, canon) * weight(p), 0) / w;
+      const tilt = item.id === "eyeAspect" ? ps.reduce((s, p) => s + pickM(p).x.canthalTilt, 0) / ps.length : undefined;
+      return { value, tilt, category: categoryOf(item, value, range, tilt) };
+    };
+    let now = readAs(used, false), alt = readAs(used, true);
+    if (now.category !== alt.category) {
+      // 거리를 아는 사진(카메라 가이드·믿을 수 있는 EXIF)이 있으면 그것만으로 읽고, 없으면 보류한다
+      const known = used.filter((p) => !p.face.m.altValues);
+      if (known.length) { used = known; row.n = known.length; now = alt = readAs(known, false); }
+      else row.hold = { kind: "distance", text: HOLD_TEXT.distance };
     }
+    row.alt = alt.value;
+    const wsum = used.reduce((s, p) => s + weight(p), 0);
+    const vals = used.map((p) => calibrate(p.face.m.values[item.id], item, anchor, canon));
+    row.raw = used.reduce((s, p) => s + p.face.m.values[item.id] * weight(p), 0) / wsum;
+    row.value = now.value;
+    row.spread = used.length > 1 ? Math.max(...vals) - Math.min(...vals) : null;
+    row.category = now.category;
+    if (now.tilt !== undefined) row.tilt = now.tilt;
     if (item.id === "thirds") row.parts = used[0].face.m.extra.thirdsParts;
     row.cat = item.cats[row.category] || null;
     // 항목 신뢰도: 쓰인 사진 품질 × 기준의 확실성 × 사진끼리의 일치
@@ -455,12 +490,14 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
       conf *= row.consistent ? 1.08 : 0.7;
     }
     row.confidence = clamp(Math.round(conf), 0, 100);
+    if (!row.hold && row.category !== "reference" && row.confidence < MIN_ITEM_CONF) row.hold = { kind: "confidence", text: HOLD_TEXT.confidence };
     rows.push(row);
   }
 
   // 전체 해석 신뢰도
   const scored = rows.filter((r) => r.item.cats && Object.keys(r.item.cats).some((k) => k !== "reference"));
-  const measured = scored.filter((r) => r.value !== undefined).length;
+  const measured = scored.filter((r) => r.value !== undefined && !r.hold).length;
+  const held = scored.filter((r) => r.hold).length;
   const coverage = measured / scored.length;
   const photoQ = fronts.length ? Math.max(...fronts.map((p) => p.score)) : 0;
   const multi = rows.filter((r) => r.spread !== null && r.spread !== undefined);
@@ -475,13 +512,14 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
   if (!sides.length) tips.push("45° 옆모습을 넣으면 콧뿌리·코끝·턱끝까지 읽을 수 있어요.");
   if (photoQ < 80) tips.push("밝은 곳에서 무표정으로, 앞머리를 넘기고 찍으면 사진 점수가 올라가요.");
   if (agree !== null && agree < 0.7) tips.push("사진끼리 측정 차이가 커요. 같은 거리·같은 각도로 찍은 사진을 넣어 주세요.");
-  const dists = fronts.map((p) => p.face.dist && p.face.dist.plausible && p.face.dist.distanceMm).filter(Boolean);
+  if (scored.some((r) => r.hold && r.hold.kind === "distance")) tips.push("촬영 거리를 몰라 보류한 항목이 있어요. '카메라로 찍기'로 찍거나, 자르지 않은 휴대폰 원본 사진을 넣으면 읽을 수 있어요.");
+  const dists = fronts.map((p) => p.face.dist && p.face.dist.trusted !== false && p.face.dist.plausible && p.face.dist.distanceMm).filter(Boolean);
   if (dists.length >= 2 && Math.max(...dists) / Math.min(...dists) > 1.5)
     tips.push(`정면 사진끼리 촬영 거리가 많이 달라요(약 ${dists.map((d) => Math.round(d / 10)).join("cm · ")}cm). 같은 거리에서 찍은 사진을 넣어 주세요.`);
   if (!opts.noFilter) tips.push("뷰티·보정 필터는 눈·코·턱 비율을 바꿔요. 필터 없이 찍은 사진이면 사진 칸 아래 '뷰티·보정 필터 없이 찍었어요'에 체크해 주세요.");
   return {
     rows,
-    confidence: { overall, level, photoQ, coverage, measured, total: scored.length, fronts: fronts.length, sides: sides.length, agree, tips, noFilter: !!opts.noFilter, distances: dists },
+    confidence: { overall, level, photoQ, coverage, measured, held, total: scored.length, fronts: fronts.length, sides: sides.length, agree, tips, noFilter: !!opts.noFilter, distances: dists },
   };
 }
 
@@ -490,7 +528,8 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
 // 강점·보완·다른 관점을 모두 고르고, 처방 점수를 매겨 필요한 만큼 추천한다.
 export function interpret(rows, data, goal) {
   const { rulesById, remediesById, bindings } = data;
-  const entries = rows.filter((r) => r.cat).map((r) => ({ row: r, cat: r.cat, rule: r.cat.rule ? rulesById[r.cat.rule] : null }));
+  // 판정을 보류한 항목은 강점·보완·처방 어디에도 쓰지 않는다
+  const entries = rows.filter((r) => r.cat && !r.hold).map((r) => ({ row: r, cat: r.cat, rule: r.cat.rule ? rulesById[r.cat.rule] : null }));
   const pick = (role) => {
     const best = new Map();
     for (const e of entries.filter((x) => x.cat.role === role && x.rule)) {
@@ -530,27 +569,33 @@ export function interpret(rows, data, goal) {
 export function summarize(rows, strengths, improves, perspectives, prescriptions) {
   const roleOrder = { strength: 0, improve: 1, perspective: 2, describe: 3 };
   const sections = Object.keys(ZONES).map((zone) => {
-    const zr = rows.filter((r) => r.item.zone === zone && r.cat && r.cat.role && r.category !== "reference");
+    const zr = rows.filter((r) => r.item.zone === zone && r.cat && r.cat.role && r.category !== "reference" && !r.hold);
     zr.sort((a, b) => roleOrder[a.cat.role] - roleOrder[b.cat.role]);
     const missing = rows.filter((r) => r.item.zone === zone && r.need === "side").map((r) => r.item.label);
+    const held = rows.filter((r) => r.item.zone === zone && r.hold).map((r) => r.item.label.replace(/\s*\(.*?\)/g, ""));
     return {
-      zone, ...ZONES[zone],
+      zone, ...ZONES[zone], held,
       sentences: zr.map((r) => ({ text: r.cat.reading, role: r.cat.role, label: r.item.label })),
       strengths: zr.filter((r) => r.cat.role === "strength").length,
       improves: zr.filter((r) => r.cat.role === "improve" || r.cat.role === "perspective").length,
       missing,
     };
   });
-  const face = rows.find((r) => r.id === "faceIndex");
-  const thirds = rows.find((r) => r.id === "thirds");
+  const face = rows.find((r) => r.id === "faceIndex" && !r.hold);
+  const thirds = rows.find((r) => r.id === "thirds" && !r.hold);
+  const readable = rows.filter((r) => r.cat && r.cat.role && r.category !== "reference" && !r.hold).length;
   const ranked = sections.filter((s) => s.zone !== "전체" && s.strengths > 0).sort((a, b) => b.strengths - a.strengths);
   const shape = face && face.cat ? face.cat.word : "";
   let headline;
   if (thirds && thirds.category === "mid" && ranked.length >= 2) headline = "삼정이 고루 받쳐 주는 균형형 얼굴";
   else if (ranked.length) headline = `${ranked[0].zone}이 돋보이는 얼굴`;
+  else if (!strengths.length && !improves.length && !perspectives.length) headline = readable ? "아직 단정하기 이른 얼굴" : "이 사진으로는 판정을 보류했어요";
   else headline = "다듬을수록 운이 트이는 얼굴";
   if (shape && !headline.startsWith("삼정")) headline = `${shape} 윤곽, ${headline}`;
-  const closing = `강점 ${strengths.length}곳은 살리고, 다듬을 곳 ${improves.length + perspectives.length}곳은 아래 개운 처방 ${prescriptions.length}가지로 보완해 보세요.`;
+  const read = strengths.length + improves.length + perspectives.length;
+  const closing = !read
+    ? `이 사진에서는 강점·다듬을 곳을 확정하지 않았어요. 아래 개운 처방 ${prescriptions.length}가지는 고른 목표에 맞춘 것이에요.`
+    : `강점 ${strengths.length}곳은 살리고, 다듬을 곳 ${improves.length + perspectives.length}곳은 아래 개운 처방 ${prescriptions.length}가지로 보완해 보세요.`;
   return { headline, sections, closing };
 }
 

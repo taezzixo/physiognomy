@@ -26,6 +26,9 @@ def typed(table: str, row: dict) -> dict:
             out[k] = int(v) if v else None
         else:
             out[k] = v
+    # 표시용 문장이 없는 규칙(도감 전용)은 빈 칸을 싣지 않아 파일을 줄인다
+    if table == "rules" and not out["display_ok"]:
+        out.pop("display_ok"), out.pop("display_text")
     return out
 
 

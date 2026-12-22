@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "list_separator": ";",
   "enums": {
     "part_group": [
@@ -401,6 +401,16 @@
         {
           "name": "modern_summary",
           "type": "text"
+        },
+        {
+          "name": "display_text",
+          "type": "text",
+          "desc": "결과 카드에 그대로 나가는 순화 문장. 수명·질병·배우자·자식·빈천 낱말 금지(validate.py가 검사)"
+        },
+        {
+          "name": "display_ok",
+          "type": "bool",
+          "desc": "TRUE면 결과 카드에 쓸 수 있음. interpretations에 연결된 규칙은 TRUE여야 함"
         },
         {
           "name": "translation_note",
@@ -855,6 +865,16 @@
           "enum": "calib",
           "required": true,
           "desc": "표준 얼굴 모형 보정 방식"
+        },
+        {
+          "name": "photo_ref",
+          "type": "text",
+          "desc": "실사진에서 잰 보정 전 중앙값. 있으면 표준 얼굴 모형 값 대신 보정 기준으로 쓴다"
+        },
+        {
+          "name": "photo_ref_note",
+          "type": "text",
+          "desc": "photo_ref를 어떤 사진 몇 장에서 쟀는지"
         },
         {
           "name": "ranges",

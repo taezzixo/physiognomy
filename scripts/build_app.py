@@ -104,6 +104,9 @@ def build_bindings(errors):
                 o.setdefault("rangesByAge", {}).setdefault(sex, {})[age] = parse_range(val)
             else:
                 o.setdefault("ranges", {})[key] = parse_range(val)
+        if it["photo_ref"]:
+            o["photoRef"] = float(it["photo_ref"])
+            o["photoRefNote"] = it["photo_ref_note"]
         if it["threshold"]:
             o["threshold"] = float(it["threshold"])
         if it["band"]:
@@ -113,6 +116,8 @@ def build_bindings(errors):
                 continue
             if row["rule_id"] and row["rule_id"] not in rules:
                 errors.append(f"{row['interp_id']}: 규칙 {row['rule_id']}이 앱 데이터에 없음")
+            elif row["rule_id"] and not (rules[row["rule_id"]].get("display_ok") and rules[row["rule_id"]].get("display_text")):
+                errors.append(f"{row['interp_id']}: 규칙 {row['rule_id']}에 검토된 표시 문장이 없음")
             o["cats"][row["category"]] = {"id": row["interp_id"], "word": row["word"], "reading": row["reading"],
                                           "rule": row["rule_id"] or None, "role": ROLE[row["role"]]}
         out_items.append(o)

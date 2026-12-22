@@ -114,7 +114,7 @@ function analyzeSlot(s) {
   const biggest = (s.res.faceLandmarks || []).slice().sort((a, b) => spread(b) - spread(a))[0];
   s.stats = s.stats || imageStats(s.canvas, biggest);
   s.photo = analyzePhoto(s.res, s.canvas.width, s.canvas.height, s.stats, s.slot, data.bindings, profile(), data.canon,
-    { exif: s.exif, sensitive: data.sensitive });
+    { exif: s.exif, sensitive: data.sensitive, fileW: s.img && s.img.naturalWidth, fileH: s.img && s.img.naturalHeight });
 }
 const spread = (lm) => Math.max(...lm.map((p) => p.x)) - Math.min(...lm.map((p) => p.x));
 
@@ -316,8 +316,8 @@ function renderPhotoInfo() {
     const sw = m.sweep;
     if (sw) t = `카메라 가이드 촬영 · 정면 ${sw.n}장${sw.rangeCm ? ` · 약 ${sw.rangeCm[0]}–${sw.rangeCm[1]}cm` : ""} · 거리에 따른 왜곡을 걷어 낸 값`;
     else if (!d || !d.distanceMm) t = "촬영 거리를 잴 수 없어 거리 보정은 하지 않았어요";
-    else if (!m.corrected) t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리를 가늠하기 어려워 거리 보정은 건너뛰었어요`;
-    else t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리 보정 적용(${d.source === "exif" ? "EXIF" : "추정"})`;
+    else if (!m.corrected) t = `${d.trustReason === "cropped" ? "잘라 냈거나 편집한 사진이라" : "촬영 정보(EXIF)가 없어"} 촬영 거리를 몰라요 · 거리에 따라 답이 달라지는 항목은 판정 보류`;
+    else t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리 보정 적용(EXIF)`;
     li.textContent = `${s.name}: ${t}${!sw && KIND[d && d.cameraKind] ? ` · ${KIND[d.cameraKind]}` : ""}`;
     return li;
   }));
@@ -344,7 +344,7 @@ function renderConf(c) {
   $(".conf-what", el).textContent = `정면 ${c.fronts}장 · 옆모습 ${c.sides}장`;
   $(".conf-bar span", el).style.width = `${c.overall}%`;
   $(".g1", el).textContent = `${c.photoQ}점`;
-  $(".g2", el).textContent = `${c.measured} / ${c.total}`;
+  $(".g2", el).textContent = `${c.measured} / ${c.total}${c.held ? ` (보류 ${c.held})` : ""}`;
   $(".g3", el).textContent = c.fronts >= 2 ? (c.agree === null ? "정면 2장" : `일치 ${Math.round(c.agree * 100)}%`) : "정면 1장";
   $(".g4", el).textContent = c.sides ? `${c.sides}장` : "없음";
   const ul = $(".tips", el);
@@ -356,7 +356,7 @@ function renderSummary(sum) {
   $("#headline").textContent = sum.headline;
   $("#closing").textContent = sum.closing;
   const wrap = $("#sections");
-  wrap.replaceChildren(...sum.sections.filter((s) => s.sentences.length || s.missing.length).map((s) => {
+  wrap.replaceChildren(...sum.sections.filter((s) => s.sentences.length || s.missing.length || s.held.length).map((s) => {
     const sec = document.createElement("section");
     sec.className = "zone";
     const h = document.createElement("h4");
@@ -366,6 +366,12 @@ function renderSummary(sum) {
     h.append(sm);
     sec.append(h);
     s.sentences.forEach((x) => { const p = document.createElement("p"); p.className = x.role; p.textContent = x.text; sec.append(p); });
+    if (s.held.length) {
+      const p = document.createElement("p");
+      p.className = "missing";
+      p.textContent = `판정 보류: ${s.held.join(", ")}`;
+      sec.append(p);
+    }
     if (s.missing.length) {
       const p = document.createElement("p");
       p.className = "missing";
@@ -376,7 +382,8 @@ function renderSummary(sum) {
   }));
 }
 
-function ruleCard(rule, { why = "", badge = null } = {}) {
+// result: 내 얼굴 결과에 붙는 카드. 검토한 표시용 문장(display_text)만 보이고, 원전 직역과 전통 판정(길흉)은 싣지 않는다.
+function ruleCard(rule, { why = "", badge = null, result = false } = {}) {
   const el = $("#tpl-rule").content.firstElementChild.cloneNode(true);
   $(".part", el).textContent = PART[rule.part_group] || rule.part_group;
   const [txt, cls] = badge || STATUS_BADGE[rule.status] || [rule.status, ""];
@@ -385,10 +392,11 @@ function ruleCard(rule, { why = "", badge = null } = {}) {
   if (cls) b.classList.add(cls);
   $("h4", el).textContent = rule.rule_title;
   $(".why", el).textContent = why;
-  $(".summary", el).textContent = rule.modern_summary;
+  $(".summary", el).textContent = result ? rule.display_text : rule.modern_summary;
   $(".quote", el).textContent = rule.original_quote;
-  $(".trans", el).textContent = rule.literal_translation;
-  const verdict = rule.traditional_verdict ? `전통 판정: ${rule.traditional_verdict} · ` : "";
+  if (result) $(".trans", el).remove();
+  else $(".trans", el).textContent = rule.literal_translation;
+  const verdict = !result && rule.traditional_verdict ? `전통 판정: ${rule.traditional_verdict} · ` : "";
   $(".src", el).textContent = `${verdict}출전 ${rule.edition_location || rule.classics_summary} · ${rule.verification}`;
   return el;
 }
@@ -468,6 +476,7 @@ function measureRow(row) {
   if (item.provisional) label.insertAdjacentHTML("beforeend", '<span class="tag">잠정</span>');
   if (item.view === "측면") label.insertAdjacentHTML("beforeend", '<span class="tag">옆모습</span>');
   if (row.blocked) label.insertAdjacentHTML("beforeend", '<span class="tag off">사진 조건으로 제외</span>');
+  if (row.hold) label.insertAdjacentHTML("beforeend", '<span class="tag off">판정 보류</span>');
   if (row.need) label.insertAdjacentHTML("beforeend", '<span class="tag off">옆모습 사진 필요</span>');
   const val = document.createElement("div");
   val.className = "m-val";
@@ -497,7 +506,8 @@ function measureRow(row) {
   const thirdsNote = item.id === "thirds" && row.parts
     ? `삼정 원측정 ${row.parts.upper.toFixed(0)} : ${row.parts.middle.toFixed(0)} : ${row.parts.lower.toFixed(0)} (상정은 머리선 기준점이 없어 참고)` : "";
   const rawNote = item.calib && row.raw !== undefined ? `보정 전 ${row.raw.toFixed(3)}` : "";
-  word.textContent = [row.cat ? row.cat.word : "", thirdsNote, row.refNote, item.rangeNote, item.caution, rawNote, `근거 ${item.grade}`].filter(Boolean).join(" · ");
+  const altNote = row.hold && row.hold.kind === "distance" ? `가까운 셀카였다면 ${fmt(row.alt, item)}` : "";
+  word.textContent = [row.hold ? row.hold.text : row.cat ? row.cat.word : "", altNote, thirdsNote, row.refNote, item.rangeNote, item.caution, rawNote, `근거 ${item.grade}`].filter(Boolean).join(" · ");
   el.append(word);
   return el;
 }
@@ -512,11 +522,13 @@ function render() {
 
   $("#n-strengths").textContent = out.strengths.length;
   const s = $("#strengths");
-  s.replaceChildren(...out.strengths.map(({ rule, row }) => ruleCard(rule, { why: whyOf(row) })));
+  s.replaceChildren(...out.strengths.map(({ rule, row }) => ruleCard(rule, { why: whyOf(row), result: true })));
   if (!out.strengths.length) {
     const el = document.createElement("p");
     el.className = "muted";
-    el.textContent = "이 사진들에서는 원전 기준에 딱 맞는 강점 부위를 확정하지 못했어요. 무표정 정면 사진을 더 넣으면 달라질 수 있어요.";
+    el.textContent = rows.some((r) => r.hold)
+      ? "이 사진으로는 판정을 보류한 항목이 있어 강점 부위를 확정하지 못했어요. '카메라로 찍기'로 찍으면 더 많이 읽을 수 있어요."
+      : "이 사진들에서는 원전 기준에 딱 맞는 강점 부위를 확정하지 못했어요. 무표정 정면 사진을 더 넣으면 달라질 수 있어요.";
     s.append(el);
   }
 
@@ -529,6 +541,7 @@ function render() {
   $("#persp-wrap").hidden = !persp.length;
   $("#perspectives").replaceChildren(...persp.map(({ rule, row }) => ruleCard(rule, {
     why: whyOf(row),
+    result: true,
     badge: row.cat.role === "improve" ? ["다듬을 곳", "alt"] : null,
   })));
   $("#measures").replaceChildren(...rows.map(measureRow));

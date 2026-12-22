@@ -1,4 +1,4 @@
-# app/ 이 바뀌면 검사(build_app.py)를 거쳐 gh-pages 브랜치로 배포한다.
+# app/ 이나 데이터가 바뀌면 검사(validate → build_dist → build_app → 테스트)를 모두 통과했을 때만 gh-pages 브랜치로 배포한다.
 # 공개 주소: https://taezzixo.github.io/physiognomy/
 name: 앱 배포 (GitHub Pages)
 
@@ -8,7 +8,10 @@ on:
     paths:
       - "app/**"
       - "dist/**"
-      - "scripts/build_app.py"
+      - "data/**"
+      - "schema/**"
+      - "scripts/**"
+      - "tests/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -27,8 +30,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 표준 데이터 검사
+        run: python3 scripts/validate.py
+      - name: 앱용 JSON 다시 빌드
+        run: python3 scripts/build_dist.py
       - name: 연결표 검사 · 데이터 복사
         run: python3 scripts/build_app.py
+      - name: 엔진 테스트
+        run: |
+          for t in tests/*.test.mjs; do echo "== $t"; node "$t"; done
       - name: gh-pages 브랜치에 배포
         uses: peaceiris/actions-gh-pages@v4
         with:

@@ -17,6 +17,7 @@ const at = (t, age) => (t ? t[age] || t["20-39"] : undefined);
 const rangeOf = (item, sex, age) => (item.ranges ? item.ranges[sex] : item.rangesByAge ? at(item.rangesByAge[sex], age) : undefined);
 const scaleItems = bindings.items.filter((i) => i.calib === "scale" && (i.ranges || i.rangesByAge));
 
+const refOf = (item) => item.photoRef ?? canon[item.id]; // 실사진 기준값이 있으면 모형 값 대신
 let fail = 0;
 const check = (ok, msg) => { if (!ok) { fail++; console.log("  실패:", msg); } };
 
@@ -33,13 +34,13 @@ function anchor(item, age) {
 }
 function photoFor(target, age) {
   const values = { ...canon };
-  for (const item of scaleItems) if (target[item.id] !== undefined) values[item.id] = (target[item.id] * canon[item.id]) / anchor(item, age);
+  for (const item of scaleItems) if (target[item.id] !== undefined) values[item.id] = (target[item.id] * refOf(item)) / anchor(item, age);
   return { ok: true, slot: "front", score: 90, block: new Set(), face: { m: { values, extra: { canthalTilt: -1, thirdsParts: { upper: 30, middle: 36, lower: 34 } } } } };
 }
 // 예전 방식: 보정 고정점 = 고른 성별 범위의 가운데
 function oldCategory(item, rawV, sex, age) {
   const r = rangeOf(item, sex, age) || rangeOf(item, "F", age);
-  const v = rawV * (mid(r) / canon[item.id]);
+  const v = rawV * (mid(r) / refOf(item));
   return v < r[0] ? "low" : v > r[1] ? "high" : "mid";
 }
 const KO = { low: "작은 편", mid: "보통", high: "큰 편", long_and_level: "보통" };

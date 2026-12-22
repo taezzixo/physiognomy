@@ -86,6 +86,21 @@ function readTiff(dv, base, end, out) {
 // f_px = f35 × √(W²+H²) / 43.27
 export const focalPx = (f35, W, H) => (f35 * Math.hypot(W, H)) / FILM_DIAG_MM;
 
+// 초점거리를 믿고 원근 보정을 해도 되는 사진인지. fileW·fileH: 축소하기 전 파일의 픽셀 크기.
+//   ok = 35mm 환산 초점거리가 있고, 찍을 때 크기(EXIF pixelW·H)와 지금 파일의 가로세로비가 같고(잘라 내지 않음), 카메라가 만드는 비율일 때.
+//   같은 비율로 줄인 사진은 화각이 그대로라 괜찮다. 편집 앱이 자른 뒤 EXIF 크기까지 고쳐 쓰는 경우가 있어 비율도 함께 본다.
+const CAMERA_ASPECTS = [1, 4 / 3, 3 / 2, 16 / 9];
+export function focalTrust(exif, fileW, fileH) {
+  if (!exif || !exif.focal35) return { ok: false, reason: "no-focal" };
+  if (!exif.pixelW || !exif.pixelH || !fileW || !fileH) return { ok: false, reason: "no-size" };
+  const ratio = (a, b) => Math.max(a, b) / Math.min(a, b);
+  const now = ratio(fileW, fileH), shot = ratio(exif.pixelW, exif.pixelH);
+  const upscaled = Math.max(fileW, fileH) > Math.max(exif.pixelW, exif.pixelH) * 1.01;
+  if (Math.abs(now / shot - 1) > 0.01 || upscaled) return { ok: false, reason: "cropped" };
+  if (!CAMERA_ASPECTS.some((a) => Math.abs(now / a - 1) <= 0.015)) return { ok: false, reason: "cropped" };
+  return { ok: true, reason: "exif" };
+}
+
 // 카메라 종류: 렌즈 이름(아이폰은 "… front camera …", "… back camera …")을 먼저 보고, 없으면 초점거리·거리로 짐작한다.
 export function cameraKindOf(exif, distanceMm, f35) {
   const lens = ((exif && exif.lensModel) || "").toLowerCase();
