@@ -356,27 +356,37 @@ const mid = ([lo, hi]) => (lo + hi) / 2;
 
 function pickRange(item, profile) {
   const sex = profile.sex === "M" ? "M" : "F";
+  const age = profile.age;
   let note = "";
   if (item.ranges) {
-    if (item.ranges[sex]) return { range: item.ranges[sex], note };
-    return { range: item.ranges.F, note: "남성 기준치 미확보 — 여성 기준 참고" };
+    const anchor = anchorOf([item.ranges.F, item.ranges.M]);
+    if (item.ranges[sex]) return { range: item.ranges[sex], note, anchor };
+    return { range: item.ranges.F, note: "남성 기준치 미확보 — 여성 기준 참고", anchor };
   }
   if (item.rangesByAge) {
+    const at = (t) => (t ? t[age] || t["20-39"] : undefined);
+    const anchor = anchorOf([at(item.rangesByAge.F), at(item.rangesByAge.M)]);
     if (!item.rangesByAge[sex]) note = "남성 기준치 미확보 — 여성 기준 참고";
-    const t = item.rangesByAge[sex] || item.rangesByAge.F;
-    return { range: t[profile.age] || t["20-39"], note };
+    return { range: at(item.rangesByAge[sex] || item.rangesByAge.F), note, anchor };
   }
-  return { range: null, note };
+  return { range: null, note, anchor: null };
+}
+
+// 표준 얼굴 모형이 놓이는 자리(고정점). 성별과 상관없이 하나로 둔다: 여·남 기준 범위 가운데의 평균.
+// 예전에는 '고른 성별' 범위의 가운데에 맞춰서, 남녀를 바꿔도 범위 대비 위치가 거의 같아 결과가 같았다.
+function anchorOf(ranges) {
+  const mids = ranges.filter(Boolean).map(mid);
+  return mids.length ? mids.reduce((a, b) => a + b, 0) / mids.length : null;
 }
 
 // MediaPipe 기준점은 인체계측 기준점(mm)과 위치가 달라 비율이 체계적으로 어긋난다. 표준 얼굴 모형으로 보정한다.
-//   scale    — 모형 값이 기준 범위 가운데가 되도록 배율
+//   scale    — 모형 값이 고정점(anchor, 남녀 공통)이 되도록 배율
 //   delta    — 모형 값과의 차이
 //   relative — 모형 값 대비 배율 (1.0 = 모형과 같음)
-function calibrate(v, item, range, canon) {
+function calibrate(v, item, anchor, canon) {
   const c = canon ? canon[item.id] : undefined;
   if (!item.calib || c === undefined || !isFinite(c)) return v;
-  if (item.calib === "scale" && range) return v * (mid(range) / c);
+  if (item.calib === "scale" && anchor) return v * (anchor / c);
   if (item.calib === "delta") return v - c;
   if (item.calib === "relative") return v / c;
   return v;
@@ -396,9 +406,9 @@ export function implausibleCount(values, items, profile, canon) {
   let n = 0;
   for (const item of items) {
     if (item.view !== "정면") continue;
-    const { range } = pickRange(item, profile);
+    const { range, anchor } = pickRange(item, profile);
     if (!range || values[item.id] === undefined) continue;
-    const v = calibrate(values[item.id], item, range, canon);
+    const v = calibrate(values[item.id], item, anchor, canon);
     const w = range[1] - range[0];
     if (v < range[0] - 4 * w || v > range[1] + 4 * w) n++;
   }
@@ -414,11 +424,11 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
   for (const item of bindings.items) {
     const pool = item.view === "측면" ? sides : fronts;
     const used = pool.filter((p) => !p.block.has(item.id) && p.face.m.values[item.id] !== undefined);
-    const { range, note } = pickRange(item, profile);
+    const { range, note, anchor } = pickRange(item, profile);
     const row = { id: item.id, item, range, refNote: note, n: used.length, need: item.view === "측면" && !sides.length ? "side" : null };
     if (!used.length) { row.blocked = !row.need; rows.push(row); continue; }
     const wsum = used.reduce((s, p) => s + p.score, 0);
-    const vals = used.map((p) => calibrate(p.face.m.values[item.id], item, range, canon));
+    const vals = used.map((p) => calibrate(p.face.m.values[item.id], item, anchor, canon));
     row.raw = used.reduce((s, p) => s + p.face.m.values[item.id] * p.score, 0) / wsum;
     row.value = vals.reduce((s, v, i) => s + v * used[i].score, 0) / wsum;
     row.spread = used.length > 1 ? Math.max(...vals) - Math.min(...vals) : null;
