@@ -2734,6 +2734,40 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-21T21:05:00Z"
+    },
+    {
+      "batch": "RPT-A-044",
+      "started_at": "2026-12-22T00:45:00Z",
+      "status": "done",
+      "date": "2026-12-22",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [],
+      "search_log": {
+        "remedies": "자성·근면·변화 가능성 검색: 吾日三省吾身(論語 001-4a), 見不賢而內自省(004-18a), 過而不改是謂過矣(015-30a), 孟子 告子下 人皆可以為堯舜 단락(012-11a), 申鑒 권4 寫堯舜之貌…則否(004-4a). 民生在勤·業精於勤·一日不作은 코퍼스에 없음(0건). 君子求諸己·反求諸己는 후보로 남김"
+      },
+      "aux": {
+        "table": "remedies",
+        "added": 2,
+        "detail": "REM-REFL-01 반성, REM-MIND-07 실천(생김새보다 행실)"
+      },
+      "note": "부위 작업 없음. 보조 표 remedies 2행(연속 0건 0회 유지). 다음 실행: archives(마지막 작업 RPT-A-042)",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-22T01:05:00Z"
     }
   ],
   "finished_on": null,
@@ -2747,8 +2781,8 @@
     "remedies": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": "RPT-A-041",
-      "added_total": 6
+      "last_batch": "RPT-A-044",
+      "added_total": 8
     },
     "kr_norms": {
       "status": "closed",

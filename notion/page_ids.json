@@ -3,6 +3,7 @@
   "config": "notion/config.json"
  },
  "classics": {
+  "CLS-65": "43d6a73e-1559-81b6-ba15-d57e4bbe5fe9",
   "CLS-64": "43d6a73e-1559-8187-b09c-ebf05681142f",
   "CLS-63": "43c6a73e-1559-81b0-a64e-e550890ccd56",
   "CLS-62": "43b6a73e-1559-8168-b833-f8fa744d862c",
@@ -66,8 +67,7 @@
   "CLS-14": "4226a73e-1559-81b5-86dd-fe8133b6aa88",
   "CLS-01": "4226a73e-1559-81cd-b7be-e47f570f2b8a",
   "CLS-09": "4226a73e-1559-81da-819a-fe85d6d15cf9",
-  "CLS-11": "4226a73e-1559-81dc-9bc4-f8aeeaf11266",
-  "CLS-65": "43d6a73e-1559-81b6-ba15-d57e4bbe5fe9"
+  "CLS-11": "4226a73e-1559-81dc-9bc4-f8aeeaf11266"
  },
  "metrics": {
   "MET-04": "4226a73e-1559-8107-903b-cb92e0dda280",
@@ -110,7 +110,9 @@
   "REM-QI-02": "4226a73e-1559-81b1-a1f3-d6dda8854cdf",
   "REM-GROOM-01": "4226a73e-1559-81b5-b05f-e0895c0e4185",
   "REM-DIET-01": "4226a73e-1559-81da-ba98-fc69963111bb",
-  "REM-MIND-02": "4226a73e-1559-81dc-b0dd-fdff4e46f90e"
+  "REM-MIND-02": "4226a73e-1559-81dc-b0dd-fdff4e46f90e",
+  "REM-REFL-01": "43e6a73e-1559-81e1-ae35-da2ad25be8e4",
+  "REM-MIND-07": "43e6a73e-1559-81f1-bb8f-d67f584be0db"
  },
  "rules": {
   "MOUTH-349": "43b6a73e-1559-818b-ac5f-f23d3d9ad529",
