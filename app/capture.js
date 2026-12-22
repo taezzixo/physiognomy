@@ -5,7 +5,7 @@
 
 import {
   measure, poseFrom, estimateDistance, liveChecks, frameQuality, extrapolateUndistorted, sweepToPhoto,
-  mergeSideFrames, analyzePhoto, guideEllipse, LIVE,
+  mergeSideFrames, analyzePhoto, guideShape, LIVE,
 } from "./engine.js";
 
 // 카메라 권한을 잘 못 다루는 앱 안 브라우저(카카오톡·네이버·인스타그램·페이스북·라인·밴드 등)
@@ -22,7 +22,7 @@ export function inAppBrowser(ua = "") {
 // 단계별 안내 문구. self: 혼자 찍기(전면, 본인에게), rear: 찍어주기(후면, 촬영자에게)
 export const TEXT = {
   self: {
-    s1: "얼굴을 타원 안에 맞추고 카메라를 똑바로 봐 주세요",
+    s1: "얼굴을 가이드 얼굴 모양에 맞추고 카메라를 똑바로 봐 주세요",
     s1done: "좋아요. 그대로 있어 주세요",
     s2: "폰을 얼굴 가까이에서 천천히 멀리 해 주세요",
     s2retry: "조금 더 천천히, 더 멀리 해 주세요",
@@ -34,7 +34,7 @@ export const TEXT = {
     s3done: "다 찍었어요. 사진을 확인해 주세요",
   },
   rear: {
-    s1: "한 걸음 뒤로 가서 찍히는 분 얼굴을 타원 안에 맞춰 주세요",
+    s1: "한 걸음 뒤로 가서 찍히는 분 얼굴을 가이드 얼굴 모양에 맞춰 주세요",
     s1done: "좋아요. 그대로 잡아 주세요",
     s2: "폰을 찍히는 분 얼굴 가까이 댔다가 천천히 뒤로 물러나 주세요",
     s2retry: "조금 더 천천히, 더 멀리 물러나 주세요",
@@ -491,22 +491,61 @@ export class CaptureSession {
     }));
   }
 
+  // 표준 얼굴 모양(윤곽 + 양쪽 귀) 가이드. 바깥은 어둡게, 윤곽선 색: 맞음 초록 · 얼굴은 있는데 조건 미달 주황 · 얼굴 없음 흰색
   drawGuide(W, H, ok, face) {
     const ctx = this.guide.getContext("2d");
     ctx.clearRect(0, 0, W, H);
-    const g = guideEllipse(W, H);
+    const g = guideShape(W, H);
     const u = Math.max(2, W / 320);
+    // 윤곽 36점을 이웃 점의 가운데를 잇는 곡선으로 부드럽게
+    const smooth = (pts) => {
+      const n = pts.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const m0 = mid(pts[n - 1], pts[0]);
+      ctx.moveTo(m0[0], m0[1]);
+      for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); ctx.quadraticCurveTo(pts[i][0], pts[i][1], m[0], m[1]); }
+      ctx.closePath();
+    };
+    const outline = () => {
+      ctx.beginPath();
+      if (g.oval) smooth(g.oval);
+      else ctx.ellipse(g.cx, g.cy, g.rx, g.ry, 0, 0, Math.PI * 2);
+      for (const ear of g.ears) {
+        const [s0, ...cs] = ear.outer;
+        ctx.moveTo(s0[0], s0[1]);
+        cs.forEach((c) => ctx.bezierCurveTo(...c));
+      }
+    };
     ctx.save();
     ctx.fillStyle = "rgba(10,12,18,.45)";
-    ctx.beginPath();
-    ctx.rect(0, 0, W, H);
-    ctx.ellipse(g.cx, g.cy, g.rx, g.ry, 0, 0, Math.PI * 2);
-    ctx.fill("evenodd");
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "#000";
+    // 얼굴 윤곽과 귀를 따로 채워(합집합) 겹친 곳이 뒤집히지 않게 한다
+    const parts = g.oval ? [g.oval, ...g.ears] : [null];
+    for (const part of parts) {
+      ctx.beginPath();
+      if (!part) ctx.ellipse(g.cx, g.cy, g.rx, g.ry, 0, 0, Math.PI * 2);
+      else if (Array.isArray(part)) smooth(part);
+      else { const [s0, ...cs] = part.outer; ctx.moveTo(s0[0], s0[1]); cs.forEach((c) => ctx.bezierCurveTo(...c)); }
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
     ctx.lineWidth = 2.5 * u;
     ctx.strokeStyle = ok ? "rgba(90,210,140,.95)" : face ? "rgba(240,190,90,.95)" : "rgba(255,255,255,.8)";
-    ctx.beginPath();
-    ctx.ellipse(g.cx, g.cy, g.rx, g.ry, 0, 0, Math.PI * 2);
+    outline();
     ctx.stroke();
+    ctx.lineWidth = 1.5 * u;
+    for (const ear of g.ears) {
+      const [s0, ...cs] = ear.inner;
+      ctx.beginPath();
+      ctx.moveTo(s0[0], s0[1]);
+      cs.forEach((c) => ctx.bezierCurveTo(...c));
+      ctx.stroke();
+    }
     ctx.restore();
   }
 }

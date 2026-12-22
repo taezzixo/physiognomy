@@ -555,16 +555,54 @@ export const LIVE = {
   side: [35, 55], // 옆모습 고개 돌림(°)
 };
 
-// 가이드 타원(px). 화면 가운데보다 조금 위, 세로로 긴 얼굴 모양.
+// ---------- 촬영 가이드 모양: 표준 얼굴 모형의 윤곽 + 귀 ----------
+// MediaPipe 얼굴 윤곽(FACE_OVAL) 36점을 정면에서 본 모양. 10번 점은 이마 중간이라 눈높이 위쪽을 1.18배 늘려 이마 끝까지 덮는다.
+const FACE_OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109];
+// 오른쪽 귀(화면 왼쪽, x 음수) 모양: 표준 모형 단위(cm). 위 붙는 곳(눈썹 높이) → 귀 윗부분 → 바깥 테두리 → 귓불 → 아래 붙는 곳(코밑 높이)
+const EAR = {
+  outer: [[-7.55, -3.9], [-8.1, -5.0, -9.2, -4.75, -9.35, -3.7], [-9.95, -2.4, -9.75, 0.5, -8.95, 1.45], [-8.5, 2.5, -7.8, 2.6, -7.4, 2.2]],
+  inner: [[-8.2, -3.55], [-9.2, -2.6, -9.1, -0.3, -8.5, 0.9]],
+};
+let GUIDE = null;
+export function setGuideFace(vertices) {
+  const eyeY = -vertices[P.eyeOutR][1];
+  const pts = FACE_OVAL.map((i) => { const x = vertices[i][0], y = -vertices[i][1]; return [x, y < eyeY ? eyeY + (y - eyeY) * 1.18 : y]; });
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  GUIDE = { pts, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+}
+
+// 가이드(px): 얼굴 윤곽 폭은 화면 폭의 46%(얼굴 크기 체크 25–60%의 가운데쯤), 높이는 화면 높이의 78%를 넘지 않게.
+//   반환 { oval: [[x, y]...], ears: [{ outer: 시작점 + 3차 베지어들, inner }, ...], cx, cy, rx, ry }
+export function guideShape(W, H) {
+  if (!GUIDE) {
+    const ry = 0.4 * H;
+    return { oval: null, ears: [], cx: W / 2, cy: 0.47 * H, rx: Math.min(0.3 * W, ry / 1.3), ry };
+  }
+  const gw = GUIDE.x1 - GUIDE.x0, gh = GUIDE.y1 - GUIDE.y0;
+  const k = Math.min((0.46 * W) / gw, (0.78 * H) / gh);
+  const cx = W / 2, cy = 0.47 * H;
+  const mx = (GUIDE.x0 + GUIDE.x1) / 2, my = (GUIDE.y0 + GUIDE.y1) / 2;
+  const T = (x, y) => [cx + (x - mx) * k, cy + (y - my) * k];
+  const seg = (list, flip) => list.map((a) => {
+    const out = [];
+    for (let i = 0; i < a.length; i += 2) out.push(...T(flip ? -a[i] : a[i], a[i + 1]));
+    return out;
+  });
+  const ears = [false, true].map((flip) => ({ outer: seg(EAR.outer, flip), inner: seg(EAR.inner, flip) }));
+  return { oval: GUIDE.pts.map(([x, y]) => T(x, y)), ears, cx, cy, rx: (gw * k) / 2, ry: (gh * k) / 2 };
+}
+
+// 가이드 얼굴 윤곽을 감싸는 타원(px). '얼굴이 가이드 가운데' 체크에 쓴다.
 export function guideEllipse(W, H) {
-  const ry = 0.4 * H;
-  return { cx: W / 2, cy: 0.47 * H, rx: Math.min(0.3 * W, ry / 1.3), ry };
+  const g = guideShape(W, H);
+  return { cx: g.cx, cy: g.cy, rx: g.rx, ry: g.ry };
 }
 
 // 랜드마크만으로 본 고개 끄덕임(°, 양수 = 고개를 숙임). 변환 행렬의 부호 관례와 상관없이 '들어/내려' 방향을 정한다.
 //   이마 위(10)→턱끝(152) 선이 화면과 이루는 각도에서 표준 얼굴의 같은 각도를 뺀다.
 let PITCH0 = null;
 export function setPitchBaseline(vertices) {
+  setGuideFace(vertices); // 가이드 모양도 같은 표준 얼굴 모형으로
   const lm = vertices.map(([x, y, z]) => ({ x: (x + 12) / 24, y: (-y + 12) / 24, z: -z / 24 }));
   PITCH0 = 0;
   PITCH0 = nodAngle(lm, 1000, 1000);
@@ -597,10 +635,10 @@ export function liveChecks({ faces, W, H, stats, stage = "front", rear = false }
   if (stage === "front") {
     const [lo, hi] = LIVE.faceWidth;
     add("size", "얼굴 크기", ratio >= lo && ratio <= hi,
-      ratio < lo ? (rear ? "한 걸음 다가가 얼굴이 타원에 차게 맞춰 주세요" : "폰을 조금 더 가까이 가져와 주세요") : (rear ? "한 걸음 뒤로 가 주세요" : "폰을 조금 더 멀리 해 주세요"));
+      ratio < lo ? (rear ? "한 걸음 다가가 얼굴이 가이드에 차게 맞춰 주세요" : "폰을 조금 더 가까이 가져와 주세요") : (rear ? "한 걸음 뒤로 가 주세요" : "폰을 조금 더 멀리 해 주세요"));
     const g = guideEllipse(W, H);
     const cx = (pts[P.faceR][0] + pts[P.faceL][0]) / 2, cy = (pts[P.foreheadTop][1] + pts[P.chin][1]) / 2;
-    add("center", "타원 가운데", ((cx - g.cx) / g.rx) ** 2 + ((cy - g.cy) / g.ry) ** 2 <= 1, "얼굴을 타원 가운데에 맞춰 주세요");
+    add("center", "가이드 가운데", ((cx - g.cx) / g.rx) ** 2 + ((cy - g.cy) / g.ry) ** 2 <= 1, "얼굴을 가이드 얼굴 모양에 맞춰 주세요");
   } else if (stage === "sweep") {
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const inside = Math.min(...xs) > 0.02 * W && Math.max(...xs) < 0.98 * W && Math.min(...ys) > 0.02 * H && Math.max(...ys) < 0.98 * H;
