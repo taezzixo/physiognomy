@@ -2792,6 +2792,42 @@
       },
       "note": "데이터 변경 없음. 사용자 지시(변경 없으면 업데이트하지 않음)에 따라 커밋·노션 갱신 안 함. 이 기록은 다음 데이터 변경 커밋에 함께 올림. 다음 실행: classics(마지막 작업 RPT-A-043)",
       "finished_at": "2026-12-22T05:55:00Z"
+    },
+    {
+      "batch": "RPT-A-046",
+      "started_at": "2026-12-22T10:45:00Z",
+      "status": "done",
+      "date": "2026-12-22",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [
+        "CLS-66"
+      ],
+      "search_log": {
+        "classics": "Kanripo 정사 목록 KR2a0011~0024 확인. 三國志 KR2a0012 권29 方技傳 朱建平 善相術(029-12a)은 내용이 대부분 수명 예언이라 제외. 隋書 KR2a0023 권34 經籍志 오행류 相書 서목(034-34b) 등록. 다음 후보: 晉書 KR2a0015, 南史 KR2a0024, 舊唐書·新唐書 經籍志/藝文志"
+      },
+      "aux": {
+        "table": "classics",
+        "added": 1,
+        "detail": "CLS-66 隋書 (Tier 1 정사, 권34 經籍志)"
+      },
+      "note": "부위 작업 없음. 보조 표 classics 1행(연속 0건 0회 유지). 다음 실행: remedies(마지막 작업 RPT-A-044)",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-22T11:05:00Z"
     }
   ],
   "finished_on": null,
@@ -2799,8 +2835,8 @@
     "classics": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": "RPT-A-043",
-      "added_total": 4
+      "last_batch": "RPT-A-046",
+      "added_total": 5
     },
     "remedies": {
       "status": "active",
