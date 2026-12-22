@@ -118,6 +118,15 @@
       "A 연구",
       "B 자체데이터",
       "C 전통"
+    ],
+    "sex_scope": [
+      "공통",
+      "남성",
+      "여성"
+    ],
+    "ethics_review": [
+      "정상(참고자료)",
+      "검토필요(단정·차별표현)"
     ]
   },
   "tables": {
@@ -304,6 +313,12 @@
           "type": "enum",
           "enum": "part_group",
           "required": true
+        },
+        {
+          "name": "sex_scope",
+          "type": "enum",
+          "enum": "sex_scope",
+          "desc": "남성·여성 한쪽에만 해당하는 규칙인지 (비어 있으면 공통으로 본다)"
         },
         {
           "name": "rule_title",
@@ -1046,6 +1061,89 @@
         {
           "name": "caution",
           "type": "text"
+        },
+        {
+          "name": "source_report",
+          "type": "ref",
+          "ref": "reports",
+          "required": true
+        },
+        {
+          "name": "verification",
+          "type": "enum",
+          "enum": "verification",
+          "required": true
+        }
+      ]
+    },
+    "blog_posts": {
+      "label": "현문관 블로그 관상론 글 목록 (참고 자료, 해석 내용 미수록)",
+      "primary_key": "post_id",
+      "columns": [
+        {
+          "name": "post_id",
+          "type": "id",
+          "pattern": "^BLOG-\\d{3}$",
+          "required": true
+        },
+        {
+          "name": "log_no",
+          "type": "text",
+          "pattern": "^\\d+$",
+          "required": true,
+          "desc": "네이버 블로그 글 번호"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "posted_on",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "part_group",
+          "type": "enum",
+          "enum": "part_group",
+          "required": true
+        },
+        {
+          "name": "related_groups",
+          "type": "list",
+          "enum": "part_group"
+        },
+        {
+          "name": "sex_scope",
+          "type": "enum",
+          "enum": "sex_scope",
+          "required": true
+        },
+        {
+          "name": "sex_note",
+          "type": "text",
+          "desc": "남녀를 함께 다루는 글(궁합·배우자 비교) 표시"
+        },
+        {
+          "name": "subcategory",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "classify_basis",
+          "type": "text"
+        },
+        {
+          "name": "ethics_review",
+          "type": "enum",
+          "enum": "ethics_review",
+          "required": true
         },
         {
           "name": "source_report",

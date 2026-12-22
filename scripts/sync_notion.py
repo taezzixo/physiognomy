@@ -108,6 +108,8 @@ SPECS: dict[str, list] = {
         ("측정 지표", "relation:metrics", V("metric_ids")), ("개운 카드", "relation:remedies", V("remedy_ids")),
         ("패널 실험 후보", "checkbox", V("panel_candidate")), ("법무 검토", "select", V("compliance_check")),
         ("검증 상태", "select", V("verification")), ("출처 보고서", "text", V("source_report")),
+        # 성별 구분은 노션 수식 열("성별 지정"이 비면 공통)이라 동기화하지 않는다
+        ("성별 지정", "select", lambda r: "" if r.get("sex_scope", "공통") in ("", "공통") else r["sex_scope"]),
     ],
     "kr_norms": [
         ("기준ID", "title", V("norm_id")), ("계측 지표", "text", V("metric_name")),
@@ -177,15 +179,22 @@ SPECS: dict[str, list] = {
         ("주의", "text", V("caution")),
         ("검증 상태", "select", V("verification")), ("출처 보고서", "text", V("source_report")),
     ],
+    "blog_posts": [
+        ("글ID", "title", V("post_id")), ("제목", "text", V("title")), ("작성일", "date", V("posted_on")),
+        ("주소", "url", V("url")), ("부위", "select", V("part_group")), ("관련 부위", "multi", V("related_groups")),
+        ("성별 구분", "select", V("sex_scope")), ("성별 메모", "text", V("sex_note")),
+        ("세부분류", "select", V("subcategory")), ("윤리 검수", "select", V("ethics_review")),
+        ("검증 상태", "select", V("verification")),
+    ],
 }
 ORDER = ["classics", "remedies", "metrics", "rules", "panel_candidates",
          "kr_norms", "features", "archives", "location_defs",
-         "measure_items", "interpretations", "goal_remedies", "remedy_actions"]
+         "measure_items", "interpretations", "goal_remedies", "remedy_actions", "blog_posts"]
 PK = {"classics": "classic_id", "remedies": "remedy_id", "metrics": "metric_id", "rules": "rule_id",
       "panel_candidates": "panel_id", "kr_norms": "norm_id", "features": "feature_id",
       "archives": "archive_id", "location_defs": "loc_id",
       "measure_items": "item_id", "interpretations": "interp_id", "goal_remedies": "gr_id",
-      "remedy_actions": "action_id"}
+      "remedy_actions": "action_id", "blog_posts": "post_id"}
 
 # 스크립트가 처음 만들 데이터베이스: (제목, 설명, 관계 속성의 반대편 이름)
 NEW_DBS = {
@@ -219,6 +228,8 @@ def to_prop(typ: str, value: str, ids: dict) -> dict:
         return {"number": float(value) if value else None}
     if typ == "url":
         return {"url": value or None}
+    if typ == "date":
+        return {"date": {"start": value} if value else None}
     if typ.startswith("relation:"):
         target = typ.split(":", 1)[1]
         missing = [x for x in lst(value) if x not in ids.get(target, {})]
@@ -244,6 +255,8 @@ def from_prop(p: dict, typ: str):
         return p["number"]
     if typ == "url":
         return p["url"] or ""
+    if typ == "date":
+        return (p["date"] or {}).get("start") or ""
     if typ.startswith("relation:"):
         return sorted(x["id"].replace("-", "") for x in p["relation"])
     raise ValueError(typ)

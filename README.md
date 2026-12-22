@@ -34,6 +34,7 @@ CHANGELOG.md        보고서를 넣을 때마다 무엇이 바뀌었는지
 | `interpretations` | 측정-해석 연결 (결과 구간별 묘사·해석 문장·역할) | `INT-001` | `measure_items`, `rules` |
 | `goal_remedies` | 목표별 개운 처방 | `GR-01` | `remedies` |
 | `remedy_actions` | 개운 실천 카드 (단계·확인·주의) | `ACT-01` | `remedies` |
+| `blog_posts` | 현문관 블로그 관상론 글 목록 (부위·성별·윤리 분류, 해석 본문 없음) | `BLOG-001` | `reports` |
 
 모든 행에는 `source_report`(어느 보고서에서 왔는지)와 `verification`(미검증 / 검증중 / 검증됨 / 수정필요)이 붙는다. 딥리서치 결과는 들어올 때 모두 `미검증`이다. 원문 구절, 서지, 계측 수치를 1차 자료로 확인한 뒤 `검증됨`으로 바꾼다.
 
