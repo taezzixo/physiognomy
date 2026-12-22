@@ -2768,6 +2768,30 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-22T01:05:00Z"
+    },
+    {
+      "batch": "RPT-A-045",
+      "started_at": "2026-12-22T05:45:00Z",
+      "status": "done",
+      "date": "2026-12-22",
+      "target": 0,
+      "active_parts": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "rules_total": 3124,
+      "new_sources": [],
+      "search_log": {
+        "archives": "臺灣 國家圖書館 古籍影像(神相全編 명간본 소장 확인 안 됨), 中華古籍資源庫(神相全編·太清神鑑 영상 확인 안 됨), 東北大 狩野文庫 神相全編 光緒13年序刊(Images: 無), 東洋文化研究所 漢籍善本全文影像(相書 확인 안 됨), 玉管照神局 NDL 디지털화본(ARC-04와 겹침)"
+      },
+      "aux": {
+        "table": "archives",
+        "added": 0,
+        "detail": "새 행 0개 → 연속 0건 1회"
+      },
+      "note": "데이터 변경 없음. 사용자 지시(변경 없으면 업데이트하지 않음)에 따라 커밋·노션 갱신 안 함. 이 기록은 다음 데이터 변경 커밋에 함께 올림. 다음 실행: classics(마지막 작업 RPT-A-043)",
+      "finished_at": "2026-12-22T05:55:00Z"
     }
   ],
   "finished_on": null,
@@ -2795,8 +2819,8 @@
     },
     "archives": {
       "status": "active",
-      "zero_runs": 0,
-      "last_batch": "RPT-A-042",
+      "zero_runs": 1,
+      "last_batch": "RPT-A-045",
       "added_total": 2
     }
   }
