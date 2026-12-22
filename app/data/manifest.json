@@ -46,6 +46,7 @@
   "RPT-A-044",
   "RPT-A-046",
   "RPT-A-047",
+  "RPT-A-048",
   "RPT-APP-001",
   "RPT-APP-002"
  ],
@@ -56,8 +57,8 @@
    "unverified": 52
   },
   "remedies.json": {
-   "rows": 20,
-   "unverified": 20
+   "rows": 22,
+   "unverified": 22
   },
   "metrics.json": {
    "rows": 20,
