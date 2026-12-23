@@ -2966,6 +2966,40 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-23T06:05:00Z"
+    },
+    {
+      "batch": "RPT-A-052",
+      "started_at": "2026-12-23T10:45:00Z",
+      "status": "done",
+      "date": "2026-12-23",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [],
+      "search_log": {
+        "archives": "国文学研究資料館 国書データベース(옛 新日本古典籍総合DB): 神相全編正義 소장(ヤ5-483-1~3)·무료 이미지 열람 확인, 기관별 이용 조건 표 확인. 작품별 조건은 미확인"
+      },
+      "aux": {
+        "table": "archives",
+        "added": 1,
+        "detail": "ARC-13 国書データベース (神相全編正義)"
+      },
+      "note": "부위 작업 없음. 보조 표 archives 1행(연속 0건 0회 유지). 다음 실행: classics(마지막 작업 RPT-A-050)",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-23T11:00:00Z"
     }
   ],
   "finished_on": null,
@@ -2994,8 +3028,8 @@
     "archives": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": "RPT-A-049",
-      "added_total": 3
+      "last_batch": "RPT-A-052",
+      "added_total": 4
     }
   }
 }
