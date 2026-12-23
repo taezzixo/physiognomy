@@ -2932,6 +2932,40 @@
       },
       "notion_verify": "0 diffs",
       "finished_at": "2026-12-23T01:05:00Z"
+    },
+    {
+      "batch": "RPT-A-051",
+      "started_at": "2026-12-23T05:45:00Z",
+      "status": "done",
+      "date": "2026-12-23",
+      "target": 0,
+      "active_parts": 0,
+      "quota_per_part": 0,
+      "added": {},
+      "added_total": 0,
+      "closed": [],
+      "partial": [],
+      "redistribution_rounds": 0,
+      "rules_total": 3124,
+      "tier12": 0,
+      "tier3": 0,
+      "tier1_xiangshu": 0,
+      "new_sources": [],
+      "search_log": {
+        "remedies": "信·知足·敬 검색: 論語 2.22 人而無信(002-23a), 15.6 言忠信行篤敬(015-6a), 己所不欲勿施於人(012-4a·015-24a), 韓詩外傳 권9 禍莫大於不知足(009-8b), 淮南子 권18 知足不辱(018-17a), 論語 7.37 坦蕩蕩(007-44a). 禮記 曲禮 毋不敬儼若思(001-1a)·君子莊敬日強(033-5a)은 후보로 남김(규칙 FACE-226·FACE-266과 연결 가능)"
+      },
+      "aux": {
+        "table": "remedies",
+        "added": 2,
+        "detail": "REM-SOC-02 신의, REM-MIND-09 지족"
+      },
+      "note": "부위 작업 없음. 보조 표 remedies 2행(연속 0건 0회 유지). 다음 실행: archives(마지막 작업 RPT-A-049)",
+      "next_quota": {
+        "active_parts": 0,
+        "quota_per_part": 0
+      },
+      "notion_verify": "0 diffs",
+      "finished_at": "2026-12-23T06:05:00Z"
     }
   ],
   "finished_on": null,
@@ -2945,8 +2979,8 @@
     "remedies": {
       "status": "active",
       "zero_runs": 0,
-      "last_batch": "RPT-A-048",
-      "added_total": 10
+      "last_batch": "RPT-A-051",
+      "added_total": 12
     },
     "kr_norms": {
       "status": "closed",
