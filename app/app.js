@@ -1,4 +1,4 @@
-import { analyzePhoto, combine, interpret, canonicalValues, distanceSensitiveItems, distanceSensitivity, setPitchBaseline, P, normBoxes, unmapResult, stabilize } from "./engine.js";
+import { analyzePhoto, combine, interpret, applySexScope, canonicalValues, distanceSensitiveItems, distanceSensitivity, setPitchBaseline, P, normBoxes, unmapResult, stabilize } from "./engine.js";
 import { readExif } from "./exif.js";
 import { CaptureSession, inAppBrowser } from "./capture.js";
 
@@ -281,7 +281,9 @@ function run(scroll) {
     setStatus("정면 사진이 있어야 해석할 수 있어요.", true);
   } else {
     const p = profile();
-    const { rows, confidence } = combine(photos, state.data.bindings, p, state.data.canon, { noFilter: $("#no-filter").checked });
+    const combined = combine(photos, state.data.bindings, p, state.data.canon, { noFilter: $("#no-filter").checked });
+    const { confidence } = combined;
+    const rows = applySexScope(combined.rows, state.data.rulesById, p.sex); // 다른 성별 전용 규칙은 빼기
     const out = interpret(rows, state.data, p.goal);
     const main = state.slots.filter((s) => s.photo && s.photo.ok && s.slot === "front").sort((a, b) => b.photo.score - a.photo.score)[0];
     state.last = { profile: p, rows, confidence, out, main };
