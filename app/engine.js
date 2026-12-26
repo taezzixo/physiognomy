@@ -565,6 +565,22 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
 
 // ---------- 해석 ----------
 
+// 성별 전용 규칙(rules.sex_scope: 남성·여성)은 고른 성별에만 쓴다. 다른 성별이면 그 판독의 규칙·처방을 빼고,
+// 원전 판단이 들어간 해석 문장 대신 판독 말만 남긴다(역할은 '설명'). 비어 있거나 '공통'이면 그대로.
+const SEX_LABEL = { M: "남성", F: "여성" };
+export function ruleFitsSex(rule, sex) {
+  const scope = rule && rule.sex_scope;
+  return !scope || scope === "공통" || scope === SEX_LABEL[sex === "M" ? "M" : "F"];
+}
+export function applySexScope(rows, rulesById, sex) {
+  return rows.map((r) => {
+    if (!r.cat || !r.cat.rule) return r;
+    const rule = rulesById[r.cat.rule];
+    if (ruleFitsSex(rule, sex)) return r;
+    return { ...r, cat: { ...r.cat, rule: null, role: "describe", reading: `${r.cat.word}입니다.`, sexSkipped: rule.sex_scope } };
+  });
+}
+
 // 강점·보완·다른 관점을 모두 고르고, 처방 점수를 매겨 필요한 만큼 추천한다.
 export function interpret(rows, data, goal) {
   const { rulesById, remediesById, bindings } = data;
