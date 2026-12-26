@@ -1,4 +1,4 @@
-import { analyzePhoto, combine, interpret, canonicalValues, distanceSensitiveItems, distanceSensitivity, setPitchBaseline, P } from "./engine.js";
+import { analyzePhoto, combine, interpret, canonicalValues, distanceSensitiveItems, distanceSensitivity, setPitchBaseline, P, normBoxes, unmapResult, stabilize } from "./engine.js";
 import { readExif } from "./exif.js";
 import { CaptureSession, inAppBrowser } from "./capture.js";
 
@@ -113,8 +113,33 @@ function analyzeSlot(s) {
   const { data } = state;
   const biggest = (s.res.faceLandmarks || []).slice().sort((a, b) => spread(b) - spread(a))[0];
   s.stats = s.stats || imageStats(s.canvas, biggest);
-  s.photo = analyzePhoto(s.res, s.canvas.width, s.canvas.height, s.stats, s.slot, data.bindings, profile(), data.canon,
+  const read = (res) => analyzePhoto(res, s.canvas.width, s.canvas.height, s.stats, s.slot, data.bindings, profile(), data.canon,
     { exif: s.exif, sensitive: data.sensitive });
+  const base = read(s.res);
+  // 정면 사진은 틀 3장으로 다시 읽은 값의 평균을 쓴다 (판독 안정화, engine.js 참고)
+  s.photo = s.normRes && s.normRes.length ? stabilize(base, s.normRes.map(read)) : base;
+}
+
+// 얼굴 크기 기준 틀 3가지로 다시 잘라 기준점을 다시 찾고, 원래 사진 좌표로 되돌려 둔다.
+// 틀이 사진 밖으로 나가면 회색으로 채운다. 실패하면 빈 목록(원래 사진 값만 씀).
+function normReads(s) {
+  const lm = (s.res.faceLandmarks || []).slice().sort((a, b) => spread(b) - spread(a))[0];
+  if (!lm) return [];
+  const W = s.canvas.width, H = s.canvas.height;
+  const out = [];
+  for (const box of normBoxes(lm, W, H)) {
+    try {
+      const c = document.createElement("canvas");
+      c.width = box.outW; c.height = box.outH;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "rgb(128,128,128)";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(s.canvas, box.x0, box.y0, box.w, box.h, 0, 0, box.outW, box.outH);
+      const res = state.landmarker.detect(c);
+      if (res && res.faceLandmarks && res.faceLandmarks.length) out.push(unmapResult(res, box, W, H));
+    } catch (err) { console.warn("틀 다시 읽기 실패", err); }
+  }
+  return out;
 }
 const spread = (lm) => Math.max(...lm.map((p) => p.x)) - Math.min(...lm.map((p) => p.x));
 
@@ -133,7 +158,7 @@ async function onFile(s, file) {
     return;
   }
   if (s.url) URL.revokeObjectURL(s.url);
-  Object.assign(s, { url, img, exif, canvas: toCanvas(img), stats: null, res: null, photo: null });
+  Object.assign(s, { url, img, exif, canvas: toCanvas(img), stats: null, res: null, normRes: null, photo: null });
   renderSlot(s, true);
   await new Promise((r) => setTimeout(r, 20));
   try {
@@ -145,13 +170,17 @@ async function onFile(s, file) {
     return;
   }
   analyzeSlot(s);
+  if (s.slot === "front" && s.photo && s.photo.ok) {
+    s.normRes = normReads(s);
+    analyzeSlot(s);
+  }
   renderSlot(s);
   run(true);
 }
 
 function removeSlot(s) {
   if (s.url) URL.revokeObjectURL(s.url);
-  ["url", "img", "exif", "canvas", "stats", "res", "photo"].forEach((k) => delete s[k]);
+  ["url", "img", "exif", "canvas", "stats", "res", "normRes", "photo"].forEach((k) => delete s[k]);
   renderSlot(s);
   run(false);
 }
@@ -497,7 +526,8 @@ function measureRow(row) {
   const thirdsNote = item.id === "thirds" && row.parts
     ? `삼정 원측정 ${row.parts.upper.toFixed(0)} : ${row.parts.middle.toFixed(0)} : ${row.parts.lower.toFixed(0)} (상정은 머리선 기준점이 없어 참고)` : "";
   const rawNote = item.calib && row.raw !== undefined ? `보정 전 ${row.raw.toFixed(3)}` : "";
-  word.textContent = [row.cat ? row.cat.word : "", thirdsNote, row.refNote, item.rangeNote, item.caution, rawNote, `근거 ${item.grade}`].filter(Boolean).join(" · ");
+  const edgeNote = row.edge ? "경계값 근처라 사진에 따라 옆 구간으로 읽힐 수 있어요" : "";
+  word.textContent = [row.cat ? row.cat.word : "", edgeNote, thirdsNote, row.refNote, item.rangeNote, item.caution, rawNote, `근거 ${item.grade}`].filter(Boolean).join(" · ");
   el.append(word);
   return el;
 }
@@ -760,7 +790,7 @@ function setMode(m) {
 // 찍은 결과를 사진 칸(정면 f1, 옆모습 s1·s2)에 넣는다. 썸네일은 메모리 안의 캔버스에서 만든다.
 function putCapture(s, rec) {
   if (s.url && s.url.startsWith("blob:")) URL.revokeObjectURL(s.url);
-  ["url", "img", "exif", "canvas", "stats", "res", "photo"].forEach((k) => delete s[k]);
+  ["url", "img", "exif", "canvas", "stats", "res", "normRes", "photo"].forEach((k) => delete s[k]);
   if (!rec || !rec.photo) { renderSlot(s); return; }
   s.canvas = rec.canvas;
   s.url = rec.canvas ? rec.canvas.toDataURL("image/jpeg", 0.85) : "";
