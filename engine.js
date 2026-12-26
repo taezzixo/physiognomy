@@ -253,9 +253,13 @@ function distanceRules(face, { imageW, imageH, sensitive, labels, lateral, pen, 
     sens.forEach((k) => block.add(k));
   } else {
     if (cm < 20) { pen(15, "warn", `카메라가 너무 가까워요(약 ${cm}cm). 가까울수록 코·입이 크게 찍혀서 ${names} 측정은 뺐어요. 팔을 쭉 뻗어 50cm 이상 떨어져 찍어 주세요.`); sens.forEach((k) => block.add(k)); }
+    else if (d.source === "assumed") {
+      // 추정 거리로는 원근 보정을 하지 않는다(analyzePhoto 참고)
+      if (cm < 30) pen(10, "warn", `가까이서 찍은 사진 같아요(약 ${cm}cm로 추정). 가까울수록 코·입이 크게 찍혀요. 50cm 이상 떨어져 찍으면 더 정확해요.`);
+      pen(8, "info", "EXIF가 없어 촬영 거리를 알 수 없어 원근 보정은 하지 않았어요. 카메라로 찍은 원본 사진을 넣으면 더 정확해요.");
+    }
     else if (cm < 30) pen(10, "warn", `가까이서 찍은 사진이에요(약 ${cm}cm). 원근 보정을 했지만, 50cm 이상 떨어져 찍으면 더 정확해요.`);
     else if (cm < 50) pen(2, "info", `조금 가까이서 찍어서(약 ${cm}cm) 원근 보정을 적용했어요.`);
-    if (d.source === "assumed") pen(8, "info", "EXIF가 없어 거리를 추정했어요. 카메라로 찍은 원본 사진을 넣으면 더 정확해요.");
   }
   if (d.irisDiff > 0.15 || (d.irisMeanPx || 0) < 8) pen(5, "info", "홍채가 작게 찍혔거나 두 눈이 다르게 잡혀서 촬영 거리 추정이 부정확할 수 있어요.");
   // 광각 가장자리 늘어남: 얼굴 중심이 화면 중심에서 반 대각선의 30% 넘게 벗어나면 안내
@@ -324,7 +328,9 @@ export function analyzePhoto(res, imageW, imageH, stats, slot, bindings, profile
     const dist = estimateDistance(lm, imageW, imageH, opts.exif || null, pose.yaw);
     let m = { ...raw, rawValues: raw.values, corrected: false };
     // 정면 사진만 원근 보정한다. 옆모습 3D 항목(depthMetrics)은 보정 전 값을 그대로 쓴다.
-    if (slot === "front" && dist.distanceMm && dist.plausible) {
+    // EXIF 초점거리가 없으면 보정하지 않는다. 가정한 초점거리(26mm)로 잰 거리는 사진을 자른 범위·크기에 따라
+    // 달라져서, 같은 사진도 자르기만 바꾸면 보정 폭이 바뀐다(밸리데이션: 판독 흔들림 17% 중 대부분이 이 때문).
+    if (slot === "front" && dist.distanceMm && dist.plausible && dist.source === "exif") {
       const c = measure(undistortLandmarks(lm, imageW, imageH, dist), imageW, imageH);
       const values = { ...c.values };
       DEPTH_KEYS.forEach((k) => { values[k] = raw.values[k]; });
@@ -348,6 +354,77 @@ export function analyzePhoto(res, imageW, imageH, stats, slot, bindings, profile
       issues: [{ level: "error", text: "얼굴 비율이 사람과 많이 달라요. 사람 얼굴 사진이 아니거나(그림·조각·동물) 얼굴이 가려졌을 수 있어요." }] };
   }
   return q;
+}
+
+// ---------- 판독 안정화 ----------
+// 같은 사진도 자르는 범위·해상도에 따라 MediaPipe 기준점이 조금씩 달라져 경계 근처 항목의 판독이 바뀐다
+// (밸리데이션 3차: 같은 사진 변형 5종에서 판독 17%가 바뀜). 그래서 정면 사진은
+//   1) 원래 사진으로 거부 여부·사진 점수·뺄 항목을 정하고 (얼굴 70px 규칙 등은 원래 사진 기준)
+//   2) 얼굴 크기 기준 일정한 틀 3가지로 다시 잘라 기준점을 다시 찾고
+//   3) 그 기준점을 원래 사진 좌표로 되돌려 같은 계산(원근 보정 포함)을 한 뒤 값을 평균한다.
+// 밸리데이션 4차 시험에서 흔들림 17% → 2.2%.
+export const NORM_FRAMES = [0.9, 1.1, 1.3]; // 틀 반폭 = 얼굴 크기(기준점 범위의 긴 변) × 배수
+export const NORM_FACE_PX = 360; // 다시 읽을 때 얼굴 크기
+
+// 다시 자를 틀(원래 사진 픽셀 좌표). 사진 밖으로 나가는 부분은 화면 쪽에서 회색으로 채운다.
+export function normBoxes(lm, imageW, imageH, mults = NORM_FRAMES, facePx = NORM_FACE_PX) {
+  const xs = lm.map((p) => p.x * imageW), ys = lm.map((p) => p.y * imageH);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, s = Math.max(x1 - x0, y1 - y0);
+  const k = facePx / s;
+  return mults.map((m) => {
+    const half = s * m;
+    const bx0 = Math.round(cx - half), by0 = Math.round(cy - half * 1.1);
+    const bx1 = Math.round(cx + half), by1 = Math.round(cy + half * 1.05);
+    return { x0: bx0, y0: by0, w: bx1 - bx0, h: by1 - by0, k, outW: Math.max(1, Math.round((bx1 - bx0) * k)), outH: Math.max(1, Math.round((by1 - by0) * k)) };
+  });
+}
+
+// 틀 사진에서 찾은 기준점(0~1)을 원래 사진 좌표(0~1)로 되돌린다. z도 원래 사진 폭 기준으로 바꾼다.
+export function unmapLandmarks(lm, box, imageW, imageH) {
+  const sx = box.outW / box.k, sy = box.outH / box.k;
+  return lm.map((p) => ({ x: (box.x0 + p.x * sx) / imageW, y: (box.y0 + p.y * sy) / imageH, z: ((p.z || 0) * sx) / imageW }));
+}
+
+// 틀 사진의 MediaPipe 결과를 원래 사진 좌표의 결과로 바꾼다 (표정·변환 행렬은 그대로).
+export function unmapResult(res, box, imageW, imageH) {
+  return { ...res, faceLandmarks: (res.faceLandmarks || []).map((lm) => unmapLandmarks(lm, box, imageW, imageH)) };
+}
+
+// 원래 사진 기록(base)에 틀 사진 기록(reads)의 측정값 평균을 넣는다.
+// 거부 여부·점수·안내·뺄 항목은 원래 사진 것을 그대로 쓴다. 쓸 만한 틀 사진이 없으면 base 그대로.
+export function stabilize(base, reads) {
+  if (!base || !base.ok || base.slot !== "front") return base;
+  const cx = (f) => { const p = f.m.rawPoints; return [(p[P.faceR][0] + p[P.faceL][0]) / 2, (p[P.faceR][1] + p[P.faceL][1]) / 2]; };
+  const [bx, by] = cx(base.face);
+  // 같은 얼굴(가운데가 얼굴폭의 25% 안)을 읽은 틀 사진만
+  const good = (reads || []).filter((r) => r && r.ok && r.face && Math.hypot(cx(r.face)[0] - bx, cx(r.face)[1] - by) < 0.25 * base.face.m.faceW);
+  if (!good.length) return base;
+  const keys = Object.keys(base.face.m.values);
+  const avg = (get) => { const v = good.map(get).filter((x) => x !== undefined && x !== null && isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : undefined; };
+  const values = {}, spread = {};
+  for (const k of keys) {
+    const v = good.map((r) => r.face.m.values[k]).filter((x) => x !== undefined && isFinite(x));
+    values[k] = v.length ? v.reduce((a, b) => a + b, 0) / v.length : base.face.m.values[k];
+    spread[k] = v.length > 1 ? Math.max(...v) - Math.min(...v) : 0;
+  }
+  const e0 = base.face.m.extra;
+  const extra = {
+    ...e0,
+    canthalTilt: avg((r) => r.face.m.extra.canthalTilt) ?? e0.canthalTilt,
+    thirdsParts: Object.fromEntries(Object.keys(e0.thirdsParts).map((p) => [p, avg((r) => r.face.m.extra.thirdsParts[p]) ?? e0.thirdsParts[p]])),
+  };
+  return { ...base, face: { ...base.face, m: { ...base.face.m, values, extra, stabilized: good.length, frameSpread: spread } } };
+}
+
+// 판독값이 구간 경계 가까이(구간 폭의 10% 안)에 있으면 '경계'로 본다. 사진이 조금만 달라도 판독이 바뀔 수 있는 자리.
+export const EDGE_FRAC = 0.1;
+export function nearEdge(item, v, range) {
+  if (v === undefined || v === null || !isFinite(v)) return false;
+  if (range) return range.some((b) => Math.abs(v - b) < EDGE_FRAC * (range[1] - range[0]));
+  if (item.threshold !== undefined) return Math.abs(v - item.threshold) < EDGE_FRAC * Math.abs(item.threshold || 1) * 0.3;
+  if (item.band) return item.band.some((b) => Math.abs(v - b) < EDGE_FRAC * (item.band[1] - item.band[0]));
+  return false;
 }
 
 // ---------- 보정·분류 ----------
@@ -433,6 +510,7 @@ export function combine(photos, bindings, profile, canon, opts = {}) {
     row.value = vals.reduce((s, v, i) => s + v * used[i].score, 0) / wsum;
     row.spread = used.length > 1 ? Math.max(...vals) - Math.min(...vals) : null;
     row.category = categorize(item, row.value, range);
+    row.edge = nearEdge(item, row.value, range);
     // 눈: 길고(보통 이하) 눈꼬리가 처지지 않으면 '세장수목'
     if (item.id === "eyeAspect" && row.category !== "high") {
       const tilt = used.reduce((s, p) => s + p.face.m.extra.canthalTilt, 0) / used.length;
