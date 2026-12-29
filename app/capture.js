@@ -1,11 +1,15 @@
-// 관상도감 카메라 가이드 촬영 (페이스 아이디 등록처럼 단계별 안내)
-//   S1 정면 맞추기 → S2 거리 스윕(가까이에서 멀리) → S3 옆모습 양쪽 → S4 확인
+// 관상도감 카메라 가이드 촬영
+//   1/3 정면 촬영: 거리·위치·각도·표정·밝기·선명도를 실시간으로 재서 한 줄로 안내하고, 모두 맞은 채 1초 지나면 저절로 찍는다.
+//       가까운 셀카는 코·입이 크게 찍히므로(원근 왜곡) 물러나서 찍게 하고, 얼굴이 작아지면 2배 확대를 쓰게 한다.
+//   2/3 굴곡 측정: Face ID 화면처럼 고개를 천천히 원을 그리며 돌리면 얼굴 둘레 고리가 방향별로 채워진다.
+//       선명한 프레임에서만 굴곡(코 높이·광대·턱 돌출 등) 숫자를 뽑는다. 이 값은 기록만 하고 판독 점수에는 넣지 않는다.
+//   3/3 확인: 정면 썸네일·품질, 굴곡 측정 결과, [다시 찍기]·[분석하기]
 // 영상·프레임은 이 기기 안에서 숫자(기준점)만 뽑고 버린다. 서버로 보내거나 저장하지 않는다.
-// 측정 계산은 engine.js의 순수 함수(liveChecks·frameQuality·extrapolateUndistorted·sweepToPhoto·mergeSideFrames)를 쓴다.
+// 계산은 engine.js의 순수 함수(liveChecks·frameQuality·burstToPhoto·headDirection·ringSector·curvatureOf·summarizeCurvature)를 쓴다.
 
 import {
-  measure, poseFrom, estimateDistance, liveChecks, frameQuality, extrapolateUndistorted, sweepToPhoto,
-  mergeSideFrames, analyzePhoto, guideShape, LIVE,
+  measure, poseFrom, estimateDistance, liveChecks, frameQuality, burstToPhoto, guideShape, headDirection,
+  ringSector, sectorWord, curvatureOf, summarizeCurvature, LIVE,
 } from "./engine.js";
 
 // 카메라 권한을 잘 못 다루는 앱 안 브라우저(카카오톡·네이버·인스타그램·페이스북·라인·밴드 등)
@@ -22,44 +26,45 @@ export function inAppBrowser(ua = "") {
 // 단계별 안내 문구. self: 혼자 찍기(전면, 본인에게), rear: 찍어주기(후면, 촬영자에게)
 export const TEXT = {
   self: {
-    s1: "얼굴을 가이드 얼굴 모양에 맞추고 카메라를 똑바로 봐 주세요",
-    s1done: "좋아요. 그대로 있어 주세요",
-    s2: "폰을 얼굴 가까이에서 천천히 멀리 해 주세요",
-    s2retry: "조금 더 천천히, 더 멀리 해 주세요",
-    s2done: "정면은 다 찍었어요",
-    s3a: "천천히 왼쪽으로 고개를 돌려 주세요",
-    s3b: "이번엔 반대쪽으로 천천히 고개를 돌려 주세요",
-    s3wrong: "반대쪽으로 고개를 돌려 주세요",
-    s3hold: "그대로 잠깐만요",
-    s3done: "다 찍었어요. 사진을 확인해 주세요",
+    front: "얼굴을 가이드 얼굴 모양에 맞추고 카메라를 똑바로 봐 주세요",
+    hold: "좋아요. 웃지 말고 그대로 계세요. 곧 자동으로 찍혀요",
+    shot: "정면을 찍었어요",
+    ring: "이제 고개를 천천히 원을 그리며 돌려 주세요. 얼굴 둘레 고리가 다 채워지면 끝나요",
+    more: "고개를 조금 더 크게 돌려 주세요",
+    less: "조금 덜 돌려 주세요. 눈은 화면을 봐요",
+    fast: "조금 더 천천히 돌려 주세요",
+    left: (w) => `고개를 ${w}${ro(w)}도 천천히 돌려 주세요`,
+    ringDone: "굴곡 측정을 마쳤어요. 결과를 확인해 주세요",
+    ringPartial: "고리를 다 채우지 못했지만 여기까지 잰 값으로 마칠게요",
   },
   rear: {
-    s1: "한 걸음 뒤로 가서 찍히는 분 얼굴을 가이드 얼굴 모양에 맞춰 주세요",
-    s1done: "좋아요. 그대로 잡아 주세요",
-    s2: "폰을 찍히는 분 얼굴 가까이 댔다가 천천히 뒤로 물러나 주세요",
-    s2retry: "조금 더 천천히, 더 멀리 물러나 주세요",
-    s2done: "정면은 다 찍었어요",
-    s3a: "찍히는 분이 천천히 왼쪽으로 고개를 돌리게 해 주세요",
-    s3b: "이번엔 반대쪽으로 천천히 돌리게 해 주세요",
-    s3wrong: "찍히는 분이 반대쪽으로 고개를 돌리게 해 주세요",
-    s3hold: "그대로 잠깐만요",
-    s3done: "다 찍었어요. 사진을 확인해 주세요",
+    front: "한 걸음 뒤로 가서 찍히는 분 얼굴을 가이드 얼굴 모양에 맞춰 주세요",
+    hold: "좋아요. 찍히는 분이 웃지 말고 그대로 있게 해 주세요. 곧 자동으로 찍혀요",
+    shot: "정면을 찍었어요",
+    ring: "이제 찍히는 분이 고개를 천천히 원을 그리며 돌리게 해 주세요. 얼굴 둘레 고리가 다 채워지면 끝나요",
+    more: "찍히는 분이 고개를 조금 더 크게 돌리게 해 주세요",
+    less: "찍히는 분이 조금 덜 돌리게 해 주세요",
+    fast: "찍히는 분이 조금 더 천천히 돌리게 해 주세요",
+    left: (w) => `찍히는 분이 고개를 자기 ${w}${ro(w)}도 돌리게 해 주세요`,
+    ringDone: "굴곡 측정을 마쳤어요. 결과를 확인해 주세요",
+    ringPartial: "고리를 다 채우지 못했지만 여기까지 잰 값으로 마칠게요",
   },
 };
 
-const STEPS = { front: "1/4 정면 맞추기", sweep: "2/4 거리 바꿔 가며 찍기", side: "3/4 옆모습", review: "4/4 확인" };
-const SWEEP = { ratio: 1.6, minFrames: 30, timeoutMs: 12000, maxFrames: 150 };
-const SIDE = { stableMs: 500, frames: 5 };
-const FRONT_OK_MS = 1000;
+const ro = (w) => (/쪽$/.test(w) ? "으로" : "로"); // 방향 말 뒤 조사: 왼쪽으로 · 위로
+const STEPS = { front: "1/3 정면 촬영", ring: "2/3 굴곡 측정", review: "3/3 확인" };
+const FRONT_OK_MS = 1000; // 모든 조건을 이만큼 지키면 자동 촬영
+const BURST = { min: 5, max: 20 }; // 지키는 동안 모은 프레임 수
 const REPEAT_MS = 2000;
+const WORK_MAX = 1280; // 분석 캔버스 긴 변 상한(느린 기기 보호)
 
 const $ = (s, el) => el.querySelector(s);
 const copyLm = (lm) => lm.map((p) => ({ x: p.x, y: p.y, z: p.z }));
 const blend = (cats) => Object.fromEntries((cats || []).map((c) => [c.categoryName, c.score]));
 
 export class CaptureSession {
-  // root: #cam-panel, imageStats: app.js의 imageStats(canvas, lm), context(): { bindings, profile, canon, sensitive, expected }
-  // onDone({ front: { photo, canvas }, sides: [{ photo, canvas }] }), onFallback(text): 업로드 방식으로 넘길 때
+  // root: #cam-panel, imageStats: app.js의 imageStats(canvas, lm), context(): { bindings, profile, canon, sensitive, canonCurve }
+  // onDone({ front: { photo, canvas }, sides: [], curvature }), onFallback(text): 업로드 방식으로 넘길 때
   constructor({ root, imageStats, context, onDone, onFallback }) {
     Object.assign(this, { root, imageStats, context, onDone, onFallback });
     this.video = $("#cam-video", root);
@@ -73,6 +78,10 @@ export class CaptureSession {
     this.spoken = new Map();
     this.lastSpeakAt = 0;
     this.fps = { n: 0, t0: 0, value: 0, proc: 0 };
+    this.zoom = 1; // 화면 확대 배율(1·2). hwZoom: 카메라가 직접 확대, digital: 영상 가운데를 잘라 확대
+    this.hwZoom = 1;
+    this.digital = 1;
+    this.focal35 = 26;
   }
 
   get rear() { return this.facing === "environment"; }
@@ -89,7 +98,8 @@ export class CaptureSession {
     this.setStep("카메라를 켜는 중…", "");
     this.speakUnlock();
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: this.facing, width: { ideal: 1280 }, height: { ideal: 720 } } });
+      // 멀리서 2배로 확대해도 얼굴이 선명하도록 가능하면 큰 해상도로 받는다(분석은 긴 변 1280px 안에서)
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: this.facing, width: { ideal: 1920 }, height: { ideal: 1080 } } });
     } catch (err) {
       console.warn(err);
       const name = err && err.name;
@@ -98,10 +108,10 @@ export class CaptureSession {
       if (name === "NotReadableError") return this.fallback("다른 앱이 카메라를 쓰고 있어요. 그 앱을 닫고 다시 해 보거나, 사진으로 올려 주세요.");
       return this.fallback("카메라를 열지 못했어요. 사진으로 올려 주세요.");
     }
-    const track = this.stream.getVideoTracks()[0];
-    const st = track && track.getSettings ? track.getSettings() : {};
-    // 영상에는 EXIF가 없다. 폰 1배 카메라 26mm 상당으로 가정하고, 브라우저가 줌 배율을 알려 주면 곱한다.
-    this.focal35 = 26 * (st.zoom && st.zoom > 0 ? st.zoom : 1);
+    this.track = this.stream.getVideoTracks()[0];
+    const st = this.track && this.track.getSettings ? this.track.getSettings() : {};
+    // 영상에는 EXIF가 없다. 폰 1배 카메라 26mm 상당으로 가정하고, 확대 배율을 곱한다.
+    this.baseZoom = st.zoom && st.zoom > 0 ? st.zoom : 1;
     this.root.classList.toggle("mirror", this.facing === "user");
     this.video.srcObject = this.stream;
     this.video.muted = true;
@@ -114,6 +124,7 @@ export class CaptureSession {
       this.stopStream();
       return this.fallback("얼굴 인식 모델을 불러오지 못했어요. 사진으로 올려 주세요.");
     }
+    await this.setZoom(1);
     this.root.classList.add("live");
     this.reset();
     this.running = true;
@@ -141,6 +152,35 @@ export class CaptureSession {
     }
   }
 
+  // 확대: 카메라가 직접 확대할 수 있으면 그것을 쓰고, 아니면 영상 가운데 절반을 잘라 확대한다(원근은 거리로만 정해지므로 같은 효과).
+  async setZoom(level) {
+    this.zoom = level;
+    this.hwZoom = 1;
+    this.digital = level;
+    const caps = this.track && this.track.getCapabilities ? this.track.getCapabilities() : {};
+    if (caps && caps.zoom && caps.zoom.max >= this.baseZoom * level) {
+      try {
+        await this.track.applyConstraints({ advanced: [{ zoom: this.baseZoom * level }] });
+        this.hwZoom = level;
+        this.digital = 1;
+      } catch (err) { console.warn("카메라 확대 실패, 잘라서 확대", err); }
+    }
+    this.focal35 = 26 * level;
+    const d = this.digital;
+    this.video.style.transform = d > 1 ? `scale(${this.facing === "user" ? -d : d}, ${d})` : "";
+    const btn = $("#cam-zoom", this.root);
+    if (btn) {
+      btn.textContent = level > 1 ? "1배로 보기" : "2배 확대";
+      btn.setAttribute("aria-pressed", String(level > 1));
+    }
+    this.okSince = null;
+    this.hold = [];
+  }
+
+  toggleZoom() {
+    if (this.stage === "front") return this.setZoom(this.zoom > 1 ? 1 : 2);
+  }
+
   fallback(text) {
     this.running = false;
     this.root.classList.remove("live");
@@ -151,6 +191,7 @@ export class CaptureSession {
   stopStream() {
     if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
     this.stream = null;
+    this.track = null;
     this.video.srcObject = null;
   }
 
@@ -159,6 +200,8 @@ export class CaptureSession {
     cancelAnimationFrame(this.raf);
     this.stopStream();
     this.root.classList.remove("live");
+    this.ring = null;
+    this.hold = [];
     if (window.speechSynthesis) speechSynthesis.cancel();
   }
 
@@ -174,38 +217,46 @@ export class CaptureSession {
   reset() {
     this.stage = "front";
     this.okSince = null;
+    this.hold = [];
     this.frameNo = 0;
     this.stats = null;
-    this.sweep = null;
-    this.sides = [];
-    this.side = null;
+    this.statsAt = -1;
+    this.frontRec = null;
     this.snapFront = null;
-    this.setStep(STEPS.front, this.text.s1, true);
+    this.ring = null;
+    this.curvature = null;
+    this.setStep(STEPS.front, this.text.front, true);
+    this.setCount("");
     $("#cam-progress", this.root).hidden = true;
     $("#cam-skip", this.root).hidden = true;
     $("#cam-review", this.root).hidden = true;
+    const z = $("#cam-zoom", this.root);
+    if (z) z.hidden = false;
   }
 
   advance(stage) {
     this.stage = stage;
     if (navigator.vibrate) navigator.vibrate(60);
-    if (stage === "sweep") {
-      this.sweep = { frames: [], t0: performance.now(), min: Infinity, max: 0, far: null };
+    const z = $("#cam-zoom", this.root);
+    if (stage === "ring") {
+      if (z) z.hidden = true;
+      this.setCount("");
+      this.ring = { filled: new Array(LIVE.ring.sectors).fill(false), samples: [], t0: null, last: null };
       $("#cam-progress", this.root).hidden = false;
-      this.setProgress(0);
-      this.setStep(STEPS.sweep, this.text.s2, true);
-    } else if (stage === "side") {
-      $("#cam-progress", this.root).hidden = true;
       $("#cam-skip", this.root).hidden = false;
-      this.side = { want: 0, since: null, grab: null };
-      this.setStep(STEPS.side, this.text.s3a, true);
+      this.setProgress(0);
+      this.setStep(STEPS.ring, this.text.ring, true);
     } else if (stage === "review") {
       this.running = false;
       cancelAnimationFrame(this.raf);
       this.stopStream();
       this.root.classList.remove("live");
+      if (z) z.hidden = true;
       $("#cam-skip", this.root).hidden = true;
-      this.setStep(STEPS.review, this.text.s3done, true);
+      $("#cam-progress", this.root).hidden = true;
+      this.curvature = this.ring ? this.buildCurvature() : null;
+      this.ring = null; // 표본 숫자도 요약만 남기고 버린다
+      this.setStep(STEPS.review, this.curvature && this.curvature.covered >= LIVE.ring.need ? this.text.ringDone : "", true);
       this.renderReview();
     }
   }
@@ -219,16 +270,21 @@ export class CaptureSession {
     if (this.nextAt && now < this.nextAt) return;
     if (v.currentTime === this.lastTime) return;
     this.lastTime = v.currentTime;
-    const W = v.videoWidth, H = v.videoHeight;
+    // 잘라서 확대하면 영상 가운데만 분석 캔버스에 옮긴다
+    const d = this.digital || 1;
+    const sw = v.videoWidth / d, sh = v.videoHeight / d;
+    const sx = (v.videoWidth - sw) / 2, sy = (v.videoHeight - sh) / 2;
+    const k = Math.min(1, WORK_MAX / Math.max(sw, sh));
+    const W = Math.round(sw * k), H = Math.round(sh * k);
     if (this.work.width !== W || this.work.height !== H) {
       this.work.width = W; this.work.height = H; this.guide.width = W; this.guide.height = H;
-      // 미리보기 틀을 영상 비율에 맞춰 잘리는 곳이 없게 한다(가이드 타원과 체크 기준이 같은 화면을 본다)
+      // 미리보기 틀을 영상 비율에 맞춰 잘리는 곳이 없게 한다(가이드와 체크 기준이 같은 화면을 본다)
       const stage = this.video.parentElement;
       stage.style.aspectRatio = `${W} / ${H}`;
       stage.style.maxWidth = `calc(70vh * ${W} / ${H})`;
     }
     const t0 = performance.now();
-    this.wctx.drawImage(v, 0, 0, W, H);
+    this.wctx.drawImage(v, sx, sy, sw, sh, 0, 0, W, H);
     let res;
     try {
       res = this.landmarker.detectForVideo(this.work, t0);
@@ -250,7 +306,7 @@ export class CaptureSession {
     if (t - f.t0 >= 1000) {
       f.value = (f.n * 1000) / (t - f.t0);
       f.n = 0; f.t0 = t;
-      $("#cam-fps", this.root).textContent = `처리 ${f.value.toFixed(1)}fps · 프레임당 ${Math.round(f.proc)}ms · ${this.delegate}`;
+      $("#cam-fps", this.root).textContent = `처리 ${f.value.toFixed(1)}fps · 프레임당 ${Math.round(f.proc)}ms · ${this.delegate}${this.zoom > 1 ? ` · ${this.zoom}배(${this.hwZoom > 1 ? "카메라" : "잘라서"})` : ""}`;
     }
   }
 
@@ -272,100 +328,107 @@ export class CaptureSession {
   handle(res, W, H, now) {
     const faces = this.faces(res, W, H);
     this.frameNo++;
-    // 밝기·선명도는 5프레임마다 (얼굴 영역만, imageStats 재사용)
-    if (faces[0] && (this.frameNo % 5 === 0 || !this.stats)) this.stats = this.imageStats(this.work, faces[0].lm);
-    const check = liveChecks({ faces, W, H, stats: this.stats, stage: this.stage, rear: this.rear });
+    // 밝기·선명도: 정면은 5프레임마다, 굴곡 측정은 고개가 움직여 흔들리기 쉬우니 2프레임마다(얼굴 영역만)
+    const every = this.stage === "ring" ? 2 : 5;
+    if (faces[0] && (this.frameNo % every === 0 || !this.stats)) { this.stats = this.imageStats(this.work, faces[0].lm); this.statsAt = this.frameNo; }
+    const check = liveChecks({ faces, W, H, stats: this.stats, stage: this.stage, rear: this.rear, focal35: this.focal35, zoom: this.zoom });
     this.renderChecks(check);
-    this.drawGuide(W, H, check.ok, faces[0]);
-    if (this.stage === "front") this.stepFront(check, now);
-    else if (this.stage === "sweep") this.stepSweep(check, faces, res, W, H, now);
-    else if (this.stage === "side") this.stepSide(check, faces, res, W, H, now);
+    let dir = null;
+    if (this.stage === "ring" && faces[0]) dir = headDirection(faces[0], W, H);
+    this.drawGuide(W, H, check, faces[0], dir);
+    if (this.stage === "front") this.stepFront(check, faces, W, H, now);
+    else if (this.stage === "ring") this.stepRing(check, faces, dir, W, H, now);
   }
 
-  stepFront(check, now) {
-    if (!check.ok) { this.okSince = null; this.say(check.hint); return; }
-    if (this.okSince === null) { this.okSince = now; this.say(this.text.s1done); }
-    if (now - this.okSince >= FRONT_OK_MS) this.advance("sweep");
-  }
-
-  stepSweep(check, faces, res, W, H, now) {
-    const s = this.sweep;
-    if (now - s.t0 > SWEEP.timeoutMs) {
-      // 12초 안에 못 모으면 다시 시도
-      this.sweep = { frames: [], t0: now, min: Infinity, max: 0, far: null, retryUntil: now + 3000 };
-      this.setProgress(0);
-      this.say(this.text.s2retry, true);
+  // 모든 조건을 1초 지키면 자동 촬영. 지키는 동안의 프레임(기준점 숫자)을 모아 원근 보정 뒤 가운데 값을 쓴다.
+  stepFront(check, faces, W, H, now) {
+    if (!check.ok) {
+      if (this.okSince !== null) this.setCount("");
+      this.okSince = null; this.hold = [];
+      this.say(check.hint);
       return;
     }
-    if (!check.ok) { this.say(check.hint); return; }
     const face = faces[0];
+    if (this.okSince === null) { this.okSince = now; this.hold = []; this.say(this.text.hold); }
     const dist = estimateDistance(face.lm, W, H, { focal35: this.focal35 }, face.pose.yaw);
-    if (!dist.irisMeanPx) return;
-    const frame = { lm: copyLm(face.lm), W, H, m: face.m, pose: face.pose, expr: face.expr, dist, quality: frameQuality(face, this.stats) };
-    if (s.frames.length >= SWEEP.maxFrames) s.frames.shift();
-    s.frames.push(frame);
-    // 홍채 px 범위: 테두리 흔들림에 덜 휘둘리게 최근 3프레임 중앙값으로 잰다
-    const last = s.frames.slice(-3).map((f) => f.dist.irisMeanPx).sort((a, b) => a - b);
-    const ip = last[Math.floor(last.length / 2)];
-    s.max = Math.max(s.max, ip);
-    if (ip < s.min) {
-      s.min = ip;
-      // 가장 먼 프레임을 대표 사진으로 (썸네일·기준점 표시). 메모리 안에서만 쓴다.
-      s.far = frame;
-      this.snapFront = this.snapshot(this.snapFront);
-    }
-    const ratio = s.max / s.min;
-    const prog = Math.min(1, Math.log(Math.max(1, ratio)) / Math.log(SWEEP.ratio)) * 0.7 + Math.min(1, s.frames.length / SWEEP.minFrames) * 0.3;
-    this.setProgress(prog);
-    if (ratio >= SWEEP.ratio && s.frames.length >= SWEEP.minFrames) {
-      this.say(this.text.s2done, true);
-      this.advance("side");
-      return;
-    }
-    this.say(now < (s.retryUntil || 0) ? this.text.s2retry : this.text.s2);
+    this.hold.push({ lm: copyLm(face.lm), W, H, m: face.m, pose: face.pose, expr: face.expr, dist: { ...dist, source: "video" }, quality: frameQuality(face, this.stats) });
+    if (this.hold.length > BURST.max) this.hold.shift();
+    const left = FRONT_OK_MS - (now - this.okSince);
+    this.setCount(left > 0 ? String(Math.max(1, Math.ceil(left / 1000))) : "");
+    if (left <= 0 && this.hold.length >= BURST.min) this.capture();
   }
 
-  stepSide(check, faces, res, W, H, now) {
-    const sd = this.side;
-    const face = faces[0];
-    if (!face || !check.checks.find((c) => c.id === "one").ok) { sd.since = null; this.say(check.hint); return; }
-    const yaw = face.pose.yaw;
-    const sign = Math.sign(yaw);
-    const inBand = Math.abs(yaw) >= LIVE.side[0] && Math.abs(yaw) <= LIVE.side[1];
-    const want = this.sides.length === 0 ? 0 : -this.sides[0].sign; // 첫 쪽은 어느 쪽이든, 둘째는 반대쪽
-    if (inBand && want && sign !== want) { sd.since = null; this.say(this.text.s3wrong); return; }
-    if (sd.grab) {
-      if (!inBand) { sd.grab = null; sd.since = null; return; }
-      const r = this.sideRecord(face, res, W, H);
-      sd.grab.records.push(r);
-      if (!sd.grab.canvas || (r.ok && r.score >= sd.grab.best)) { sd.grab.canvas = this.snapshot(sd.grab.canvas); sd.grab.best = r.ok ? r.score : -1; }
-      if (sd.grab.records.length >= SIDE.frames) {
-        this.sides.push({ sign, photo: mergeSideFrames(sd.grab.records), canvas: sd.grab.canvas });
-        if (navigator.vibrate) navigator.vibrate(60);
-        sd.grab = null; sd.since = null;
-        if (this.sides.length >= 2) { this.advance("review"); return; }
-        this.say(this.text.s3b, true);
-      }
-      return;
-    }
-    if (!check.ok) { sd.since = null; this.say(check.hint || (this.sides.length ? this.text.s3b : this.text.s3a)); return; }
-    if (sd.since === null) { sd.since = now; this.say(this.text.s3hold); }
-    if (now - sd.since >= SIDE.stableMs) sd.grab = { records: [], canvas: null, best: -1 };
-  }
-
-  sideRecord(face, res, W, H) {
+  capture() {
     const ctx = this.context();
-    const one = {
-      faceLandmarks: [face.lm],
-      faceBlendshapes: res.faceBlendshapes ? [res.faceBlendshapes[face.i]] : [],
-      facialTransformationMatrixes: res.facialTransformationMatrixes ? [res.facialTransformationMatrixes[face.i]] : [],
-    };
-    const rec = analyzePhoto(one, W, H, this.stats, "side", ctx.bindings, ctx.profile, ctx.canon, {});
-    if (rec.face) rec.face = { ...rec.face, lm: copyLm(rec.face.lm) };
-    return rec;
+    const frames = this.hold;
+    const rep = [...frames].sort((a, b) => b.quality - a.quality)[0];
+    const rec = burstToPhoto(frames, { rep, focal35: this.focal35, zoom: this.zoom, bindings: ctx.bindings, profile: ctx.profile, canon: ctx.canon, sensitive: ctx.sensitive, stats: this.stats });
+    this.hold = [];
+    this.okSince = null;
+    this.setCount("");
+    // 쓸 수 없는 사진이면(사람 얼굴 비율이 아님 등) 정면 단계에 머물며 이유를 알려 준다
+    if (!rec.ok) { this.say(rec.issues[0].text, true); return; }
+    this.frontRec = rec;
+    this.snapFront = this.snapshot(this.snapFront); // 썸네일(메모리 안의 캔버스만)
+    this.flash();
+    this.say(this.text.shot, true);
+    this.advance("ring");
   }
 
-  skipSide() { if (this.stage === "side") this.advance("review"); }
+  // 고리 채우기: 고개 방향(좌우·상하)을 16칸으로 나눠, 그 방향에서 선명한 프레임을 하나 얻으면 칸이 채워진다.
+  stepRing(check, faces, dir, W, H, now) {
+    const rg = this.ring;
+    if (rg.t0 === null) rg.t0 = now;
+    const prev = rg.last;
+    rg.last = dir ? { x: dir.x, y: dir.y, t: now } : null;
+    const filledN = rg.filled.filter(Boolean).length;
+    if (now - rg.t0 > LIVE.ring.timeoutMs && filledN >= LIVE.ring.partial) { this.say(this.text.ringPartial, true); this.advance("review"); return; }
+    if (!dir) { this.say(check.hint); return; }
+    const speed = prev && now > prev.t ? (Math.hypot(dir.x - prev.x, dir.y - prev.y) * 1000) / (now - prev.t) : 0;
+    const bad = check.checks.find((c) => !c.ok && c.id !== "sharp");
+    if (bad) { this.say(bad.hint); return; }
+    if (dir.mag < LIVE.ring.min) { this.say(filledN ? this.nextDirHint(rg) : this.text.ring); return; }
+    if (dir.mag > LIVE.ring.max) { this.say(this.text.less); return; }
+    if (speed > LIVE.ring.maxSpeed) { this.say(this.text.fast); return; }
+    const fresh = this.statsAt === this.frameNo;
+    const sharpOk = this.stats ? this.stats.sharpness >= LIVE.sharp : true;
+    if (!fresh) return; // 선명도를 잰 프레임만 쓴다
+    if (!sharpOk) { this.say(check.hint || this.text.fast); return; }
+    const sector = ringSector(dir);
+    if (sector < 0) return;
+    const face = faces[0];
+    rg.samples.push({ sector, values: curvatureOf(face.lm, W, H), quality: frameQuality(face, this.stats) });
+    if (rg.samples.length > 240) rg.samples.splice(0, rg.samples.length - 240);
+    if (!rg.filled[sector]) {
+      rg.filled[sector] = true;
+      if (navigator.vibrate) navigator.vibrate(15);
+    }
+    const n = rg.filled.filter(Boolean).length;
+    this.setProgress(n / LIVE.ring.need);
+    if (n >= LIVE.ring.need) { this.say(this.text.ringDone, true); this.advance("review"); return; }
+    this.say(this.nextDirHint(rg));
+  }
+
+  // 아직 빈 칸 중 지금 방향에서 가장 가까운 쪽을 말로 안내
+  nextDirHint(rg) {
+    const n = LIVE.ring.sectors;
+    const cur = rg.last ? ringSector({ ...rg.last, mag: LIVE.ring.min + 1, angle: Math.atan2(rg.last.y, rg.last.x) }) : 0;
+    let best = -1, bestD = Infinity;
+    for (let i = 0; i < n; i++) {
+      if (rg.filled[i]) continue;
+      const d = Math.min(Math.abs(i - cur), n - Math.abs(i - cur));
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best < 0 ? this.text.ringDone : this.text.left(sectorWord(best));
+  }
+
+  buildCurvature() {
+    const ctx = this.context();
+    return summarizeCurvature(this.ring.samples, { filled: this.ring.filled, canonRef: ctx.canonCurve || null });
+  }
+
+  skipRing() { if (this.stage === "ring") this.advance("review"); }
+  skipSide() { this.skipRing(); } // 예전 이름
 
   // 지금 작업 캔버스를 사진 크기 캔버스로 복사(메모리 안에서만)
   snapshot(reuse) {
@@ -376,22 +439,13 @@ export class CaptureSession {
   }
 
   // ---------- 결과 ----------
-  buildFront() {
-    const ctx = this.context();
-    const s = this.sweep;
-    if (!s || !s.frames.length) return null;
-    const est = extrapolateUndistorted(s.frames, { sensitive: ctx.sensitive, expected: ctx.expected, focal35: this.focal35 });
-    const photo = sweepToPhoto(s.frames, est, { rep: s.far, bindings: ctx.bindings, profile: ctx.profile, canon: ctx.canon });
-    return { photo, canvas: this.snapFront, est };
-  }
-
   renderReview() {
-    const front = this.buildFront();
-    this.result = { front, sides: this.sides.map(({ photo, canvas }) => ({ photo, canvas })) };
+    const front = this.frontRec ? { photo: this.frontRec, canvas: this.snapFront } : null;
+    this.result = { front, sides: [], curvature: this.curvature };
     const wrap = $("#cam-thumbs", this.root);
     const card = (canvas, name, lines, bad) => {
       const el = document.createElement("figure");
-      el.className = "cam-thumb" + (bad ? " bad" : "");
+      el.className = "cam-thumb" + (bad ? " bad" : "") + (canvas ? "" : " text");
       if (canvas) {
         const img = document.createElement("img");
         img.alt = name;
@@ -409,15 +463,17 @@ export class CaptureSession {
     };
     const items = [];
     if (front && front.photo.ok) {
-      const sw = front.photo.sweep;
+      const bu = front.photo.burst;
       const level = front.photo.score >= 80 ? "좋음" : front.photo.score >= 60 ? "보통" : "낮음";
-      items.push(card(front.canvas, "정면", [`품질 ${front.photo.score}점 · ${level}`, `${sw.n}장${sw.rangeCm ? ` · 약 ${sw.rangeCm[0]}–${sw.rangeCm[1]}cm` : ""} · 직선 맞춤 r² ${sw.r2.toFixed(2)}`]));
+      items.push(card(front.canvas, "정면", [`품질 ${front.photo.score}점 · ${level}`, `${bu.n}장${bu.distanceCm ? ` · 약 ${bu.distanceCm}cm` : ""}${bu.zoom > 1 ? ` · ${bu.zoom}배 확대` : ""} · 원근 보정`]));
     } else items.push(card(null, "정면", [front ? front.photo.issues[0].text : "정면을 찍지 못했어요"], true));
-    this.sides.forEach((s, i) => {
-      const p = s.photo;
-      items.push(card(s.canvas, i === 0 ? "옆모습" : "반대쪽 옆모습", p && p.ok ? [`품질 ${p.score}점`, `${p.frames || 1}장 평균`] : [p ? p.issues[0].text : "찍지 못했어요"], !(p && p.ok)));
-    });
-    if (this.sides.length < 2) items.push(card(null, "옆모습", ["건너뛰었어요. 옆모습이 없으면 콧뿌리·코끝·턱끝은 읽지 않아요."], true));
+    const cv = this.curvature;
+    if (cv && cv.frames) {
+      const lines = [`고리 ${cv.sectors}칸 중 ${cv.covered}칸 · 선명한 장면 ${cv.frames}개`];
+      cv.items.filter((i) => i.ratio).slice(0, 5).forEach((i) => lines.push(`${i.label}: 표준 얼굴 모형의 ${i.ratio.toFixed(2)}배`));
+      lines.push("일반 카메라로 추정한 참고값이라 판독 점수에는 넣지 않고 기록만 해요. 콧뿌리·코끝·턱끝 판독도 하지 않아요.");
+      items.push(card(null, "굴곡 측정", lines, cv.covered < LIVE.ring.need));
+    } else items.push(card(null, "굴곡 측정", ["건너뛰었어요. 판독에는 영향이 없어요."], true));
     wrap.replaceChildren(...items);
     $("#cam-review", this.root).hidden = false;
     $("#cam-analyze", this.root).disabled = !(front && front.photo.ok);
@@ -440,7 +496,21 @@ export class CaptureSession {
   }
 
   setProgress(p) {
-    $("#cam-progress span", this.root).style.width = `${Math.round(p * 100)}%`;
+    $("#cam-progress span", this.root).style.width = `${Math.round(Math.min(1, p) * 100)}%`;
+  }
+
+  // 자동 촬영 카운트다운 숫자(가이드 캔버스는 거울 반전되므로 글자는 따로 띄운다)
+  setCount(t) {
+    const el = $("#cam-count", this.root);
+    if (el && el.textContent !== t) el.textContent = t;
+  }
+
+  flash() {
+    const stage = this.video.parentElement;
+    if (!stage || !stage.classList) return;
+    stage.classList.remove("shot");
+    void stage.offsetWidth;
+    stage.classList.add("shot");
   }
 
   // 화면 문구는 바로 바꾸고, 음성은 같은 문구를 2초 안에 되풀이하지 않는다. force: 단계 안내(앞 음성을 끊고 바로)
@@ -491,8 +561,11 @@ export class CaptureSession {
     }));
   }
 
-  // 표준 얼굴 모양(윤곽 + 양쪽 귀) 가이드. 바깥은 어둡게, 윤곽선 색: 맞음 초록 · 얼굴은 있는데 조건 미달 주황 · 얼굴 없음 흰색
-  drawGuide(W, H, ok, face) {
+  // 표준 얼굴 모양(윤곽 + 양쪽 귀) 가이드. 바깥은 어둡게.
+  //   윤곽선 색: 맞음 초록 · 너무 가까움 빨강 · 얼굴은 있는데 조건 미달 주황 · 얼굴 없음 흰색
+  //   굴곡 측정 단계에는 얼굴 둘레에 고리(16칸)를 그린다. 채운 칸 초록, 지금 고개 방향 칸 밝게.
+  drawGuide(W, H, check, face, dir) {
+    const ok = check.ok;
     const ctx = this.guide.getContext("2d");
     ctx.clearRect(0, 0, W, H);
     const g = guideShape(W, H);
@@ -535,9 +608,12 @@ export class CaptureSession {
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     ctx.lineWidth = 2.5 * u;
-    ctx.strokeStyle = ok ? "rgba(90,210,140,.95)" : face ? "rgba(240,190,90,.95)" : "rgba(255,255,255,.8)";
+    const near = check.near;
+    ctx.strokeStyle = ok ? "rgba(90,210,140,.95)" : near ? "rgba(235,95,95,.95)" : face ? "rgba(240,190,90,.95)" : "rgba(255,255,255,.8)";
+    if (!ok && this.stage === "front") ctx.setLineDash([7 * u, 5 * u]);
     outline();
     ctx.stroke();
+    ctx.setLineDash([]);
     ctx.lineWidth = 1.5 * u;
     for (const ear of g.ears) {
       const [s0, ...cs] = ear.inner;
@@ -545,6 +621,31 @@ export class CaptureSession {
       ctx.moveTo(s0[0], s0[1]);
       cs.forEach((c) => ctx.bezierCurveTo(...c));
       ctx.stroke();
+    }
+    ctx.restore();
+    if (this.stage === "ring" && this.ring) this.drawRing(ctx, g, u, dir);
+  }
+
+  drawRing(ctx, g, u, dir) {
+    const n = LIVE.ring.sectors;
+    const R = Math.max(g.rx, g.ry) * 1.12;
+    const cur = dir ? ringSector(dir) : -1;
+    const step = (2 * Math.PI) / n;
+    ctx.save();
+    ctx.lineCap = "round";
+    for (let i = 0; i < n; i++) {
+      const filled = this.ring.filled[i];
+      const a0 = i * step, ticks = 4;
+      for (let k = 0; k < ticks; k++) {
+        const a = a0 + ((k + 0.5) * step) / ticks;
+        const len = (filled ? 14 : i === cur ? 12 : 8) * u;
+        ctx.strokeStyle = filled ? "rgba(90,210,140,.98)" : i === cur ? "rgba(255,255,255,.95)" : "rgba(255,255,255,.35)";
+        ctx.lineWidth = (filled ? 3 : 2) * u;
+        ctx.beginPath();
+        ctx.moveTo(g.cx + Math.cos(a) * R, g.cy + Math.sin(a) * R);
+        ctx.lineTo(g.cx + Math.cos(a) * (R + len), g.cy + Math.sin(a) * (R + len));
+        ctx.stroke();
+      }
     }
     ctx.restore();
   }

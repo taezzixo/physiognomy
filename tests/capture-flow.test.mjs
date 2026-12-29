@@ -1,15 +1,20 @@
 // 카메라 가이드 단계 진행 테스트(브라우저 없이):  node tests/capture-flow.test.mjs
-// 화면 요소·캔버스는 빈 껍데기로 대신하고, 표준 얼굴 모형으로 만든 가짜 프레임을 CaptureSession.handle()에 넣어
-// S1 정면 맞추기 → S2 거리 스윕 → S3 옆모습 양쪽 → S4 확인까지 넘어가는지, 12초 재시도·반대쪽 안내·찍어주기 문구를 본다.
-// 카메라 권한, 실제 프레임 속도, 음성, 진동은 실기기에서만 확인할 수 있다(README의 실기기 확인 목록).
+// 화면 요소·캔버스는 빈 껍데기로 대신하고, 표준 얼굴 모형으로 만든 가짜 프레임을 CaptureSession.handle()에 넣어 본다.
+//   1/3 정면 촬영: 실시간 한 줄 안내(거리·위치·각도·표정·밝기·선명도), 모든 조건을 1초 지키면 자동 촬영, 원근 보정
+//   2/3 굴곡 측정: 고개를 원을 그리며 돌리면 고리 16칸이 채워지고, 굴곡 숫자만 남긴다(기록만, 점수에 안 넣음)
+//   3/3 확인 → 분석하기
+// 카메라 권한, 실제 프레임 속도, 음성, 진동, 확대 버튼은 실기기에서만 확인할 수 있다(README의 실기기 확인 목록).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { canonicalValues, simulateLandmarks, setPitchBaseline, distanceSensitiveItems, distanceSensitivity } from "../app/engine.js";
+import {
+  canonicalValues, canonicalCurvature, simulateLandmarks, setPitchBaseline, distanceSensitiveItems, distanceSensitivity,
+  measure, liveChecks, combine, LIVE, valueError,
+} from "../app/engine.js";
 
 // ---- 화면 껍데기 ----
 const ctx2d = new Proxy({}, { get: () => () => {} });
 const el = () => ({
-  textContent: "", hidden: false, disabled: false, style: {}, dataset: {},
+  textContent: "", hidden: false, disabled: false, style: {}, dataset: {}, offsetWidth: 0,
   classList: { add() {}, remove() {}, toggle() {} },
   replaceChildren(...c) { this.children = c; }, append() {}, setAttribute() {},
   getContext: () => ctx2d, toDataURL: () => "data:image/jpeg;base64,", width: 0, height: 0,
@@ -28,9 +33,13 @@ const { CaptureSession, TEXT } = await import("../app/capture.js");
 const rootDir = fileURLToPath(new URL("..", import.meta.url));
 const { vertices } = JSON.parse(readFileSync(rootDir + "app/config/canonical_face.json", "utf8"));
 const bindings = JSON.parse(readFileSync(rootDir + "app/data/bindings.json", "utf8"));
+const html = readFileSync(rootDir + "app/index.html", "utf8");
 setPitchBaseline(vertices);
 const canon = canonicalValues(vertices);
-const context = () => ({ bindings, profile: { sex: "F", age: "20-39" }, canon, sensitive: distanceSensitiveItems(vertices, bindings.items), expected: distanceSensitivity(vertices, 300) });
+const canonCurve = canonicalCurvature(vertices);
+const profile = { sex: "F", age: "20-39" };
+const sensitive = distanceSensitiveItems(vertices, bindings.items);
+const context = () => ({ bindings, profile, canon, sensitive, expected: distanceSensitivity(vertices, 300), canonCurve });
 const W = 720, H = 1280;
 
 // 고개 돌림(yaw)만 담은 변환 행렬(열 우선 4×4): engine.poseFrom이 읽는 형식
@@ -40,8 +49,10 @@ const matrix = (yawDeg) => {
 };
 function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }; }
 const r = rng(5);
-const frame = (distanceMm, yaw = 0) => {
-  const lm = simulateLandmarks(vertices, { distanceMm, width: W, height: H }).map((p) => ({ x: p.x + (r() - 0.5) * 0.0008, y: p.y + (r() - 0.5) * 0.0006, z: p.z }));
+// 가짜 프레임: distanceMm 거리, yaw(양수 = 코가 영상 오른쪽), pitch(양수 = 고개 숙임), f35 = 확대 배율 × 26mm
+const frame = (distanceMm, { yaw = 0, pitch = 0, f35 = 26 } = {}) => {
+  const lm = simulateLandmarks(vertices, { distanceMm, width: W, height: H, yawDeg: yaw, pitchDeg: pitch, f35 })
+    .map((p) => ({ x: p.x + (r() - 0.5) * 0.0008, y: p.y + (r() - 0.5) * 0.0006, z: p.z }));
   return { faceLandmarks: [lm], facialTransformationMatrixes: [matrix(yaw)], faceBlendshapes: [{ categories: [] }] };
 };
 
@@ -58,58 +69,147 @@ function session(facing = "user") {
   return s;
 }
 const say = () => nodes["#cam-say"].textContent;
-
-// 1) 전체 흐름(혼자 찍기)
-let t = 0;
 const dt = 1000 / 20; // 20fps
+
+// 1) 정면 자동 촬영(혼자 찍기, 45cm): 모든 조건을 1초 지키면 저절로 찍혀 굴곡 측정으로 넘어간다
+let t = 0;
 const s = session("user");
-for (let i = 0; i < 30 && s.stage === "front"; i++) s.handle(frame(450), W, H, (t += dt));
-log.push(`S1 → ${s.stage} (${Math.round(t)}ms)`);
-if (s.stage !== "sweep") fails.push(`S1에서 넘어가지 않음: ${s.stage}, 안내 "${say()}"`);
-if (say() !== TEXT.self.s2) fails.push(`S2 첫 안내 "${say()}"`);
+let holdSaid = false, countShown = false;
+for (let i = 0; i < 40 && s.stage === "front"; i++) {
+  s.handle(frame(450), W, H, (t += dt));
+  if (say() === TEXT.self.hold) holdSaid = true;
+  if (nodes["#cam-count"].textContent === "1") countShown = true;
+}
+log.push(`1/3 정면 → ${s.stage} (${Math.round(t)}ms)`);
+if (s.stage !== "ring") fails.push(`정면에서 넘어가지 않음: ${s.stage}, 안내 "${say()}"`);
+if (!holdSaid) fails.push("조건이 맞을 때 '곧 자동으로 찍혀요' 안내가 없음");
+if (!countShown) fails.push("자동 촬영 카운트다운 숫자가 없음");
+if (t < 1000) fails.push(`1초 안 돼서 찍힘(${t}ms)`);
+const fr = s.frontRec;
+if (!fr || !fr.ok || fr.slot !== "front" || !fr.burst || fr.burst.n < 5) fails.push("정면 기록 형식");
+else {
+  // 원근 보정: 거리 민감 항목은 보정 전보다 표준 얼굴(무한 거리)에 가까워야 한다
+  const rows = [...sensitive].map((k) => ({ k, raw: valueError(k, fr.face.m.rawValues[k], canon[k]), fix: valueError(k, fr.face.m.values[k], canon[k]) }));
+  log.push(`   정면 ${fr.burst.n}장, 약 ${fr.burst.distanceCm}cm, 점수 ${fr.score} · ${rows.map((x) => `${x.k} ${(x.raw * 100).toFixed(1)}%→${(x.fix * 100).toFixed(1)}%`).join(", ")}`);
+  for (const x of rows) if (Math.abs(x.fix) > Math.max(0.02, Math.abs(x.raw))) fails.push(`원근 보정 후 ${x.k} 오차 ${(x.fix * 100).toFixed(1)}%`);
+  if (Math.abs(fr.burst.distanceCm - 45) > 3) fails.push(`추정 거리 ${fr.burst.distanceCm}cm (45cm)`);
+}
+if (say() !== TEXT.self.ring) fails.push(`굴곡 측정 첫 안내 "${say()}"`);
+
+// 2) 굴곡 측정: 고개를 원을 그리며 천천히 돌린다(반지름 22°, 한 바퀴 60프레임 = 3초)
 const t2 = t;
-for (let i = 0; i < 80 && s.stage === "sweep"; i++) s.handle(frame(300 + i * 5), W, H, (t += dt));
-log.push(`S2 → ${s.stage} (${Math.round(t - t2)}ms, 프레임 ${s.sweep.frames.length}장, 홍채 px ${s.sweep.min.toFixed(1)}–${s.sweep.max.toFixed(1)})`);
-if (s.stage !== "side") fails.push(`S2에서 넘어가지 않음: ${s.stage}`);
-if (s.sweep.frames.length < 30 || s.sweep.max / s.sweep.min < 1.6) fails.push("S2 종료 조건");
-for (let i = 0; i < 20 && s.sides.length === 0; i++) s.handle(frame(450, i < 3 ? 20 : 45), W, H, (t += dt));
-log.push(`S3 한쪽 → 옆모습 ${s.sides.length}장, 안내 "${say()}"`);
-if (s.sides.length !== 1) fails.push("S3 첫째 옆모습");
-if (say() !== TEXT.self.s3b) fails.push(`S3 반대쪽 안내 "${say()}"`);
-s.handle(frame(450, 45), W, H, (t += dt));
-if (say() !== TEXT.self.s3wrong) fails.push(`같은 쪽으로 돌렸을 때 안내 "${say()}"`);
-log.push(`같은 쪽으로 다시 돌림 → "${say()}"`);
-for (let i = 0; i < 20 && s.stage === "side"; i++) s.handle(frame(450, -45), W, H, (t += dt));
-log.push(`S3 반대쪽 → ${s.stage}`);
-if (s.stage !== "review") fails.push(`S3에서 넘어가지 않음: ${s.stage}`);
+const R = 22, PER = 60;
+let fastSaid = false;
+for (let i = 0; i < 6 * PER && s.stage === "ring"; i++) {
+  const a = (2 * Math.PI * i) / PER;
+  s.handle(frame(450, { yaw: R * Math.cos(a), pitch: R * Math.sin(a) }), W, H, (t += dt));
+  if (say() === TEXT.self.fast) fastSaid = true;
+}
+log.push(`2/3 굴곡 측정 → ${s.stage} (${((t - t2) / 1000).toFixed(1)}초)`);
+if (s.stage !== "review") fails.push(`굴곡 측정에서 넘어가지 않음: ${s.stage}, 안내 "${say()}"`);
+if (fastSaid) fails.push("천천히 돌렸는데 '천천히' 안내가 나옴");
 const res = s.result;
-if (!res || !res.front || !res.front.photo.ok) fails.push("S4 정면 기록 없음");
-else log.push(`S4 정면: 점수 ${res.front.photo.score}, ${res.front.photo.sweep.n}장, ${res.front.photo.sweep.rangeCm.join("–")}cm, r² ${res.front.photo.sweep.r2.toFixed(2)}`);
-if (!res || res.sides.length !== 2 || !res.sides.every((x) => x.photo && x.photo.ok && x.photo.slot === "side")) fails.push("S4 옆모습 기록");
-else log.push(`S4 옆모습: 점수 ${res.sides.map((x) => x.photo.score).join(", ")}, 각 ${res.sides.map((x) => x.photo.frames).join("·")}장 평균`);
+const cv = res && res.curvature;
+if (!cv || cv.covered !== LIVE.ring.sectors || !cv.recordOnly) fails.push(`고리 채움 ${cv ? cv.covered : "없음"}/${LIVE.ring.sectors}`);
+else {
+  log.push(`   고리 ${cv.covered}/${cv.sectors}칸, 장면 ${cv.frames}개 · ${cv.items.map((i) => `${i.label} ${i.ratio ? i.ratio.toFixed(2) + "배" : "–"}`).join(", ")}`);
+  // 표준 얼굴로 만든 가짜 영상이므로 표준 모형 대비 배율이 1에 가까워야 한다(턱끝은 값이 0 근처라 배율 대신 차이로 본다)
+  for (const i of cv.items) {
+    if (i.value === null) { fails.push(`굴곡 ${i.label} 값 없음`); continue; }
+    if (i.id === "chinProjection") { if (Math.abs(i.value - canonCurve.chinProjection) > 0.05) fails.push(`굴곡 ${i.label} 차이 ${(i.value - canonCurve.chinProjection).toFixed(3)}`); }
+    else if (Math.abs(i.ratio - 1) > 0.15) fails.push(`굴곡 ${i.label} 배율 ${i.ratio.toFixed(2)}`);
+  }
+}
+// 기기 밖으로 나가거나 남는 것: 영상·프레임·기준점은 없고 숫자 요약만
+const leak = JSON.stringify(cv || {});
+if (/"lm"|"x":|"y":/.test(leak)) fails.push("굴곡 기록에 기준점 좌표가 남음");
+if (s.ring !== null || s.hold.length) fails.push("굴곡 측정 표본이 확인 화면 뒤에도 남음");
+if (!res || res.sides.length !== 0) fails.push("옆모습 칸은 비워야 함(굴곡은 점수에 넣지 않음)");
 if (nodes["#cam-review"].hidden) fails.push("확인 화면이 안 열림");
 s.finish();
 if (s.done.length !== 1) fails.push("분석하기 → onDone");
+// 굴곡 값은 판독 점수에 들어가지 않는다: 콧뿌리·코끝·턱끝은 읽지 않고, 정면 항목만 판독
+const combined = combine([res.front.photo], bindings, profile, canon, {});
+const depthRead = (combined.rows || []).filter((row) => ["nasalRoot", "noseProjection", "chinProjection"].includes(row.id) && row.value !== null && row.value !== undefined);
+log.push(`   판독: 항목 ${(combined.rows || []).length}개 중 옆모습 3D 항목 읽음 ${depthRead.length}개`);
+if (depthRead.length) fails.push(`굴곡(깊이) 항목이 판독에 들어감: ${depthRead.map((x) => x.id).join(", ")}`);
 
-// 2) 12초 안에 못 모으면 다시 시도
-const s2 = session("user");
+// 3) 너무 빨리 돌리면 칸을 채우지 않고 '천천히' 안내
+const sf = session("user");
 t = 0;
-for (let i = 0; i < 30 && s2.stage === "front"; i++) s2.handle(frame(450), W, H, (t += dt));
-for (let i = 0; i < 12.5 * 20; i++) s2.handle(frame(450), W, H, (t += dt));
-log.push(`거리를 바꾸지 않고 12.5초 → 안내 "${say()}", 단계 ${s2.stage}`);
-if (s2.stage !== "sweep" || say() !== TEXT.self.s2retry) fails.push(`12초 재시도 안내 "${say()}"`);
+for (let i = 0; i < 40 && sf.stage === "front"; i++) sf.handle(frame(450), W, H, (t += dt));
+for (let i = 0; i < 12; i++) { const a = (2 * Math.PI * i) / 8; sf.handle(frame(450, { yaw: R * Math.cos(a), pitch: R * Math.sin(a) }), W, H, (t += dt)); }
+const fastFilled = sf.ring ? sf.ring.filled.filter(Boolean).length : -1;
+log.push(`빨리 돌림(한 바퀴 0.4초) → 안내 "${say()}", 채운 칸 ${fastFilled}`);
+if (say() !== TEXT.self.fast || fastFilled > 1) fails.push(`빨리 돌릴 때 안내 "${say()}", 칸 ${fastFilled}`);
+// 건너뛰기
+sf.skipRing();
+if (sf.stage !== "review" || !sf.result.front.photo.ok) fails.push("굴곡 측정 건너뛰기");
 
-// 3) 찍어주기(후면): 촬영자에게 하는 말
-const s3 = session("environment");
-if (say() !== TEXT.rear.s1) fails.push(`찍어주기 첫 안내 "${say()}"`);
-log.push(`찍어주기 S1 안내: "${say()}"`);
-s3.handle(frame(1200), W, H, 50);
-log.push(`찍어주기, 얼굴이 작을 때: "${say()}"`);
-if (!/다가가/.test(say())) fails.push(`찍어주기 얼굴 작을 때 안내 "${say()}"`);
+// 4) 너무 가까움: 혼자 찍기 25cm → 팔을 펴라고, 찍어주기 40cm(1배) → 물러나서 2배 확대, 2배일 때 → 한 걸음 더
+const near = (facing, d, zoom = 1) => {
+  const x = session(facing);
+  x.zoom = zoom; x.focal35 = 26 * zoom;
+  x.handle(frame(d, { f35: 26 * zoom }), W, H, 50);
+  return x;
+};
+near("user", 250);
+log.push(`혼자 찍기 25cm → "${say()}"`);
+if (say() !== "너무 가까워요. 팔을 쭉 펴서 폰을 더 멀리 해 주세요") fails.push(`혼자 찍기 가까움 안내 "${say()}"`);
+near("environment", 400);
+log.push(`찍어주기 40cm(1배) → "${say()}"`);
+if (say() !== "너무 가까워요. 한 걸음 물러나서 2배로 확대해 주세요") fails.push(`찍어주기 가까움 안내 "${say()}"`);
+near("environment", 400, 2);
+log.push(`찍어주기 40cm(2배) → "${say()}"`);
+if (say() !== "너무 가까워요. 한 걸음 더 물러나 주세요") fails.push(`2배일 때 가까움 안내 "${say()}"`);
+// 찍어주기 1.6m(1배): 거리는 충분하고 얼굴이 작으니 2배 확대
+near("environment", 1600);
+log.push(`찍어주기 1.6m(1배) → "${say()}"`);
+if (!/2배 확대/.test(say())) fails.push(`멀 때 확대 안내 "${say()}"`);
+// 찍어주기 80cm(2배): 조건이 맞아 자동 촬영 쪽으로
+near("environment", 800, 2);
+log.push(`찍어주기 80cm(2배) → "${say()}"`);
+if (say() !== TEXT.rear.hold) fails.push(`찍어주기 2배 80cm 안내 "${say()}"`);
+
+// 5) 각도: 방향을 말로(찍히는 사람 기준). 코가 영상 오른쪽 = 자기 왼쪽으로 돌린 것 → 오른쪽으로 돌려 달라고
+const face = (yaw, pitch) => {
+  const lm = simulateLandmarks(vertices, { distanceMm: 500, width: W, height: H, yawDeg: yaw, pitchDeg: pitch });
+  return { lm, m: measure(lm, W, H), pose: { yaw, pitch, roll: 0 }, expr: { smile: 0, jawOpen: 0, browDown: 0, blink: 0 } };
+};
+const hintOf = (yaw, pitch, rear = false) => liveChecks({ faces: [face(yaw, pitch)], W, H, stats: null, stage: "front", rear }).checks.find((c) => c.id === "pose").hint;
+const cases = [
+  [15, 0, false, "고개를 오른쪽으로 조금 돌려 주세요"],
+  [-15, 0, false, "고개를 왼쪽으로 조금 돌려 주세요"],
+  [-15, -15, false, "고개를 왼쪽으로 조금 돌리고, 턱을 살짝 내려 주세요"],
+  [0, 15, false, "턱을 살짝 들어 주세요"],
+  [15, 15, true, "찍히는 분이 고개를 자기 오른쪽으로 조금 돌리고 턱을 살짝 들게 해 주세요"],
+  [0, 0, false, ""],
+];
+for (const [yaw, pitch, rear, want] of cases) {
+  const got = hintOf(yaw, pitch, rear);
+  log.push(`각도 yaw ${yaw}° pitch ${pitch}°${rear ? " (찍어주기)" : ""} → "${got}"`);
+  if (got !== want) fails.push(`각도 안내 yaw ${yaw} pitch ${pitch}: "${got}" (기대 "${want}")`);
+}
+// 표정·밝기·선명도
+const exprHint = liveChecks({ faces: [{ ...face(0, 0), expr: { smile: 0.6, jawOpen: 0, browDown: 0, blink: 0 } }], W, H, stats: null }).hint;
+if (!/웃지 말고/.test(exprHint)) fails.push(`표정 안내 "${exprHint}"`);
+const dark = liveChecks({ faces: [face(0, 0)], W, H, stats: { brightness: 30, sharpness: 120 } });
+const blur = liveChecks({ faces: [face(0, 0)], W, H, stats: { brightness: 120, sharpness: 10 } });
+if (!/밝은 곳/.test(dark.hint) || !/흔들리지/.test(blur.hint)) fails.push(`밝기·선명도 안내 "${dark.hint}" / "${blur.hint}"`);
+const labels = dark.checks.map((c) => c.label).join(",");
+log.push(`체크 칩: ${labels}`);
+for (const l of ["거리", "위치", "각도", "표정", "밝기", "선명도"]) if (!labels.includes(l)) fails.push(`체크 칩 '${l}' 없음`);
+
+// 6) 화면 문구: '얼굴 등록'·'저장'·'Face ID'처럼 들리는 말을 쓰지 않는다
+const words = [...Object.values(TEXT.self), ...Object.values(TEXT.rear)].map((v) => (typeof v === "function" ? v("위") : v));
+const camHtml = html.slice(html.indexOf('id="cam-panel"'), html.indexOf('id="slots"'));
+for (const w of [...words, camHtml]) if (/등록|저장|페이스 ?아이디|Face ?ID/i.test(w)) fails.push(`쓰지 않을 말: "${w.slice(0, 60)}"`);
+if (!/굴곡 측정/.test(camHtml)) fails.push("화면에 '굴곡 측정' 문구 없음");
+if (TEXT.self.left("위") !== "고개를 위로도 천천히 돌려 주세요" || TEXT.self.left("왼쪽 아래") !== "고개를 왼쪽 아래로도 천천히 돌려 주세요" || TEXT.self.left("오른쪽") !== "고개를 오른쪽으로도 천천히 돌려 주세요") fails.push("방향 조사(로/으로)");
 
 console.log(log.join("\n"));
 if (fails.length) {
   console.error(`\n실패 ${fails.length}건:\n- ${fails.join("\n- ")}`);
   process.exit(1);
 }
-console.log("\n통과: S1→S2→S3→S4 진행, 12초 재시도, 반대쪽 안내, 찍어주기 문구");
+console.log("\n통과: 실시간 안내(거리·위치·각도·표정·밝기·선명도), 1초 자동 촬영·원근 보정, 굴곡 고리 16칸·기록만, 빨리 돌림 안내, 화면 문구");

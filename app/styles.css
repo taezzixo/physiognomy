@@ -233,6 +233,10 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .cam.mirror .cam-stage video, .cam.mirror .cam-stage canvas { transform: scaleX(-1); }
 .cam-stage video, .cam-stage canvas { visibility: hidden; }
 .cam.live .cam-stage video, .cam.live .cam-stage canvas { visibility: visible; }
+.cam-count { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font-size: 3rem; font-weight: 800; color: rgba(90,210,140,.98); text-shadow: 0 2px 8px rgba(0,0,0,.5); pointer-events: none; }
+.cam:not(.live) .cam-count { display: none; }
+.cam-stage.shot::after { content: ""; position: absolute; inset: 0; background: #fff; animation: cam-shot .35s ease-out forwards; pointer-events: none; }
+@keyframes cam-shot { from { opacity: .75; } to { opacity: 0; } }
 .cam-idle { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center; color: #e9e6de; }
 .cam-idle p { margin: 0; line-height: 1.55; color: #c9cbd3; }
 .cam.live .cam-idle { display: none; }
@@ -258,6 +262,7 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .cam-thumb figcaption { display: grid; gap: 2px; padding: 8px 10px; font-size: .82rem; color: var(--muted); }
 .cam-thumb figcaption b { color: var(--ink); }
 .cam-thumb.bad figcaption span { color: var(--warn); }
+.cam-thumb.text figcaption { padding: 12px; gap: 4px; }
 .cam-review .actions { display: flex; gap: 8px; }
 .cam-review .actions > * { flex: 1; }
 @media (min-width: 760px) {

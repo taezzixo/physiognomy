@@ -1,4 +1,4 @@
-import { analyzePhoto, combine, interpret, applySexScope, canonicalValues, distanceSensitiveItems, distanceSensitivity, setPitchBaseline, P, normBoxes, unmapResult, stabilize } from "./engine.js";
+import { analyzePhoto, combine, interpret, applySexScope, canonicalValues, distanceSensitiveItems, distanceSensitivity, setPitchBaseline, P, normBoxes, unmapResult, stabilize, canonicalCurvature } from "./engine.js";
 import { readExif } from "./exif.js";
 import { CaptureSession, inAppBrowser } from "./capture.js";
 
@@ -34,6 +34,8 @@ async function loadData() {
   setPitchBaseline(canonical.vertices);
   return {
     rules, bindings, manifest, canon: canonicalValues(canonical.vertices),
+    // 굴곡 측정(기록만)의 비교 기준: 표준 얼굴 모형의 굴곡
+    canonCurve: canonicalCurvature(canonical.vertices),
     // 표준 얼굴을 30cm에서 찍었을 때 오차가 큰 항목(시뮬레이션으로 정함, tests/undistort.test.mjs와 같은 계산)
     sensitive: distanceSensitiveItems(canonical.vertices, bindings.items),
     // 카메라 가이드 촬영: 항목마다 가까울수록 커지는지 작아지는지(거리 스윕 직선 기울기의 예상 부호)
@@ -145,6 +147,8 @@ const spread = (lm) => Math.max(...lm.map((p) => p.x)) - Math.min(...lm.map((p) 
 
 async function onFile(s, file) {
   if (!file) return;
+  delete s.fromCamera;
+  if (s.key === "f1") state.curvature = null; // 카메라로 잰 굴곡은 카메라로 찍은 정면과 함께만 보여 준다
   if (!state.landmarker) { setStatus("얼굴 인식 모델을 아직 불러오는 중이에요. 잠시 뒤 다시 넣어 주세요.", true); return; }
   const exif = await readExif(file); // 축소 전 원본 파일에서 초점거리·렌즈 이름을 읽는다
   const url = URL.createObjectURL(file);
@@ -180,15 +184,16 @@ async function onFile(s, file) {
 
 function removeSlot(s) {
   if (s.url) URL.revokeObjectURL(s.url);
-  ["url", "img", "exif", "canvas", "stats", "res", "normRes", "photo"].forEach((k) => delete s[k]);
+  ["url", "img", "exif", "canvas", "stats", "res", "normRes", "photo", "fromCamera"].forEach((k) => delete s[k]);
+  if (s.key === "f1") state.curvature = null;
   renderSlot(s);
   run(false);
 }
 
 // 카메라로 찍기: 전면/후면 카메라와 안내 문구의 말투만 바뀐다
 const CAM_GUIDE = {
-  self: "전면 카메라로 혼자 찍어요. 화면과 음성 안내대로 폰을 얼굴 가까이에서 천천히 멀리 움직이면 돼요",
-  other: "후면 카메라로 다른 분이 찍어 줘요. 안내는 찍는 분에게 하는 말로 나와요",
+  self: "전면 카메라로 혼자 찍어요. 팔을 쭉 펴서 화면과 음성 안내대로 맞추면 정면이 저절로 찍히고, 이어서 고개를 천천히 돌려 굴곡을 재요",
+  other: "후면 카메라로 다른 분이 찍어 줘요. 한 걸음 물러나 2배로 확대해 찍으면 얼굴이 덜 왜곡돼요. 안내는 찍는 분에게 하는 말로 나와요",
 };
 function setShootGuide() {
   const v = document.querySelector("input[name=shoot]:checked").value;
@@ -344,14 +349,26 @@ function renderPhotoInfo() {
     const d = s.photo.face.dist, m = s.photo.face.m;
     const li = document.createElement("li");
     let t;
-    const sw = m.sweep;
-    if (sw) t = `카메라 가이드 촬영 · 정면 ${sw.n}장${sw.rangeCm ? ` · 약 ${sw.rangeCm[0]}–${sw.rangeCm[1]}cm` : ""} · 거리에 따른 왜곡을 걷어 낸 값`;
+    const sw = m.sweep, bu = m.burst;
+    if (bu) t = `카메라 가이드 촬영 · 정면 ${bu.n}장${bu.distanceCm ? ` · 약 ${bu.distanceCm}cm` : ""}${bu.zoom > 1 ? ` · ${bu.zoom}배 확대` : ""} · 원근 보정 후 항목별 가운데 값`;
+    else if (sw) t = `카메라 가이드 촬영 · 정면 ${sw.n}장${sw.rangeCm ? ` · 약 ${sw.rangeCm[0]}–${sw.rangeCm[1]}cm` : ""} · 거리에 따른 왜곡을 걷어 낸 값`;
     else if (!d || !d.distanceMm) t = "촬영 거리를 잴 수 없어 거리 보정은 하지 않았어요";
     else if (!m.corrected) t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리를 가늠하기 어려워 거리 보정은 건너뛰었어요`;
     else t = `추정 촬영 거리 약 ${Math.round(d.distanceMm / 10)}cm · 거리 보정 적용(${d.source === "exif" ? "EXIF" : "추정"})`;
-    li.textContent = `${s.name}: ${t}${!sw && KIND[d && d.cameraKind] ? ` · ${KIND[d.cameraKind]}` : ""}`;
+    li.textContent = `${s.name}: ${t}${!sw && !bu && KIND[d && d.cameraKind] ? ` · ${KIND[d.cameraKind]}` : ""}`;
     return li;
-  }));
+  }), ...curvatureInfo());
+}
+
+// 굴곡 측정(카메라 가이드 2단계): 참고로 보여 주기만 하고 판독 점수에는 넣지 않는다
+function curvatureInfo() {
+  const cv = state.curvature;
+  const f1 = state.slots.find((x) => x.key === "f1");
+  if (!cv || !cv.frames || !(f1 && f1.fromCamera && f1.photo)) return [];
+  const li = document.createElement("li");
+  const vals = cv.items.filter((i) => i.ratio).map((i) => `${i.label} ${i.ratio.toFixed(2)}배`).join(" · ");
+  li.textContent = `굴곡 측정(참고, 점수에 넣지 않음): 고리 ${cv.sectors}칸 중 ${cv.covered}칸 · 장면 ${cv.frames}개${vals ? ` · 표준 얼굴 모형 대비 ${vals}` : ""}. 일반 카메라 영상으로 추정한 값이라 오차가 커요.`;
+  return [li];
 }
 
 function renderConf(c) {
@@ -792,7 +809,7 @@ function setMode(m) {
 // 찍은 결과를 사진 칸(정면 f1, 옆모습 s1·s2)에 넣는다. 썸네일은 메모리 안의 캔버스에서 만든다.
 function putCapture(s, rec) {
   if (s.url && s.url.startsWith("blob:")) URL.revokeObjectURL(s.url);
-  ["url", "img", "exif", "canvas", "stats", "res", "normRes", "photo"].forEach((k) => delete s[k]);
+  ["url", "img", "exif", "canvas", "stats", "res", "normRes", "photo", "fromCamera"].forEach((k) => delete s[k]);
   if (!rec || !rec.photo) { renderSlot(s); return; }
   s.canvas = rec.canvas;
   s.url = rec.canvas ? rec.canvas.toDataURL("image/jpeg", 0.85) : "";
@@ -806,12 +823,14 @@ function initCamera() {
   const cam = new CaptureSession({
     root,
     imageStats,
-    context: () => ({ bindings: state.data.bindings, profile: profile(), canon: state.data.canon, sensitive: state.data.sensitive, expected: state.data.sensExpected }),
-    onDone: ({ front, sides }) => {
+    context: () => ({ bindings: state.data.bindings, profile: profile(), canon: state.data.canon, sensitive: state.data.sensitive, expected: state.data.sensExpected, canonCurve: state.data.canonCurve }),
+    onDone: ({ front, sides, curvature }) => {
       const slot = (k) => state.slots.find((x) => x.key === k);
       putCapture(slot("f1"), front);
       putCapture(slot("s1"), sides[0]);
       putCapture(slot("s2"), sides[1]);
+      // 굴곡 측정값은 이 페이지 메모리에만 둔다(저장·전송 없음). 판독 점수에는 쓰지 않는다.
+      state.curvature = curvature || null;
       $("#cam-review").hidden = true;
       run(true);
     },
@@ -827,7 +846,8 @@ function initCamera() {
   else if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setMode("upload"); setStatus("이 브라우저에서는 카메라를 쓸 수 없어 사진 올리기로 바꿨어요.", true); }
   $("#cam-start").addEventListener("click", () => cam.start(facing()));
   $("#cam-stop").addEventListener("click", () => cam.stop());
-  $("#cam-skip").addEventListener("click", () => cam.skipSide());
+  $("#cam-skip").addEventListener("click", () => cam.skipRing());
+  $("#cam-zoom").addEventListener("click", () => cam.toggleZoom());
   $("#cam-retake").addEventListener("click", () => cam.retake());
   $("#cam-analyze").addEventListener("click", () => cam.finish());
   $("#cam-voice").addEventListener("click", (e) => {
