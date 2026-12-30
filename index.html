@@ -54,9 +54,10 @@
           <div class="cam-stage">
             <video id="cam-video" playsinline muted></video>
             <canvas id="cam-guide" aria-hidden="true"></canvas>
+            <div class="cam-count" id="cam-count" aria-hidden="true"></div>
             <div class="cam-idle">
               <button type="button" class="primary" id="cam-start" disabled>카메라 켜기</button>
-              <p class="small">페이스 아이디 등록처럼 정면 → 거리 바꿔 가며 → 옆모습 순서로 안내해요. 영상은 이 기기 안에서만 분석하고, 저장하거나 보내지 않아요.</p>
+              <p class="small">안내 문구대로 맞추면 정면이 저절로 찍히고, 이어서 고개를 천천히 원을 그리며 돌려 굴곡을 재요. 영상은 이 기기 안에서만 분석하고, 남기거나 보내지 않아요.</p>
             </div>
           </div>
           <div class="cam-info">
@@ -66,7 +67,8 @@
             <ul class="cam-checks" id="cam-checks"></ul>
             <div class="cam-btns">
               <button type="button" class="ghost sm" id="cam-voice" aria-pressed="true">음성 안내 켜짐</button>
-              <button type="button" class="ghost sm" id="cam-skip" hidden>옆모습 건너뛰기</button>
+              <button type="button" class="ghost sm" id="cam-zoom" aria-pressed="false" hidden>2배 확대</button>
+              <button type="button" class="ghost sm" id="cam-skip" hidden>굴곡 측정 건너뛰기</button>
               <button type="button" class="ghost sm" id="cam-stop">그만 찍기</button>
             </div>
             <p class="cam-fps" id="cam-fps"></p>

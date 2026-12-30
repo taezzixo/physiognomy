@@ -183,7 +183,8 @@ export function undistortLandmarks(landmarks, width, height, est) {
 
 // 표준 얼굴 모형(cm)을 핀홀 카메라로 찍은 가짜 랜드마크(478점, 홍채 포함). 거리 민감도 계산과 테스트에 쓴다.
 //   distanceMm: 카메라→홍채 평면, pitchDeg: 얼굴을 x축으로 돌린 각도(카메라 높이 차이), depthScale: MediaPipe z 오차 흉내
-export function simulateLandmarks(vertices, { distanceMm, width = 960, height = 1280, f35 = ASSUMED_F35, pitchDeg = 0, depthScale = 1 } = {}) {
+//   yawDeg: 얼굴을 y축으로 돌린 각도(양수 = 코가 화면 오른쪽으로, 찍히는 사람의 왼쪽으로 고개를 돌림)
+export function simulateLandmarks(vertices, { distanceMm, width = 960, height = 1280, f35 = ASSUMED_F35, pitchDeg = 0, yawDeg = 0, depthScale = 1 } = {}) {
   const v = vertices.map(([x, y, z]) => [x * 10, y * 10, z * 10]);
   const eye = (o, i, u, d) => {
     const c = [(v[o][0] + v[i][0]) / 2, (v[u][1] + v[d][1]) / 2, (v[u][2] + v[d][2]) / 2];
@@ -194,9 +195,11 @@ export function simulateLandmarks(vertices, { distanceMm, width = 960, height = 
   const n = v.length;
   const cen = [0, 1, 2].map((k) => v.reduce((s, p) => s + p[k], 0) / n);
   const a = (pitchDeg * Math.PI) / 180, ca = Math.cos(a), sa = Math.sin(a);
+  const b = (yawDeg * Math.PI) / 180, cb = Math.cos(b), sb = Math.sin(b);
   const rot = pts.map(([x, y, z]) => {
-    const yy = y - cen[1], zz = z - cen[2];
-    return [x - cen[0], yy * ca - zz * sa, yy * sa + zz * ca];
+    const xx = x - cen[0], yy = y - cen[1], zz = z - cen[2];
+    const y1 = yy * ca - zz * sa, z1 = yy * sa + zz * ca;
+    return [xx * cb + z1 * sb, y1, -xx * sb + z1 * cb];
   });
   const zRef = (rot[468][2] + rot[473][2]) / 2;
   const f = focalPxOf(f35, width, height);
@@ -652,11 +655,13 @@ export function summarize(rows, strengths, improves, perspectives, prescriptions
 // 영상 프레임은 이 함수들로 숫자만 뽑고 버린다. 프레임을 저장하거나 밖으로 보내지 않는다.
 
 export const LIVE = {
-  faceWidth: [0.25, 0.6], // 얼굴 폭 ÷ 화면 폭
+  faceWidth: [0.2, 0.6], // 얼굴 폭 ÷ 화면 폭 (멀리서 확대해 찍으면 0.2–0.5)
+  minDistCm: { self: 40, rear: 60 }, // 이보다 가까우면 원근 왜곡(코·입이 크게 찍힘)이 커서 물러나게 한다. 혼자 찍기는 팔 길이가 한계
   yaw: 6, pitch: 8, roll: 6, // 정면 기준(°)
   smile: 0.35, jawOpen: 0.15, browDown: 0.35, blink: 0.5, // 무표정 기준: photoQuality와 같다
   sharp: 25, dark: 55, bright: 215, // 밝기·선명도: photoQuality의 경고 기준과 같다
   side: [35, 55], // 옆모습 고개 돌림(°)
+  ring: { sectors: 16, min: 12, max: 40, maxSpeed: 90, need: 16, timeoutMs: 30000, partial: 10 }, // 굴곡 측정 고리: 칸 수, 고개 돌림 범위(°), 최대 회전 속도(°/s), 끝내는 칸 수, 시간 초과 시 끝낼 수 있는 칸 수
 };
 
 // ---------- 촬영 가이드 모양: 표준 얼굴 모형의 윤곽 + 귀 ----------
@@ -723,58 +728,99 @@ export function irisAndIod(lm, W, H, yawDeg = 0) {
   return { irisPx: d.irisMeanPx, iodPx: Math.hypot((lm[P.eyeOutL].x - lm[P.eyeOutR].x) * W, (lm[P.eyeOutL].y - lm[P.eyeOutR].y) * H) };
 }
 
+// 고개 방향(°): x = 좌우(양수 = 코가 영상 오른쪽 = 찍히는 사람이 자기 왼쪽으로 돌림), y = 상하(양수 = 고개를 숙임).
+//   크기는 변환 행렬 각도, 좌우 부호는 랜드마크(코끝이 양쪽 얼굴 끝 중 어디에 가까운지)로 정한다. 행렬의 부호 관례에 기대지 않는다.
+export function headDirection(face, W, H) {
+  const pts = face.m.rawPoints;
+  const fw = dist(pts[P.faceR], pts[P.faceL]) || 1;
+  const idx = (dist(pts[P.noseTip], pts[P.faceR]) - dist(pts[P.noseTip], pts[P.faceL])) / fw;
+  const mag = Math.abs(face.pose.yaw);
+  const x = (idx >= 0 ? 1 : -1) * mag;
+  const y = nodAngle(face.lm, W, H);
+  return { x, y, mag: Math.hypot(x, y), angle: Math.atan2(y, x) };
+}
+
+// 찍히는 사람 기준 방향 말. x 양수 = 자기 왼쪽, y 양수 = 아래
+function sideWord(x) { return x > 0 ? "왼쪽" : "오른쪽"; }
+
 // 실시간 체크 한 프레임. faces: [{ lm, m(measure 결과), pose, expr }] (큰 얼굴 순), stats: imageStats 결과(없으면 건너뜀)
-//   stage: "front" | "sweep" | "side", rear: 찍어주기(후면) 모드면 문구를 촬영자에게 하는 말로
-// 반환: { ok, checks: [{ id, label, ok, hint }], hint: 가장 먼저 고칠 지시 }
-export function liveChecks({ faces, W, H, stats, stage = "front", rear = false }) {
+//   stage: "front"(정면 자동 촬영) | "ring"(굴곡 측정 고리) | "sweep"(예전 거리 스윕, 테스트용), rear: 찍어주기(후면) 모드면 문구를 촬영자에게 하는 말로
+//   focal35: 영상의 35mm 환산 초점거리(1배 26mm × 확대 배율), zoom: 지금 확대 배율(1 또는 2)
+// 반환: { ok, checks: [{ id, label, ok, hint }], hint: 가장 먼저 고칠 지시(한 줄), near: 너무 가까움, distCm }
+export function liveChecks({ faces, W, H, stats, stage = "front", rear = false, focal35 = ASSUMED_F35, zoom = 1 }) {
   const checks = [];
   const add = (id, label, ok, hint) => checks.push({ id, label, ok, hint: ok ? "" : hint });
   const who = rear ? "찍히는 분이 " : "";
   const face = faces[0];
   const one = faces.length === 1 || (faces.length > 1 && faces[1].m.faceW < face.m.faceW * 0.5);
-  add("one", "얼굴 1명", !!face && one, !face ? (rear ? "찍히는 분 얼굴이 화면에 보이게 맞춰 주세요" : "얼굴이 화면에 보이게 폰을 맞춰 주세요") : "한 사람만 화면에 나오게 해 주세요");
-  if (!face) return { ok: false, checks, hint: checks[0].hint };
+  add("one", "얼굴", !!face && one, !face ? (rear ? "찍히는 분 얼굴이 화면에 보이게 맞춰 주세요" : "얼굴이 화면에 보이게 폰을 맞춰 주세요") : "한 사람만 화면에 나오게 해 주세요");
+  if (!face) return { ok: false, checks, hint: checks[0].hint, near: false, distCm: null };
   const pts = face.m.rawPoints;
   const ratio = face.m.faceW / W;
+  let near = false, distCm = null;
   if (stage === "front") {
+    const d = estimateDistance(face.lm, W, H, { focal35 }, face.pose.yaw);
+    distCm = d.distanceMm ? d.distanceMm / 10 : null;
+    const min = rear ? LIVE.minDistCm.rear : LIVE.minDistCm.self;
+    near = distCm !== null && distCm < min;
+    add("dist", "거리", !near, rear
+      ? (zoom < 2 ? "너무 가까워요. 한 걸음 물러나서 2배로 확대해 주세요" : "너무 가까워요. 한 걸음 더 물러나 주세요")
+      : "너무 가까워요. 팔을 쭉 펴서 폰을 더 멀리 해 주세요");
     const [lo, hi] = LIVE.faceWidth;
-    add("size", "얼굴 크기", ratio >= lo && ratio <= hi,
-      ratio < lo ? (rear ? "한 걸음 다가가 얼굴이 가이드에 차게 맞춰 주세요" : "폰을 조금 더 가까이 가져와 주세요") : (rear ? "한 걸음 뒤로 가 주세요" : "폰을 조금 더 멀리 해 주세요"));
     const g = guideEllipse(W, H);
     const cx = (pts[P.faceR][0] + pts[P.faceL][0]) / 2, cy = (pts[P.foreheadTop][1] + pts[P.chin][1]) / 2;
-    add("center", "가이드 가운데", ((cx - g.cx) / g.rx) ** 2 + ((cy - g.cy) / g.ry) ** 2 <= 1, "얼굴을 가이드 얼굴 모양에 맞춰 주세요");
+    const inGuide = ((cx - g.cx) / g.rx) ** 2 + ((cy - g.cy) / g.ry) ** 2 <= 1;
+    const small = ratio < lo, big = ratio > hi;
+    const sizeHint = small
+      ? (zoom < 2 ? "얼굴이 작게 보여요. 아래 '2배 확대'를 눌러 주세요" : rear ? "반 걸음 다가가 주세요" : "폰을 조금만 더 가까이 해 주세요")
+      : big ? (rear ? "한 걸음 뒤로 가 주세요" : "폰을 조금 더 멀리 해 주세요")
+        : "얼굴을 가이드 얼굴 모양 안에 맞춰 주세요";
+    add("place", "위치", !small && !big && inGuide, sizeHint);
   } else if (stage === "sweep") {
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
     const inside = Math.min(...xs) > 0.02 * W && Math.max(...xs) < 0.98 * W && Math.min(...ys) > 0.02 * H && Math.max(...ys) < 0.98 * H;
     add("size", "얼굴 전체가 화면 안", inside, rear ? "얼굴 전체가 화면에 들어오게 조금 물러나 주세요" : "얼굴 전체가 화면에 들어오게 폰을 조금 멀리 해 주세요");
   }
-  if (stage === "side") {
-    const ay = Math.abs(face.pose.yaw);
-    const [lo, hi] = LIVE.side;
-    add("turn", "옆으로 45°", ay >= lo && ay <= hi, ay < lo ? `${who}조금 더 옆으로 고개를 돌려 주세요` : `${who}고개를 조금 덜 돌려 주세요`);
+  const b = face.expr;
+  if (stage === "ring") {
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const inside = Math.min(...xs) > 0.02 * W && Math.max(...xs) < 0.98 * W && Math.min(...ys) > 0.02 * H && Math.max(...ys) < 0.98 * H;
+    add("place", "위치", inside, rear ? "얼굴 전체가 화면에 들어오게 맞춰 주세요" : "얼굴 전체가 화면에 들어오게 폰을 맞춰 주세요");
+    const ex = b.jawOpen > LIVE.jawOpen || b.smile > LIVE.smile ? `${who}입을 다물고 무표정으로 해 주세요` : "";
+    add("neutral", "표정", !ex, ex);
   } else {
     const { yaw, pitch, roll } = face.pose;
+    const dir = headDirection(face, W, H);
+    // 좌우: 코가 영상 오른쪽(자기 왼쪽으로 돌림)이면 자기 오른쪽으로 돌려 달라고 한다. 상하: 숙였으면 턱을 들고, 들었으면 내린다.
+    const turn = Math.abs(yaw) > LIVE.yaw ? sideWord(-dir.x) : "";
+    const nod = Math.abs(pitch) > LIVE.pitch ? (Math.abs(dir.y) < 2 ? "eye" : dir.y > 0 ? "up" : "down") : "";
     let hint = "";
-    if (Math.abs(pitch) > LIVE.pitch) {
-      const nod = nodAngle(face.lm, W, H);
-      hint = Math.abs(nod) < 2 ? `${who}카메라를 똑바로 봐 주세요` : nod > 0 ? `${who}고개를 살짝 들어 주세요` : `${who}고개를 살짝 내려 주세요`;
-    } else if (Math.abs(yaw) > LIVE.yaw) hint = `${who}얼굴을 카메라 정면으로 향해 주세요`;
-    else if (Math.abs(roll) > LIVE.roll) hint = `${who}고개를 기울이지 말고 똑바로 세워 주세요`;
-    add("pose", "정면", !hint, hint);
-    const b = face.expr;
+    if (turn || nod) {
+      if (rear) {
+        const t = turn ? `고개를 자기 ${turn}으로 조금 돌리` : "";
+        const n = { up: "턱을 살짝 들", down: "턱을 살짝 내리", eye: "" }[nod] || "";
+        if (nod === "eye" && !turn) hint = "카메라를 찍히는 분 눈높이에 맞춰 주세요";
+        else hint = `${who}${[t, n].filter(Boolean).join("고 ")}게 해 주세요`;
+      } else {
+        const n = { up: "턱을 살짝 들어 주세요", down: "턱을 살짝 내려 주세요", eye: "카메라를 눈높이에 두고 똑바로 봐 주세요" }[nod];
+        if (turn && n) hint = `고개를 ${turn}으로 조금 돌리고, ${n}`;
+        else hint = turn ? `고개를 ${turn}으로 조금 돌려 주세요` : n;
+      }
+    } else if (Math.abs(roll) > LIVE.roll) hint = `${who}고개를 기울이지 말고 똑바로 세워 주세요`;
+    add("pose", "각도", !hint, hint);
     const ex = b.blink > LIVE.blink ? `${who}눈을 떠 주세요`
-      : b.smile > LIVE.smile || b.jawOpen > LIVE.jawOpen ? `${who}입을 다물고 무표정으로 해 주세요`
+      : b.smile > LIVE.smile || b.jawOpen > LIVE.jawOpen ? `${who}웃지 말고 입을 다문 무표정으로 해 주세요`
         : b.browDown > LIVE.browDown ? `${who}미간에 힘을 빼 주세요` : "";
-    add("neutral", "무표정", !ex, ex);
+    add("neutral", "표정", !ex, ex);
   }
   if (stats) {
-    const bad = stats.brightness < LIVE.dark ? (rear ? "조금 더 밝은 곳에서 찍어 주세요" : "조금 더 밝은 곳으로 가 주세요")
-      : stats.brightness > LIVE.bright ? "빛이 너무 강해요. 조금 그늘진 곳으로 가 주세요"
-        : stats.sharpness < LIVE.sharp ? "폰을 흔들리지 않게 잡아 주세요" : "";
-    add("light", "밝기·선명도", !bad, bad);
+    const lightBad = stats.brightness < LIVE.dark ? (rear ? "조금 더 밝은 곳에서 찍어 주세요" : "조금 더 밝은 곳으로 가 주세요")
+      : stats.brightness > LIVE.bright ? "빛이 너무 강해요. 조금 그늘진 곳으로 가 주세요" : "";
+    add("light", "밝기", !lightBad, lightBad);
+    add("sharp", "선명도", stats.sharpness >= LIVE.sharp, stage === "ring" ? "조금 더 천천히 돌려 주세요. 흔들린 장면은 쓰지 않아요" : "폰을 흔들리지 않게 잡아 주세요");
   }
   const first = checks.find((c) => !c.ok);
-  return { ok: !first, checks, hint: first ? first.hint : "" };
+  return { ok: !first, checks, hint: first ? first.hint : "", near, distCm };
 }
 
 // 프레임 품질(0–1): 거리 스윕의 가중치. 얼굴 해상도·선명도·밝기·정면에서 벗어난 정도·표정
@@ -994,4 +1040,120 @@ export function mergeSideFrames(records) {
   const issues = [...best.issues];
   if (ok.length > 1) issues.unshift({ level: "info", text: `옆모습 ${ok.length}장을 평균했어요.` });
   return { ...best, score, block, issues, face: { ...best.face, m: { ...best.face.m, values } }, frames: ok.length };
+}
+
+// ---------- 카메라 가이드: 정면 자동 촬영 ----------
+// 조건을 1초 지킨 동안 모은 정면 프레임들 → combine()이 받는 사진 기록(정면 1장 상당).
+//   frames: [{ lm, W, H, m, pose, expr, dist, quality }] (dist는 영상 초점거리로 잰 거리), opts: { rep: 대표 프레임, focal35, zoom, bindings, profile, canon, sensitive, stats }
+// 영상에는 EXIF가 없지만 화면 확대 배율과 1배 26mm 가정으로 초점거리를 안다. 그래서 프레임마다 홍채로 잰 거리로 원근 보정을 하고,
+// 항목마다 프레임 중앙값을 쓴다. 40cm(찍어주기 60cm) 넘게 떨어져 찍게 안내하므로 보정 폭 자체가 작다.
+export function burstToPhoto(frames, opts = {}) {
+  const fs = frames.filter((f) => f && f.lm);
+  const fail = (text) => ({ ok: false, score: 0, slot: "front", block: new Set(), face: null, issues: [{ level: "error", text }] });
+  if (!fs.length) return fail("정면 사진을 찍지 못했어요. 다시 찍어 주세요.");
+  const rep = opts.rep && opts.rep.lm ? opts.rep : [...fs].sort((a, b) => (b.quality || 0) - (a.quality || 0))[0];
+  const W = rep.W, H = rep.H;
+  const video = (f) => ({ ...(f.dist || estimateDistance(f.lm, f.W, f.H, { focal35: opts.focal35 || ASSUMED_F35 }, f.pose ? f.pose.yaw : 0)), source: "video" });
+  const repDist = { ...video(rep), plausible: true };
+  // 사진 점수·뺄 항목·안내는 대표 프레임으로 정한다(사진 올리기와 같은 규칙)
+  const q = photoQuality({ faces: [{ ...rep, dist: repDist }], imageW: W, imageH: H, stats: opts.stats || null, slot: "front", sensitive: opts.sensitive, labels: {} });
+  if (!q.ok) return { ...q, slot: "front" };
+  const corrected = fs.map((f) => {
+    const d = video(f);
+    const raw = f.m || measure(f.lm, f.W, f.H);
+    if (!d.distanceMm || d.distanceMm < 150 || d.distanceMm > 3000) return { raw, values: raw.values, d };
+    return { raw, values: measure(undistortLandmarks(f.lm, f.W, f.H, d), f.W, f.H).values, d };
+  });
+  const med = (xs) => { const a = xs.filter(isFinite).sort((x, y) => x - y); if (!a.length) return NaN; const k = (a.length - 1) / 2; return (a[Math.floor(k)] + a[Math.ceil(k)]) / 2; };
+  const raw = rep.m || measure(rep.lm, W, H);
+  const repC = measure(undistortLandmarks(rep.lm, W, H, repDist), W, H);
+  const values = { ...raw.values };
+  for (const k of FRONT_KEYS) values[k] = med(corrected.map((c) => c.values[k]));
+  const rawValues = { ...raw.values };
+  for (const k of FRONT_KEYS) rawValues[k] = med(corrected.map((c) => c.raw.values[k]));
+  const cms = corrected.map((c) => c.d.distanceMm).filter(Boolean).map((v) => v / 10);
+  const distanceCm = cms.length ? Math.round(med(cms)) : null;
+  const n = fs.length;
+  const qMean = fs.reduce((s, f) => s + (f.quality || 1), 0) / n;
+  const score = clamp(Math.round(q.score * (0.7 + 0.3 * qMean) * (0.9 + 0.1 * Math.min(1, n / 10))), 0, 100);
+  const issues = [{ level: "info", text: `카메라 가이드로 정면 ${n}장을 찍어${distanceCm ? ` 약 ${distanceCm}cm에서` : ""} 원근 보정한 뒤 항목마다 가운데 값을 썼어요.` },
+    ...q.issues.filter((i) => !/원근 보정|EXIF/.test(i.text))];
+  const burst = { n, distanceCm, focal35: opts.focal35 || ASSUMED_F35, zoom: opts.zoom || 1 };
+  const face = {
+    lm: rep.lm, pose: rep.pose, expr: rep.expr, dist: repDist,
+    m: { ...repC, values, extra: repC.extra, faceW: raw.faceW, rawPoints: raw.rawPoints, rawValues, corrected: true, burst },
+  };
+  if (opts.bindings && implausibleCount(values, opts.bindings.items, opts.profile || {}, opts.canon) >= 3) {
+    return fail("얼굴 비율이 사람과 많이 달라요. 얼굴이 가려지지 않게 다시 찍어 주세요.");
+  }
+  return { ok: true, score, issues, block: q.block, face, slot: "front", burst };
+}
+
+// ---------- 카메라 가이드: 굴곡 측정 (Face ID처럼 고개를 돌려 고리 채우기) ----------
+// 일반 카메라 영상에서 MediaPipe가 추정한 점별 깊이로 잰다. 깊이 센서가 아니라 추정값이라 오차가 크고 표준 모형 쪽으로 끌리는 경향이 있다.
+// 그래서 지금은 기록만 하고 판독 점수(combine)에는 넣지 않는다. 영상·프레임은 남기지 않고 프레임마다 숫자 5개만 남긴다.
+export const CURVE_ITEMS = [
+  { id: "nasalRoot", label: "콧뿌리 높이", desc: "눈 안쪽보다 콧뿌리가 앞으로 나온 정도" },
+  { id: "noseProjection", label: "코 높이", desc: "콧볼보다 코끝이 앞으로 나온 정도" },
+  { id: "cheekProjection", label: "광대 돌출", desc: "얼굴 옆선보다 광대가 앞으로 나온 정도" },
+  { id: "chinProjection", label: "턱끝 돌출", desc: "아랫입술보다 턱끝이 앞으로 나온 정도" },
+  { id: "faceDepth", label: "얼굴 입체감", desc: "얼굴 옆선에서 코끝까지의 깊이 ÷ 얼굴 폭" },
+];
+const CHEEK = { R: 116, L: 345 }; // 광대뼈 부근 기준점(잠정)
+
+// 얼굴 좌표계(눈꼬리→눈꼬리 = x, 이마→턱 = y)에서 잰 굴곡 5가지. 고개를 돌려도 같은 얼굴이면 같은 값이 나오도록 얼굴 기준으로 잰다.
+export function curvatureOf(lm, W, H) {
+  const p3 = lm.map((p) => [p.x * W, p.y * H, (p.z || 0) * W]);
+  const ex = norm(sub(p3[P.eyeOutL], p3[P.eyeOutR]));
+  const down = sub(p3[P.chin], p3[P.foreheadTop]);
+  const ey = norm(sub(down, scale(ex, dot(down, ex))));
+  const ez = cross(ex, ey);
+  const o = p3[P.nasion];
+  const f = (i) => -dot(sub(p3[i], o), ez);
+  const along = (i) => dot(sub(p3[i], o), ex);
+  const faceW3 = Math.abs(along(P.faceL) - along(P.faceR)) || 1;
+  const d = depthMetrics(p3);
+  const edge = mean(f(P.faceR), f(P.faceL));
+  return {
+    nasalRoot: d.nasalRoot, noseProjection: d.noseProjection, chinProjection: d.chinProjection,
+    cheekProjection: (mean(f(CHEEK.R), f(CHEEK.L)) - edge) / faceW3,
+    faceDepth: (f(P.noseTip) - edge) / faceW3,
+  };
+}
+
+// 표준 얼굴 모형의 굴곡(비교 기준). 한국인 평균이 아니라 MediaPipe 모형이다.
+export function canonicalCurvature(vertices) {
+  const lm = vertices.map(([x, y, z]) => ({ x: (x + 12) / 24, y: (-y + 12) / 24, z: -z / 24 }));
+  return curvatureOf(lm, 1000, 1000);
+}
+
+// 고개 방향 → 고리 칸 번호(영상 좌표 기준 각도. 0번 = 코가 영상 오른쪽, 시계 방향). 범위 밖이면 -1
+export function ringSector(dir, sectors = LIVE.ring.sectors) {
+  if (!dir || dir.mag < LIVE.ring.min || dir.mag > LIVE.ring.max) return -1;
+  const a = (dir.angle + 2 * Math.PI) % (2 * Math.PI);
+  return Math.floor(a / ((2 * Math.PI) / sectors)) % sectors;
+}
+
+// 칸 번호 → 찍히는 사람 기준 방향 말(예: "왼쪽 위")
+export function sectorWord(i, sectors = LIVE.ring.sectors) {
+  const a = ((i + 0.5) * 360) / sectors; // 영상 좌표 각도(°), 0 = 영상 오른쪽, 90 = 아래
+  const words = ["왼쪽", "왼쪽 아래", "아래", "오른쪽 아래", "오른쪽", "오른쪽 위", "위", "왼쪽 위"];
+  return words[Math.round(a / 45) % 8];
+}
+
+// 고리를 돌며 모은 굴곡 표본 → 기록. samples: [{ values: curvatureOf 결과, sector, quality }], canonRef: canonicalCurvature 결과
+// 항목마다 표본 중앙값, 흔들림(사분위 범위 ÷ |중앙값|), 표준 모형 대비 배율. 점수에는 넣지 않는다(recordOnly).
+export function summarizeCurvature(samples, { sectors = LIVE.ring.sectors, filled = null, canonRef = null } = {}) {
+  const ok = samples.filter((s) => s && s.values);
+  const covered = filled ? filled.filter(Boolean).length : new Set(ok.map((s) => s.sector)).size;
+  const q = (a, p) => { const k = (a.length - 1) * p; return a[Math.floor(k)] + (a[Math.ceil(k)] - a[Math.floor(k)]) * (k - Math.floor(k)); };
+  const items = CURVE_ITEMS.map(({ id, label, desc }) => {
+    const a = ok.map((s) => s.values[id]).filter(isFinite).sort((x, y) => x - y);
+    if (!a.length) return { id, label, desc, value: null, n: 0 };
+    const value = q(a, 0.5);
+    const spread = a.length >= 4 ? (q(a, 0.75) - q(a, 0.25)) / (Math.abs(value) || 1) : null;
+    const ref = canonRef && isFinite(canonRef[id]) && Math.abs(canonRef[id]) > 1e-6 ? canonRef[id] : null;
+    return { id, label, desc, value, n: a.length, spread, ratio: ref ? value / ref : null };
+  });
+  return { recordOnly: true, frames: ok.length, covered, sectors, coverage: covered / sectors, items, source: "일반 카메라 영상의 깊이 추정(MediaPipe)" };
 }
