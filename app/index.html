@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>관상도감 개운 시뮬레이터</title>
 <meta name="description" content="사진은 내 기기 안에서만 분석됩니다. 원전 관상 규칙으로 얼굴 전체를 읽고, 나의 강점과 개운 처방을 찾아보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="#"><span class="seal">相</span> 관상도감</a>
+    <a class="brand" href="#"><span class="seal" aria-hidden="true">관</span> 관상도감</a>
     <nav class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="sim">개운 시뮬레이터</button>
       <button role="tab" aria-selected="false" data-tab="dict">도감</button>
@@ -23,6 +26,14 @@
     <div id="input">
       <h1>얼굴 전체를 읽고,<br>나에게 맞는 개운법을 찾습니다</h1>
       <p class="lede">관상 원전 규칙과 얼굴 기준점 478개로 계산합니다. 사진은 서버로 보내지 않고 이 기기 안에서만 분석합니다.</p>
+      <div class="energy-pick" role="group" aria-label="나의 기운 형상 고르기">
+        <span class="energy-label">나의 기운</span>
+        <button type="button" data-energy="baekho" aria-pressed="true">백호</button>
+        <button type="button" data-energy="cheongryong" aria-pressed="false">청룡</button>
+        <button type="button" data-energy="jujak" aria-pressed="false">주작</button>
+        <button type="button" data-energy="hyeonmu" aria-pressed="false">현무</button>
+        <button type="button" data-energy="hwangryong" aria-pressed="false">황룡</button>
+      </div>
 
       <div class="card form">
         <div class="guide">
@@ -211,5 +222,29 @@
 </template>
 
 <script type="module" src="./app.js"></script>
+<script src="./hero-images.js"></script>
+<script>
+/* 자개 기운 형상 배경 전환 — 앱 로직과 독립된 장식 전용 스크립트 */
+(function () {
+  var names = ["baekho", "cheongryong", "jujak", "hyeonmu", "hwangryong"];
+  var pick = document.querySelector(".energy-pick");
+  if (!pick) return;
+  function apply(name) {
+    if (names.indexOf(name) < 0) name = "baekho";
+    document.documentElement.style.setProperty("--hero-img", 'url("' + window.HERO_IMAGES[name] + '")');
+    pick.querySelectorAll("button[data-energy]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.energy === name));
+    });
+    try { localStorage.setItem("gwansang-energy", name); } catch (e) {}
+  }
+  pick.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-energy]");
+    if (b) apply(b.dataset.energy);
+  });
+  var saved = null;
+  try { saved = localStorage.getItem("gwansang-energy"); } catch (e) {}
+  apply(saved || "baekho");
+})();
+</script>
 </body>
 </html>
