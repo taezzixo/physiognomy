@@ -453,3 +453,90 @@ h1 {
 .issue-card h3 { font-family: var(--serif); margin: 8px 0; }
 .issue-cat { font-size: 12px; letter-spacing: .08em; color: var(--gold); }
 .issue-today { margin-top: 10px; font-size: 13px; opacity: .85; }
+
+/* ============================================================
+   반응형 타이포그래피·줄바꿈 레이어 (2027-01-01)
+   데스크톱(>768px) 레이아웃은 건드리지 않는다.
+   전역에는 줄바꿈 속성만, 크기 조정은 전부 ≤768px 구간에서만.
+   ============================================================ */
+
+/* 전역: 줄바꿈 속성만 (레이아웃 불변) */
+h1, h2, h3, h4 { text-wrap: balance; word-break: keep-all; }
+.brand, .tabs button, .chips button, .dict-hints button,
+.energy-pick button, .cam-checks li, .badge, .count { white-space: nowrap; }
+p, li, .lede, .zone p, .evidence, .quote { word-break: keep-all; }
+
+@media (max-width: 768px) {
+  /* 유동 타이포: 상한은 기존 데스크톱 값과 동일 */
+  body { font-size: clamp(.9375rem, .875rem + .5vw, 1rem); overflow-wrap: break-word; }
+  .wrap { padding: 0 clamp(12px, 4vw, 16px); }
+  h1 { font-size: clamp(1.45rem, 6vw, 2.2rem); margin: clamp(20px, 6vw, 32px) 0 10px; }
+  .lede { font-size: clamp(.95rem, .9rem + .5vw, 1rem); margin-bottom: clamp(16px, 5vw, 24px); }
+  .sec { font-size: clamp(1.05rem, 4.5vw, 1.15rem); margin: clamp(22px, 7vw, 30px) 0 12px; }
+  #headline { font-size: clamp(1.25rem, 5.5vw, 1.45rem); }
+  .conf-num { font-size: clamp(2rem, 9vw, 2.4rem); }
+  .cam-say { font-size: clamp(1.02rem, 4.6vw, 1.12rem); }
+  .card { padding: clamp(14px, 4vw, 18px); }
+  .form { gap: clamp(14px, 4vw, 18px); }
+
+  /* 상단 네비게이션: 축소 + 가로 스크롤(스크롤바 숨김) */
+  .top-row { gap: 8px; min-width: 0; }
+  .brand { flex: 0 0 auto; font-size: 1rem; }
+  .tabs {
+    flex: 0 1 auto; min-width: 0;
+    overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 0 0 auto; padding: 7px 9px; font-size: .94rem; }
+
+  /* 칩·버튼 그룹: 한 줄 가로 스크롤로 orphan 방지 */
+  .chips, .dict-hints, .energy-pick, .cam-checks {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; padding-bottom: 2px;
+  }
+  .chips::-webkit-scrollbar, .dict-hints::-webkit-scrollbar,
+  .energy-pick::-webkit-scrollbar, .cam-checks::-webkit-scrollbar { display: none; }
+  .chips button, .dict-hints button, .energy-pick button, .cam-checks li { flex: 0 0 auto; }
+  .energy-label { flex: 0 0 auto; white-space: nowrap; }
+
+  /* 세그먼트: 균등 분할로 한 줄 유지, wrap형은 균등 그리드 */
+  .seg label { flex: 1 1 0; min-width: 0; }
+  .seg span { padding: 9px 6px; font-size: .94rem; overflow: hidden; text-overflow: ellipsis; }
+  .seg-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+  .actions > *, .cam-btns > * { flex: 1 1 auto; white-space: nowrap; }
+
+  /* 히어로 배경: 텍스트 구간 가독성 */
+  #input::before { background-position: center 12%; }
+  #input::after {
+    content: ""; position: absolute; top: -8px; left: -16px; right: -16px; height: 460px;
+    background: linear-gradient(to right, rgba(13, 11, 9, .72) 0%, rgba(13, 11, 9, .35) 55%, transparent 85%);
+    pointer-events: none;
+  }
+  #input > h1, #input > .lede, #input > .energy-pick { z-index: 2; }
+
+  /* 가로 넘침 방지 */
+  img, canvas, video { max-width: 100%; }
+  .issue-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+  .cam-thumbs { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+  .m-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .rule-top { flex-wrap: wrap; }
+  .dict-search input { font-size: 16px; } /* iOS 포커스 줌 방지 */
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: clamp(1.4rem, 6.4vw, 1.6rem); }
+  .brand { font-size: .96rem; gap: 6px; }
+  .seal { width: 24px; height: 24px; font-size: .85rem; }
+  .tabs button { padding: 6px 8px; font-size: .9rem; }
+  .seg span { font-size: .9rem; padding: 8px 4px; }
+  .seg span small { display: none; }
+  .goal-check { flex-direction: column; align-items: stretch; }
+  .goal-check .attn { width: 100%; padding: 10px; }
+  .slots { gap: 8px; }
+  .slot-drop { min-height: 150px; padding: 8px 6px; }
+  .slot-guide { font-size: .74rem; }
+  #input::before { width: 70%; right: -24px; opacity: .45; }
+  #input > h1, #input > .lede, #input > .energy-pick { max-width: 94%; }
+  .float-change { right: 12px; bottom: 12px; padding: 11px 16px; }
+}
