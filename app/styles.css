@@ -1,38 +1,29 @@
+/* ============================================================
+   관상도감 자개 나전칠기 테마
+   검은 옻칠 바탕 위에 무지갯빛 자개를 얹은 한국 전통 무드.
+   레이아웃·기능 CSS는 아래 원본 규칙을 그대로 유지하고,
+   색 변수와 맨 아래 테마 레이어로만 입힌다.
+   ============================================================ */
 :root {
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --ink: #1d2230;
-  --muted: #5d6372;
-  --line: #e2ded4;
-  --accent: #23407a;
-  --accent-soft: #e6ecf7;
-  --gold: #9a6b1f;
-  --gold-soft: #f6ecd9;
-  --warn: #9b3d1e;
-  --warn-soft: #fbe9e1;
-  --ok: #2c6b4f;
-  --range: #c9d5ec;
+  --bg: #0d0b09;
+  --surface: #1a1611;
+  --surface-2: #221c15;
+  --ink: #f2ead9;
+  --muted: #b8ab93;
+  --line: rgba(216, 183, 120, .22);
+  --accent: #e3c58a;
+  --accent-soft: rgba(216, 183, 120, .14);
+  --gold: #e3c58a;
+  --gold-soft: rgba(216, 183, 120, .16);
+  --warn: #f0a585;
+  --warn-soft: rgba(214, 110, 70, .18);
+  --ok: #9fd8b4;
+  --range: rgba(168, 200, 192, .45);
+  --nacre: linear-gradient(115deg, #e8d5a8 0%, #a8c8c0 30%, #c9b8d9 55%, #e8c9c0 78%, #d9c7a7 100%);
+  --hero-img: none; /* hero-images.js가 설정 */
   --serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
-  --sans: "IBM Plex Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14161c;
-    --surface: #1d2029;
-    --ink: #e9e6de;
-    --muted: #a2a6b2;
-    --line: #2f3340;
-    --accent: #9db6ec;
-    --accent-soft: #24304a;
-    --gold: #e0b56a;
-    --gold-soft: #3a3020;
-    --warn: #f0a585;
-    --warn-soft: #3d2620;
-    --ok: #86c9a6;
-    --range: #34446a;
-    color-scheme: dark;
-  }
+  --sans: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -279,3 +270,186 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 @keyframes rx-flash { 0%, 100% { background: var(--surface); } 30% { background: var(--gold-soft); } }
 #prescriptions.flash .rx { animation: rx-flash 1.6s ease-in-out 1; }
 @media (prefers-reduced-motion: reduce) { #prescriptions.flash .rx { animation: none; } }
+
+/* ---------- 자개 나전칠기 테마 레이어 ---------- */
+body {
+  overflow-x: clip;
+  background:
+    radial-gradient(900px 520px at 85% -5%, rgba(168, 200, 192, .14), transparent 60%),
+    radial-gradient(760px 480px at -10% 30%, rgba(201, 184, 217, .10), transparent 60%),
+    radial-gradient(700px 500px at 110% 75%, rgba(232, 201, 192, .08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+::selection { background: rgba(216, 183, 120, .35); }
+:focus-visible { outline-color: var(--gold); }
+
+/* 상단 바: 옻칠 + 자개 실선 */
+.top {
+  background: color-mix(in srgb, #0d0b09 88%, transparent);
+  border-bottom: 1px solid transparent;
+  border-image: var(--nacre) 1;
+}
+.brand { letter-spacing: .04em; font-size: 1.08rem; }
+.seal {
+  border-radius: 50%;
+  background: var(--nacre);
+  color: #241a0e;
+  font-family: var(--serif);
+  font-weight: 900;
+  box-shadow: 0 0 0 1px rgba(232, 213, 168, .5), 0 2px 10px rgba(0, 0, 0, .5);
+}
+.tabs button { border-radius: 99px; }
+.tabs button[aria-selected="true"] {
+  color: #241a0e;
+  background: var(--nacre);
+  font-weight: 700;
+}
+
+/* 히어로: 기운 형상 자개 이미지 */
+#input { position: relative; }
+#input::before {
+  content: "";
+  position: absolute;
+  top: -8px; right: -16px;
+  width: min(46%, 380px); height: 460px;
+  background: var(--hero-img) center 18% / cover no-repeat;
+  border-radius: 0 0 0 120px;
+  opacity: .92;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 98%), linear-gradient(to bottom, #000 72%, transparent 99%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 55%, transparent 98%), linear-gradient(to bottom, #000 72%, transparent 99%);
+  mask-composite: intersect;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+#input > h1, #input > .lede, #input > .energy-pick { position: relative; z-index: 1; max-width: 60%; }
+#input > .card { position: relative; z-index: 1; }
+h1 {
+  font-weight: 900;
+  letter-spacing: -.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .65);
+}
+.lede { color: #d8cbb2; text-shadow: 0 1px 12px rgba(0, 0, 0, .8); }
+@media (max-width: 640px) {
+  #input::before { width: 62%; height: 380px; opacity: .55; }
+  #input > h1, #input > .lede, #input > .energy-pick { max-width: 88%; }
+}
+
+/* 기운 형상 선택 */
+.energy-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 22px; }
+.energy-label { font-family: var(--serif); font-size: .85rem; color: var(--muted); margin-right: 2px; }
+.energy-pick button {
+  border: 1px solid var(--line);
+  background: rgba(26, 22, 17, .72);
+  color: var(--muted);
+  border-radius: 99px;
+  padding: 5px 13px;
+  font-size: .88rem;
+  backdrop-filter: blur(4px);
+}
+.energy-pick button[aria-pressed="true"] {
+  background: var(--nacre);
+  color: #241a0e;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+/* 카드: 옻칠 판 + 자개 테두리 빛 */
+.card {
+  background: linear-gradient(160deg, rgba(34, 28, 21, .96), rgba(22, 18, 13, .96));
+  border-color: var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(242, 234, 217, .05);
+}
+.guide { background: rgba(168, 200, 192, .10); border: 1px solid rgba(168, 200, 192, .22); }
+.guide-title { color: #bfe0d6; }
+
+/* 입력·선택 */
+.seg span { background: rgba(13, 11, 9, .55); border-color: var(--line); color: var(--ink); }
+.seg input:checked + span {
+  background: var(--nacre);
+  color: #241a0e;
+  border-color: transparent;
+  font-weight: 700;
+}
+.seg input:focus-visible + span { outline-color: var(--gold); }
+.check input { accent-color: var(--gold); }
+.slot-drop, .drop { background: rgba(13, 11, 9, .55); }
+.slot-drop:hover, .drop:hover { border-color: var(--gold); }
+.slot.required .slot-drop { border-color: var(--gold); }
+.slot-name, .drop-main { color: var(--gold); }
+.slot-state .score { background: var(--accent-soft); color: var(--gold); }
+.dict-search { background: color-mix(in srgb, #0d0b09 92%, transparent); backdrop-filter: blur(8px); }
+.dict-search input { background: rgba(26, 22, 17, .9); border-color: var(--line); }
+.dict-search input:focus { border-color: var(--gold); }
+.dict-hints button { background: var(--accent-soft); color: var(--gold); }
+.chips button { background: rgba(26, 22, 17, .85); }
+.chips button[aria-pressed="true"] { background: var(--nacre); color: #241a0e; border-color: transparent; font-weight: 700; }
+
+/* 버튼 */
+.primary {
+  background: var(--nacre);
+  color: #241a0e;
+  box-shadow: 0 6px 20px rgba(216, 183, 120, .25);
+}
+.primary:disabled { box-shadow: none; }
+.ghost { background: rgba(26, 22, 17, .85); }
+.ghost:hover { border-color: var(--gold); color: var(--gold); }
+.float-change { background: var(--nacre); color: #241a0e; box-shadow: 0 8px 24px rgba(0, 0, 0, .55); }
+.goal-check .attn { background: var(--nacre); color: #241a0e; border-color: transparent; }
+
+/* 결과 */
+.eyebrow { color: var(--gold); letter-spacing: .14em; }
+#headline { font-weight: 900; }
+.conf-num {
+  background: var(--nacre);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.conf-bar span { background: var(--nacre); }
+.conf-grid div { background: rgba(13, 11, 9, .55); }
+.count { background: var(--accent-soft); color: var(--gold); }
+.zone p.strength::before { background: #a8c8c0; }
+.zone p.improve::before, .zone p.perspective::before { background: var(--gold); }
+.part { color: #bfe0d6; }
+.badge { background: var(--gold-soft); color: var(--gold); }
+.badge.alt { background: rgba(168, 200, 192, .16); color: #bfe0d6; }
+.why { color: #d9c9e8; }
+.quote {
+  border-left: 3px solid transparent;
+  border-image: var(--nacre) 1;
+  background: rgba(13, 11, 9, .55);
+}
+.rx { border-top: 3px solid transparent; border-image: var(--nacre) 1; }
+.rx.extra { border-image: none; border-top-color: var(--line); }
+.rx .num {
+  background: var(--nacre);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 900;
+}
+.evidence { background: rgba(13, 11, 9, .55); }
+.rx.new { box-shadow: 0 0 0 2px var(--gold), 0 10px 30px rgba(0, 0, 0, .45); }
+.rx.new .badge { background: var(--nacre); color: #241a0e; }
+@keyframes rx-flash { 0%, 100% { background: var(--surface); } 30% { background: rgba(216, 183, 120, .22); } }
+
+/* 측정 막대 */
+.m-bar .dot { background: var(--gold); border-color: #0d0b09; }
+.m-meta { color: #bfe0d6; }
+.tag { background: var(--gold-soft); color: var(--gold); }
+.rule mark { background: rgba(216, 183, 120, .35); color: var(--ink); }
+
+/* 카메라 */
+.cam-stage { border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(0, 0, 0, .55); }
+.cam-thumb { background: rgba(26, 22, 17, .9); }
+
+.foot { border-top: 1px solid transparent; border-image: var(--nacre) 1; }
+
+/* 이슈 관상 */
+.issue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+.issue-card h3 { font-family: var(--serif); margin: 8px 0; }
+.issue-cat { font-size: 12px; letter-spacing: .08em; color: var(--gold); }
+.issue-today { margin-top: 10px; font-size: 13px; opacity: .85; }
