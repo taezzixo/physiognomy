@@ -447,3 +447,9 @@ h1 {
 .cam-thumb { background: rgba(26, 22, 17, .9); }
 
 .foot { border-top: 1px solid transparent; border-image: var(--nacre) 1; }
+
+/* 이슈 관상 */
+.issue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+.issue-card h3 { font-family: var(--serif); margin: 8px 0; }
+.issue-cat { font-size: 12px; letter-spacing: .08em; color: var(--gold); }
+.issue-today { margin-top: 10px; font-size: 13px; opacity: .85; }
